@@ -1,6 +1,7 @@
 // Second batch: the remaining browser-only sections, recorded with real clicks on the app's own sample records.
 import { mk, S, nav, scroll } from './practice.mjs';
 const clickText = (t, opts = {}) => async (pg, h) => { await h.click(pg.getByText(t, { exact: opts.exact !== false }).first()); await h.wait(opts.wait || 1500); };
+const tab = name => async (pg, h) => { await h.click(pg.getByRole('button', { name, exact: true }).last()); await h.wait(1800); };
 const seq = (...fs) => async (pg, h) => { for (const f of fs) await f(pg, h); };
 
 export const chapters = [
@@ -15,7 +16,7 @@ export const chapters = [
     'नमस्ते! अब देखते हैं Cases, जो Legal Staff का सबसे ज़रूरी हिस्सा है।', 'Namaste! Ab dekhte hain Cases, jo Legal Staff ka sabse zaroori hissa hai.',
     [S('Cases की list में हर case का court, अगली hearing, stage और status दिखता है। ऊपर Active, Pending, Disposed और Archived से filter कर सकते हैं।', 'Cases ki list mein har case ka court, agli hearing, stage aur status dikhta hai. Upar Active, Pending, Disposed aur Archived se filter kar sakte hain.', seq(nav('Cases'), clickText('Pending', { exact: false }), clickText('Active', { exact: false }))),
      S('किसी भी case पर click कीजिए। Case का पूरा workspace खुलता है: अगली hearing, case summary और case details।', 'Kisi bhi case par click kijiye. Case ka poora workspace khulta hai: agli hearing, case summary aur case details.', clickText('Sharma Traders v. Apex Logistics', { wait: 2500 })),
-     S('ऊपर के tabs में Orders, Hearings, Documents और Timeline हैं। हर tab में उसी case की चीज़ें दिखती हैं।', 'Upar ke tabs mein Orders, Hearings, Documents aur Timeline hain. Har tab mein usi case ki cheezein dikhti hain.', seq(clickText('Orders', { wait: 1800 }), clickText('Hearings', { wait: 1800 }), clickText('Documents', { wait: 1800 }), clickText('Timeline', { wait: 1800 }))),
+     S('ऊपर के tabs में Orders, Hearings, Documents और Timeline हैं। हर tab में उसी case की चीज़ें दिखती हैं।', 'Upar ke tabs mein Orders, Hearings, Documents aur Timeline hain. Har tab mein usi case ki cheezein dikhti hain.', seq(tab('Orders'), tab('Hearings'), tab('Documents'), tab('Timeline'))),
      S('यहीं से आप plus Hearing, plus Order या plus Document दबाकर इस case में नई चीज़ जोड़ सकते हैं।', 'Yahin se aap plus Hearing, plus Order ya plus Document dabakar is case mein nayi cheez jod sakte hain.', async (pg, h) => { await pg.mouse.wheel(0, -2000); await h.wait(400); await h.move(pg.getByRole('button', { name: '+ Hearing' })); await h.wait(1200); await h.move(pg.getByRole('button', { name: '+ Order' })); await h.wait(1200); await h.move(pg.getByRole('button', { name: '+ Document' })); await h.wait(1200); })],
     'एक case, एक workspace: orders, hearings और documents सब एक जगह।', 'Ek case, ek workspace: orders, hearings aur documents sab ek jagah.'),
 
