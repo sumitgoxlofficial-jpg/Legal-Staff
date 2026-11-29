@@ -22,7 +22,7 @@ S.forEach((sc, i) => { sc.file = join(TMP, `n${i}.mp3`); execFileSync('edge-tts'
 
 const srv = spawn('python3', ['-m', 'http.server', '8128', '--directory', ROOT], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 1000));
 const b = await chromium.launch();
-const ctx = await demoContext(b, 'http://localhost:8128', { extra: { recordVideo: { dir: TMP, size: { width: 1920, height: 1080 } } } });
+const ctx = await demoContext(b, 'http://localhost:8128', { plan: chapter.plan, extra: { recordVideo: { dir: TMP, size: { width: 1920, height: 1080 } } } });
 await ctx.addInitScript(logo => {
   const init = () => {
   const s = document.createElement('style'); s.textContent = `#vo-card{pointer-events:none;position:fixed;inset:0;z-index:99999;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:'Instrument Sans',system-ui,sans-serif;text-align:center;padding:0 160px;transition:opacity .6s}

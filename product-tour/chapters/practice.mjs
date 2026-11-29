@@ -1,16 +1,16 @@
 // Practice-software chapters recorded in the real app with the fictional demo account + the app's own "Load demo data" sample records.
 // Narration only describes what the screen shows or what the feature pages (features/*.html, README) state; no AI, WhatsApp, payment or
 // server-only feature is demonstrated, because the browser-only demo mode has no server behind it.
-const nav = label => async (pg, h) => { await h.click(pg.getByText(label, { exact: true }).first()); await h.wait(1500); };
-const scroll = (px = 500) => async (pg, h) => { await pg.mouse.wheel(0, px); await h.wait(1200); };
+export const nav = label => async (pg, h) => { await h.click(pg.getByText(label, { exact: true }).first()); await h.wait(1500); };
+export const scroll = (px = 500) => async (pg, h) => { await pg.mouse.wheel(0, px); await h.wait(1200); };
 const both = (...fs) => async (pg, h) => { for (const f of fs) await f(pg, h); };
 const intro = (t, n) => ({ card: [t, `Legal Staff · Chapter ${String(n).padStart(2, '0')}`], sub: '', say: '' });
 const outro = (say, sub) => ({ card: ['Thank you', 'legalstaff.in'], sub, say });
-const mk = (n, id, title, introSay, introSub, scenes, outroSay, outroSub, opts = {}) => ({
-  id: `ep${String(n).padStart(2, '0')}-${id}`, title, number: n, demoData: opts.demoData !== false,
+export const mk = (n, id, title, introSay, introSub, scenes, outroSay, outroSub, opts = {}) => ({
+  id: `ep${String(n).padStart(2, '0')}-${id}`, title, number: n, demoData: opts.demoData !== false, plan: opts.plan,
   scenes: [{ card: [title, `Legal Staff · Chapter ${String(n).padStart(2, '0')}`], say: introSay, sub: introSub }, ...scenes, outro(outroSay, outroSub)]
 });
-const S = (say, sub, run) => ({ say, sub, run });
+export const S = (say, sub, run) => ({ say, sub, run });
 
 export const chapters = [
   mk(3, 'platform-overview', 'Platform Overview',
