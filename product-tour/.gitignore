@@ -1,3 +1,3 @@
-# Large media stays out of Git (see product-tour/documentation/README.md)
 videos/*.mp4
-videos/.rec/
+videos/*.srt
+videos/.rec*/
