@@ -30,9 +30,9 @@ export const chapters = [
   mk(9, 'court-orders', 'Court Orders',
     'नमस्ते! इस chapter में हम Court Orders section देखेंगे।', 'Namaste! Is chapter mein hum Court Orders section dekhenge.',
     [S('Sidebar से Court Orders खोलिए। यहाँ आपके case के सभी orders एक list में आते हैं।', 'Sidebar se Court Orders kholiye. Yahan aapke case ke sabhi orders ek list mein aate hain.', nav('Court Orders')),
-     S('हर order के साथ उसका summary और अगली hearing की date दिखती है। Date आपके confirm करने के बाद ही diary में जाती है।', 'Har order ke saath uska summary aur agli hearing ki date dikhti hai. Date aapke confirm karne ke baad hi diary mein jaati hai.', scroll(400)),
+     S('हर order के साथ उसका summary और अगली hearing की date दिखती है। Settings में तारीख अपने आप जोड़ना चालू हो तो वह सीधे calendar में जुड़ जाती है, और बंद हो तो आपके confirm करने पर।', 'Har order ke saath uska summary aur agli hearing ki date dikhti hai. Settings mein taareekh apne aap jodna chalu ho to woh seedhe calendar mein jud jaati hai, aur band ho to aapke confirm karne par.', scroll(400)),
      S('नया order जोड़ने के लिए Upload court order का option है, जहाँ आप text paste कर सकते हैं या file upload कर सकते हैं।', 'Naya order jodne ke liye Upload court order ka option hai, jahan aap text paste kar sakte hain ya file upload kar sakte hain.', async (pg, h) => { await pg.mouse.wheel(0, -800); await h.wait(1500); })],
-    'याद रखिए, हर date की final पुष्टि आपके हाथ में रहती है।', 'Yaad rakhiye, har date ki final pushti aapke haath mein rehti hai.'),
+    'याद रखिए, हर तारीख हमेशा मूल order से मिला लीजिए।', 'Yaad rakhiye, har taareekh hamesha mool order se mila lijiye.'),
 
   mk(10, 'hearings-causelist', 'Hearings Calendar and Daily Causelist',
     'नमस्ते! अब देखते हैं Hearings calendar और Daily Causelist।', 'Namaste! Ab dekhte hain Hearings calendar aur Daily Causelist.',
