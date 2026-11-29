@@ -25,7 +25,7 @@ const b = await chromium.launch();
 const ctx = await demoContext(b, 'http://localhost:8128', { extra: { recordVideo: { dir: TMP, size: { width: 1920, height: 1080 } } } });
 await ctx.addInitScript(logo => {
   const init = () => {
-  const s = document.createElement('style'); s.textContent = `#vo-card{position:fixed;inset:0;z-index:99999;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:'Instrument Sans',system-ui,sans-serif;text-align:center;padding:0 160px;transition:opacity .6s}
+  const s = document.createElement('style'); s.textContent = `#vo-card{pointer-events:none;position:fixed;inset:0;z-index:99999;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:'Instrument Sans',system-ui,sans-serif;text-align:center;padding:0 160px;transition:opacity .6s}
   #vo-card img{width:96px}#vo-card h1{font-size:84px;line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0;max-width:1500px}#vo-card p{font-size:34px;color:#BDBDBD;margin:0}
   #vo-cap{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:99998;background:rgba(10,10,10,.92);color:#fff;font:600 36px/1.25 'Instrument Sans',system-ui,sans-serif;padding:18px 36px;border-radius:16px;max-width:1500px;text-align:center;opacity:0;transition:opacity .4s;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:none}
   #vo-cur{position:fixed;z-index:100000;width:26px;height:26px;border-radius:50%;background:rgba(10,10,10,.85);border:3px solid #fff;box-shadow:0 0 0 2px rgba(10,10,10,.5);pointer-events:none;left:-50px;top:-50px;transform:translate(-50%,-50%)}
