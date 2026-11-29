@@ -30,7 +30,7 @@ await ctx.addInitScript(logo => {
   #vo-cap{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:99998;background:rgba(10,10,10,.92);color:#fff;font:600 36px/1.25 'Instrument Sans',system-ui,sans-serif;padding:18px 36px;border-radius:16px;max-width:1500px;text-align:center;opacity:0;transition:opacity .4s;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:none}
   #vo-cur{position:fixed;z-index:100000;width:26px;height:26px;border-radius:50%;background:rgba(10,10,10,.85);border:3px solid #fff;box-shadow:0 0 0 2px rgba(10,10,10,.5);pointer-events:none;left:-50px;top:-50px;transform:translate(-50%,-50%)}
   .vo-rip{position:fixed;z-index:99999;width:20px;height:20px;border-radius:50%;border:4px solid #0A0A0A;pointer-events:none;transform:translate(-50%,-50%);animation:vorip .6s ease-out forwards}@keyframes vorip{to{width:90px;height:90px;opacity:0}}`; document.head.appendChild(s);
-  const c = document.createElement('div'); c.id = 'vo-card'; c.style.opacity = 0; c.style.pointerEvents = 'none'; c.innerHTML = `<img src="${logo}" alt=""><h1></h1><p></p>`; document.body.appendChild(c);
+  const c = document.createElement('div'); c.id = 'vo-card'; c.style.opacity = 1; c.style.transition = 'none'; setTimeout(() => { c.style.transition = ''; }, 100); c.innerHTML = `<img src="${logo}" alt=""><h1></h1><p></p>`; document.body.appendChild(c);
   const k = document.createElement('div'); k.id = 'vo-cap'; document.body.appendChild(k); const u = document.createElement('div'); u.id = 'vo-cur'; document.body.appendChild(u);
   document.addEventListener('mousemove', e => { u.style.left = e.clientX + 'px'; u.style.top = e.clientY + 'px'; }, true);
   document.addEventListener('mousedown', e => { const r = document.createElement('div'); r.className = 'vo-rip'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.appendChild(r); setTimeout(() => r.remove(), 700); }, true);
@@ -57,7 +57,7 @@ const starts = [];
 for (let i = 0; i < S.length; i++) {
   const sc = S[i], t = Date.now();
   starts.push(t - T0);
-  if (sc.card) { await pg.evaluate(([a, c]) => window.__card(a, c, true), sc.card); await pg.waitForTimeout(Math.max(sc.len + 1, 4) * 1000 - (i === 0 ? Math.max(0, t - T0 - 1500) : 0)); await pg.evaluate(() => window.__card('', '', false)); await pg.waitForTimeout(700); continue; }
+  if (sc.card) { await pg.evaluate(([a, c]) => window.__card(a, c, true), sc.card); await pg.waitForTimeout(Math.max(sc.len + 1, 4) * 1000); await pg.evaluate(() => window.__card('', '', false)); await pg.waitForTimeout(700); continue; }
   await pg.evaluate(c => window.__cap(c), sc.sub);
   if (sc.run) await sc.run(pg, h);
   const left = sc.len * 1000 + 800 - (Date.now() - t); if (left > 0) await pg.waitForTimeout(left);

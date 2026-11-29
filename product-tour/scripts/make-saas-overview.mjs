@@ -20,6 +20,7 @@ const srv = spawn('python3', ['-m', 'http.server', '8127', '--directory', ROOT],
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir: TMP, size: { width: 1920, height: 1080 } } });
 await ctx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.LS_CONFIG={googleClientId:"",supabaseUrl:"",supabaseKey:""};' }));
+const T0 = Date.now();   // recording starts at page creation
 const pg = await ctx.newPage();
 await pg.goto('http://localhost:8127/', { waitUntil: 'networkidle' });
 await pg.evaluate(() => { document.querySelectorAll('[class*=consent],[id*=consent]').forEach(e => e.remove()); });
@@ -35,7 +36,7 @@ await pg.evaluate(logo => {
   window.__cap = t => { k.textContent = t || ''; k.style.opacity = t ? 1 : 0; };
 }, logo);
 const wait = ms => pg.waitForTimeout(ms);
-const T0 = Date.now(), starts = [];
+const starts = [];
 const sub = t => pg.evaluate(c => window.__cap(c), t);
 for (let i = 0; i < SCENES.length; i++) {
   const sc = SCENES[i], hold = Math.max(sc.len + 1.2, 4) * 1000;
