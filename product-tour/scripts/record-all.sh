@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.."
 [ -z "$SKIP_OVERVIEW" ] && node product-tour/scripts/make-saas-overview.mjs
 run() { [ -n "$SKIP_EXISTING" ] && ls product-tour/videos/$2.mp4 >/dev/null 2>&1 && return 0; node product-tour/scripts/record-chapter.mjs $1 $3 || echo "FAILED $2"; }
 [ -z "$SKIP_EXISTING" ] && node product-tour/scripts/record-chapter.mjs product-tour/chapters/ep08.mjs || true
-for f in practice practice2; do
+for f in practice practice2 practice3; do
   for id in $(node -e "import('./product-tour/chapters/$f.mjs').then(m=>console.log(m.chapters.map(c=>c.id).join(' ')))"); do
     run product-tour/chapters/$f.mjs $id $id
   done
