@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="/static/tour.css">
 <style>
 body{margin:0;background:#FFFFFF;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
@@ -251,6 +252,17 @@ a,button{transition:background-color .2s,color .2s,border-color .2s,box-shadow .
       {{ audArt }}
     </div>
     {{ featGrid }}
+  </div>
+</section>
+
+<section id="product-tour" class="ls-tour tour-sec" data-tour-section style="display:none;border-top:1px solid #EDEDEC">
+  <div class="tour-wrap">
+    <div class="tour-head ls-reveal">
+      <p class="tour-kicker">Product Tour</p>
+      <h2>Explore Legal Staff – Complete Product Tour</h2>
+      <p>Learn how Legal Staff works through simple, step-by-step video tutorials. Explore sign-up and firm setup, court orders and the diary, the AI tools and the advocate directory.</p>
+    </div>
+    <div id="tour-home"></div>
   </div>
 </section>
 
@@ -1059,6 +1071,8 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/static/consent.js" defer></script>
+<script src="/static/tour.js" defer></script>
+<script src="/static/tour-home.js" defer></script>
 <script src="/static/ambient.js" defer></script>
 </body>
 </html>
