@@ -10,7 +10,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { demoContext } from '../demo/demo-session.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), OUT = join(ROOT, 'product-tour', 'videos');
-const chapter = await import(pathToFileURL(resolve(process.argv[2])).href);
+const mod = await import(pathToFileURL(resolve(process.argv[2])).href);
+const chapter = mod.chapters ? mod.chapters.find(c => c.id === process.argv[3]) : mod;
+if (!chapter) throw new Error('chapter not found');
 const TMP = join(OUT, '.rec-' + chapter.id); mkdirSync(TMP, { recursive: true });
 const logo = 'data:image/png;base64,' + readFileSync(join(ROOT, 'assets', 'ls-mark-white.png')).toString('base64');
 const proxy = process.env.HTTPS_PROXY ? ['--proxy', process.env.HTTPS_PROXY] : [];
@@ -21,9 +23,8 @@ S.forEach((sc, i) => { sc.file = join(TMP, `n${i}.mp3`); execFileSync('edge-tts'
 const srv = spawn('python3', ['-m', 'http.server', '8128', '--directory', ROOT], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 1000));
 const b = await chromium.launch();
 const ctx = await demoContext(b, 'http://localhost:8128', { extra: { recordVideo: { dir: TMP, size: { width: 1920, height: 1080 } } } });
-const pg = await ctx.newPage();
-await pg.goto('http://localhost:8128/app.html', { waitUntil: 'networkidle' }); await pg.waitForTimeout(2500);
-await pg.evaluate(logo => {
+await ctx.addInitScript(logo => {
+  const init = () => {
   const s = document.createElement('style'); s.textContent = `#vo-card{position:fixed;inset:0;z-index:99999;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:'Instrument Sans',system-ui,sans-serif;text-align:center;padding:0 160px;transition:opacity .6s}
   #vo-card img{width:96px}#vo-card h1{font-size:84px;line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0;max-width:1500px}#vo-card p{font-size:34px;color:#BDBDBD;margin:0}
   #vo-cap{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:99998;background:rgba(10,10,10,.92);color:#fff;font:600 36px/1.25 'Instrument Sans',system-ui,sans-serif;padding:18px 36px;border-radius:16px;max-width:1500px;text-align:center;opacity:0;transition:opacity .4s;box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:none}
@@ -35,7 +36,15 @@ await pg.evaluate(logo => {
   document.addEventListener('mousedown', e => { const r = document.createElement('div'); r.className = 'vo-rip'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.appendChild(r); setTimeout(() => r.remove(), 700); }, true);
   window.__card = (h, p, on) => { c.querySelector('h1').textContent = h; c.querySelector('p').textContent = p || ''; c.style.opacity = on ? 1 : 0; };
   window.__cap = t => { k.textContent = t || ''; k.style.opacity = t ? 1 : 0; };
+  };
+  if (document.body) init(); else addEventListener('DOMContentLoaded', init);
 }, logo);
+const T0 = Date.now();                       // the recording starts when the page is created, so every timestamp is relative to this
+const pg = await ctx.newPage();
+await pg.goto('http://localhost:8128/app.html', { waitUntil: 'networkidle' }); await pg.waitForTimeout(1500);
+await pg.evaluate(c => window.__card(c[0], c[1], true), S[0].card || ['Legal Staff', '']);   // set-up happens behind the title card
+if (chapter.demoData) { await pg.getByRole('button', { name: 'Load demo data' }).click(); await pg.waitForTimeout(2500); }
+if (chapter.setup) await chapter.setup(pg);
 // helpers for real, visible actions
 const h = {
   async move(loc) { const bb = await loc.boundingBox(); await pg.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2, { steps: 28 }); await pg.waitForTimeout(250); },
@@ -44,11 +53,11 @@ const h = {
   async select(loc, label) { await loc.scrollIntoViewIfNeeded(); await h.move(loc); await loc.selectOption({ label }); await pg.waitForTimeout(400); },
   wait: ms => pg.waitForTimeout(ms)
 };
-const T0 = Date.now(), starts = [];
+const starts = [];
 for (let i = 0; i < S.length; i++) {
   const sc = S[i], t = Date.now();
   starts.push(t - T0);
-  if (sc.card) { await pg.evaluate(([a, c]) => window.__card(a, c, true), sc.card); await pg.waitForTimeout(Math.max(sc.len + 1, 4) * 1000); await pg.evaluate(() => window.__card('', '', false)); await pg.waitForTimeout(700); continue; }
+  if (sc.card) { await pg.evaluate(([a, c]) => window.__card(a, c, true), sc.card); await pg.waitForTimeout(Math.max(sc.len + 1, 4) * 1000 - (i === 0 ? Math.max(0, t - T0 - 1500) : 0)); await pg.evaluate(() => window.__card('', '', false)); await pg.waitForTimeout(700); continue; }
   await pg.evaluate(c => window.__cap(c), sc.sub);
   if (sc.run) await sc.run(pg, h);
   const left = sc.len * 1000 + 800 - (Date.now() - t); if (left > 0) await pg.waitForTimeout(left);
