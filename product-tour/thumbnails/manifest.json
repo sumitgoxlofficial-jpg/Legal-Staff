@@ -1,0 +1,117 @@
+[
+ {
+  "episode": 1,
+  "file": "episode-01.png",
+  "source": "live screenshot of /"
+ },
+ {
+  "episode": 2,
+  "file": "episode-02.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 3,
+  "file": "episode-03.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 4,
+  "file": "episode-04.png",
+  "source": "live screenshot of /"
+ },
+ {
+  "episode": 5,
+  "file": "episode-05.png",
+  "source": "live screenshot of /app.html"
+ },
+ {
+  "episode": 6,
+  "file": "episode-06.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 7,
+  "file": "episode-07.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 8,
+  "file": "episode-08.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 9,
+  "file": "episode-09.png",
+  "source": "live screenshot of /features/ai-court-order-reader.html"
+ },
+ {
+  "episode": 10,
+  "file": "episode-10.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 11,
+  "file": "episode-11.png",
+  "source": "live screenshot of /tools/limitation-period-calculator.html"
+ },
+ {
+  "episode": 12,
+  "file": "episode-12.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 13,
+  "file": "episode-13.png",
+  "source": "live screenshot of /features/ai-legal-research-workspace.html"
+ },
+ {
+  "episode": 14,
+  "file": "episode-14.png",
+  "source": "live screenshot of /features/ai-legal-research-workspace.html"
+ },
+ {
+  "episode": 15,
+  "file": "episode-15.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 16,
+  "file": "episode-16.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 17,
+  "file": "episode-17.png",
+  "source": "live screenshot of /directory.html"
+ },
+ {
+  "episode": 18,
+  "file": "episode-18.png",
+  "source": "live screenshot of /directory.html"
+ },
+ {
+  "episode": 19,
+  "file": "episode-19.png",
+  "source": "live screenshot of /directory.html after clicking \"Apply for a profile\""
+ },
+ {
+  "episode": 20,
+  "file": "episode-20.png",
+  "source": "live screenshot of /directory.html after clicking \"Check status\""
+ },
+ {
+  "episode": 21,
+  "file": "episode-21.png",
+  "source": "live screenshot of /features/chamber-team-chat.html"
+ },
+ {
+  "episode": 22,
+  "file": "episode-22.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ },
+ {
+  "episode": 23,
+  "file": "episode-23.png",
+  "source": "typographic panel (feature is behind sign-in; no screenshot faked)"
+ }
+]

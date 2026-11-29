@@ -133,7 +133,7 @@
   }
 
   // ---------- layout ----------
-  const TABS = [['overview', 'Overview'], ['firms', 'Firms & users'], ['payments', 'Payments'], ['coupons', 'Coupons'], ['support', 'Support'], ['expenses', 'Expenses'], ['esign', 'E-Signing'], ['settings', 'Settings']];
+  const TABS = [['overview', 'Overview'], ['firms', 'Firms & users'], ['payments', 'Payments'], ['coupons', 'Coupons'], ['support', 'Support'], ['expenses', 'Expenses'], ['tour', 'Product Tour'], ['esign', 'E-Signing'], ['settings', 'Settings']];
   function shell() {
     root.innerHTML = `<header class="top"><div class="wrap">
         <div class="brand"><img src="assets/ls-mark-black.png" alt="">Legal Staff <small>Admin</small></div>
@@ -349,6 +349,66 @@
     p.querySelectorAll('[data-id]').forEach(b => b.onclick = async () => { if (!confirm('Delete this expense?')) return; await api('expense_delete', { id: b.dataset.id }); go('expenses'); });
   };
 
+
+  // ---------- Product Tour videos (functions/admin tour_* actions; table product_tour_videos; bucket product-tour) ----------
+  VIEWS.tour = async p => {
+    const { videos, prefixes } = await api('tour_list');
+    const CATS = ['Getting Started', 'Registration', 'Cases & Orders', 'AI Workspace', 'Directory', 'Team & Billing'];
+    const dur = s => s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : '—';
+    const pub = videos.filter(v => v.is_published).length;
+    p.innerHTML = `<div class="row between"><div><h1>Product Tour</h1><p class="sub">Tutorial videos shown on the home page and at /product-tour. Only <b>published</b> episodes are public; an episode can be published only when it has a video, a thumbnail and a duration. ${pub} of ${videos.length} published.</p></div><button class="btn pri" id="nw">New episode</button></div>
+      <div class="card"><div class="tscroll"><table><thead><tr><th>Ep</th><th>Title</th><th>Category</th><th>Media</th><th>Status</th><th></th></tr></thead><tbody>
+      ${videos.length ? videos.map((v, i) => `<tr data-id="${v.id}"><td class="mono strong">${String(v.episode_number).padStart(2, '0')}</td><td>${esc(v.title)}${v.is_featured ? ' <span class="chip c-info">Featured</span>' : ''}<div class="muted small">/product-tour/${esc(v.slug)} · ${dur(v.duration_seconds)} · ${esc(v.language)}</div></td><td>${esc(v.category)}</td>
+        <td class="small">${v.video_url ? '✓ video' : '✗ video'} · ${v.thumbnail_url ? '✓ thumb' : '✗ thumb'} · ${v.subtitles_url ? '✓ EN' : '✗ EN'} ${v.subtitles_hi_url ? '· ✓ HI' : ''}</td>
+        <td>${v.is_published ? '<span class="chip c-good">Published</span>' : '<span class="chip c-mut">Draft</span>'}</td>
+        <td style="text-align:right;white-space:nowrap"><button class="btn sm" data-a="up" ${i ? '' : 'disabled'} title="Move up">↑</button> <button class="btn sm" data-a="down" ${i < videos.length - 1 ? '' : 'disabled'} title="Move down">↓</button> <button class="btn sm" data-a="preview">Preview</button> <button class="btn sm" data-a="edit">Edit</button> <button class="btn sm" data-a="pub">${v.is_published ? 'Unpublish' : 'Publish'}</button> <button class="btn sm danger" data-a="del">Delete</button></td></tr>`).join('') : '<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">No episodes yet. Use New episode to add the first one.</td></tr>'}
+      </tbody></table></div></div>`;
+    const byId = id => videos.find(v => v.id === id);
+    p.querySelector('#nw').onclick = () => edit(null);
+    p.querySelectorAll('tr[data-id] [data-a]').forEach(b => b.onclick = async () => {
+      const v = byId(b.closest('tr').dataset.id), a = b.dataset.a;
+      try {
+        if (a === 'edit') return edit(v);
+        if (a === 'preview') return preview(v);
+        if (a === 'pub') { if (!v.is_published && !confirm('Publish episode ' + v.episode_number + ' "' + v.title + '"? It becomes visible to everyone. Have you previewed it?')) return; await api('tour_publish', { id: v.id, publish: !v.is_published }); toast(v.is_published ? 'Unpublished' : 'Published'); return go('tour'); }
+        if (a === 'del') { if (!confirm('Delete episode ' + v.episode_number + ' "' + v.title + '"? This removes it from the library. Uploaded files stay in storage.')) return; await api('tour_delete', { id: v.id, confirm: true }); toast('Deleted'); return go('tour'); }
+        if (a === 'up' || a === 'down') { const ids = videos.map(x => x.id), i = ids.indexOf(v.id), j = a === 'up' ? i - 1 : i + 1; [ids[i], ids[j]] = [ids[j], ids[i]]; await api('tour_reorder', { ids }); return go('tour'); }
+      } catch (e) { toast(e.message); }
+    });
+    function preview(v) {
+      modal(`<h2 style="margin-top:0">Preview · Episode ${v.episode_number}</h2><p class="muted small">This is how the player will load the episode. It is ${v.is_published ? 'published' : 'NOT public yet'}.</p>
+        ${v.video_url ? `<video controls preload="metadata" playsinline poster="${esc(v.thumbnail_url)}" style="width:100%;border-radius:10px;background:#000;aspect-ratio:16/9">${v.subtitles_url ? `<track kind="captions" srclang="en" label="English" src="${esc(v.subtitles_url)}">` : ''}${v.subtitles_hi_url ? `<track kind="captions" srclang="hi" label="हिन्दी" src="${esc(v.subtitles_hi_url)}">` : ''}<source src="${esc(v.video_url)}" type="video/mp4"></video>` : '<div class="card err">No video file yet.</div>'}
+        <h3>${esc(v.title)}</h3><p>${esc(v.description)}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-close>Close</button></div>`, (m, close) => { m.querySelector('[data-close]').onclick = close; });
+    }
+    function edit(v) {
+      const n = v ? v.episode_number : (videos.reduce((a, x) => Math.max(a, x.episode_number), 0) + 1), val = (k, d = '') => esc(v && v[k] != null ? v[k] : d);
+      modal(`<h2 style="margin-top:0">${v ? 'Edit episode ' + v.episode_number : 'New episode'}</h2><form id="tf" style="display:grid;gap:12px">
+        <div class="row" style="gap:12px"><label class="f" style="width:110px">Episode no.<input name="episode_number" type="number" min="1" max="999" required value="${n}"></label><label class="f grow">Title<input name="title" required maxlength="140" value="${val('title')}"></label></div>
+        <label class="f">Description<textarea name="description" rows="3" maxlength="1000">${val('description')}</textarea></label>
+        <div class="row" style="gap:12px"><label class="f grow">Category<select name="category">${CATS.concat(v && !CATS.includes(v.category) ? [v.category] : []).map(c => `<option ${v && v.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label><label class="f grow">Series<input name="series_name" maxlength="120" value="${val('series_name')}"></label><label class="f" style="width:120px">Language<input name="language" maxlength="30" value="${val('language', 'Hinglish')}"></label></div>
+        <div class="row" style="gap:12px"><label class="f" style="width:150px">Duration (seconds)<input name="duration_seconds" type="number" min="1" max="14400" value="${val('duration_seconds')}"></label><label class="f grow">URL slug<input name="slug" maxlength="80" value="${val('slug')}" placeholder="episode-${String(n).padStart(2, '0')}"></label></div>
+        ${[['thumbnail_url', 'Thumbnail (PNG/JPG/WebP, max 2 MB, 1280×720)', 'thumbnail', 'image/png,image/jpeg,image/webp'], ['video_url', 'Video (MP4 H.264/AAC, max 200 MB)', 'video', 'video/mp4'], ['subtitles_url', 'English subtitles (.vtt)', 'subtitles', '.vtt,text/vtt'], ['subtitles_hi_url', 'Hindi subtitles (.vtt, optional)', 'subtitles', '.vtt,text/vtt']].map(([k, l, kind, acc]) => `<label class="f">${l}<span class="row" style="gap:8px"><input name="${k}" class="grow" value="${val(k)}" placeholder="https://…"><input type="file" data-k="${k}" data-kind="${kind}" accept="${acc}" style="width:auto;height:auto;border:0;padding:0"></span></label>`).join('')}
+        <div class="row" style="gap:18px"><label class="row" style="gap:6px"><input type="checkbox" name="is_featured" style="width:auto;height:auto" ${v && v.is_featured ? 'checked' : ''}> Featured</label><label class="row" style="gap:6px"><input type="checkbox" name="is_published" style="width:auto;height:auto" ${v && v.is_published ? 'checked' : ''}> Published (public)</label></div>
+        <div class="muted small">Allowed link hosts: ${prefixes.map(x => esc(x.replace(/^https:\/\//, '').split('/')[0])).join(', ')}. Save the episode before uploading so files are filed under its number.</div>
+        <div class="err" id="te" style="color:var(--bad)"></div><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>`, (m, close) => {
+        m.querySelector('[data-close]').onclick = close;
+        const f = m.querySelector('#tf'), er = m.querySelector('#te');
+        m.querySelectorAll('input[type=file]').forEach(fi => fi.onchange = async () => {
+          const file = fi.files[0]; if (!file) return; er.textContent = 'Uploading ' + file.name + '…';
+          try {
+            const num = Number(f.elements.episode_number.value);
+            const up = await api('tour_upload', { kind: fi.dataset.kind, contentType: file.type || (file.name.endsWith('.vtt') ? 'text/vtt' : ''), size: file.size, episode: num });
+            const r = await sb.storage.from('product-tour').uploadToSignedUrl(up.path, up.token, file, { contentType: file.type || 'text/vtt' }); if (r.error) throw r.error;
+            f.elements[fi.dataset.k].value = up.publicUrl; er.textContent = 'Uploaded. Press Save to keep it.';
+          } catch (e) { er.textContent = e.message || String(e); }
+        });
+        f.onsubmit = async ev => {
+          ev.preventDefault(); const d = Object.fromEntries(new FormData(f)); d.is_featured = f.elements.is_featured.checked; d.is_published = f.elements.is_published.checked; if (v) d.id = v.id; d.display_order = v ? v.display_order : Number(d.episode_number) * 10;
+          try { await api('tour_save', { video: d }); close(); toast('Saved'); go('tour'); } catch (e) { er.textContent = e.message; }
+        };
+      });
+    }
+  };
 
   // ---------- electronic signing (functions/esign): switches, providers, prices, limits, activity, failures, provider cost ----------
   async function esapi(action, body = {}) {

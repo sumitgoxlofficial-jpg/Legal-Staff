@@ -1,8 +1,10 @@
 // Super admin console API (admin.html). Every call: a signed-in user whose verified email is in public.super_admins.
 // actions: overview · firms · firm_update · payments · coupons · coupon_save · coupon_delete · support · support_reply ·
-//          support_status · expenses · expense_add · expense_delete · settings · settings_save
+//          support_status · expenses · expense_add · expense_delete · settings · settings_save ·
+//          tour_list · tour_save · tour_publish · tour_reorder · tour_delete · tour_upload (Product Tour videos; imports _shared/tour-logic.js, deploy the whole functions/ folder)
 // Deploy with JWT verification off; it checks every caller itself.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { validateVideo, planUpload } from "../_shared/tour-logic.js";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -199,6 +201,39 @@ Deno.serve(async (req: Request) => {
       await admin.from("admin_expenses").insert({ label, amount_paise: amt, spent_on: on }); return json({ ok: true });
     }
     if (action === "expense_delete") { await admin.from("admin_expenses").delete().eq("id", body.id); return json({ ok: true }); }
+
+    // ---- Product Tour videos (table product_tour_videos, bucket product-tour). Browser roles cannot write either. ----
+    const TOUR_PREFIXES = [`${url}/storage/v1/object/public/product-tour/`, ...((Deno.env.get("TOUR_VIDEO_HOSTS") ?? "").split(",").map((h) => h.trim()).filter((h) => /^https:\/\/[^\s]+\/$/.test(h)))];
+    if (action === "tour_list") { const { data, error } = await admin.from("product_tour_videos").select("*").order("display_order").order("episode_number"); if (error) throw error; return json({ videos: data ?? [], prefixes: TOUR_PREFIXES }); }
+    if (action === "tour_save") {
+      const v = validateVideo(body.video, { prefixes: TOUR_PREFIXES });
+      if (!v.ok) return json({ error: Object.values(v.errors)[0], errors: v.errors }, 400);
+      const id = body.video?.id ? String(body.video.id) : null;
+      const q = id ? admin.from("product_tour_videos").update(v.value).eq("id", id) : admin.from("product_tour_videos").insert(v.value);
+      const { data, error } = await q.select().single();
+      if (error) { if (error.code === "23505") throw new Fail("That episode number or slug is already used by another video."); throw error; }
+      return json({ video: data });
+    }
+    if (action === "tour_publish") {
+      const { data: cur } = await admin.from("product_tour_videos").select("*").eq("id", body.id).maybeSingle(); if (!cur) throw new Fail("Video not found.", 404);
+      const v = validateVideo({ ...cur, is_published: !!body.publish }, { prefixes: TOUR_PREFIXES }); if (!v.ok) return json({ error: Object.values(v.errors)[0], errors: v.errors }, 400);
+      const { data, error } = await admin.from("product_tour_videos").update({ is_published: !!body.publish }).eq("id", body.id).select().single(); if (error) throw error; return json({ video: data });
+    }
+    if (action === "tour_reorder") {
+      const ids: string[] = Array.isArray(body.ids) ? body.ids.map(String).slice(0, 500) : []; if (!ids.length) throw new Fail("Nothing to reorder.");
+      for (let i = 0; i < ids.length; i++) { const { error } = await admin.from("product_tour_videos").update({ display_order: (i + 1) * 10 }).eq("id", ids[i]); if (error) throw error; }
+      return json({ ok: true });
+    }
+    if (action === "tour_delete") {
+      if (body.confirm !== true) throw new Fail("Confirm the deletion first.");
+      const { error } = await admin.from("product_tour_videos").delete().eq("id", body.id); if (error) throw error; return json({ ok: true });
+    }
+    if (action === "tour_upload") {   // returns a one-time signed upload URL; the browser PUTs the file straight to storage
+      const plan = planUpload({ kind: body.kind, contentType: body.contentType, size: body.size, episode: body.episode });
+      if (!plan.ok) throw new Fail(plan.error);
+      const { data, error } = await admin.storage.from("product-tour").createSignedUploadUrl(plan.path); if (error) throw error;
+      return json({ path: plan.path, token: data.token, signedUrl: data.signedUrl, publicUrl: `${url}/storage/v1/object/public/product-tour/${plan.path}` });
+    }
 
     const KEYS = ["upi_enabled", "upi_id", "payee_name", "alert_email", "seller_name", "seller_address", "seller_state_code", "seller_gstin", "seller_pan", "seller_email", "seller_phone"];
     if (action === "settings") { const { data } = await admin.from("pay_settings").select(KEYS.join(",")).eq("id", 1).single(); return json({ settings: data, admins: ((await admin.from("super_admins").select("email")).data ?? []).map((a: any) => a.email) }); }

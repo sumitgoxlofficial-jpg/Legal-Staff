@@ -170,5 +170,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/product-tour/:slug",
+      "destination": "/product-tour"
+    }
   ]
 }
