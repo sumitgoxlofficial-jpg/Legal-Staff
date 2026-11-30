@@ -13,7 +13,7 @@ export function pages() {
   <div class="wrap hero-in"><div class="hero-copy">${breadcrumbs([{ name: 'Home', path: '/' }, { name: title, path: '/product-tour' }])}
     <p class="kicker light lh" id="tour-kicker" style="--d:60ms">Explore Legal Staff</p>
     <h1 class="h1 lh" id="tour-h1" style="--d:120ms">Legal Staff Product Tour</h1>
-    <p class="lead lh" id="tour-lead" style="--d:220ms">Learn how Legal Staff works through simple, step-by-step video tutorials.</p>
+    <p class="lead lh" id="tour-lead" style="--d:220ms">Simple Hindi-English videos of the real product. Watch the complete tour, or jump to the chapter you need.</p>
   </div></div></section>
 <section class="tour-sec ls-tour"><div class="tour-wrap in-page"><div id="tour-root" aria-live="polite"><noscript><div class="tour-empty">The Product Tour needs JavaScript to play videos. You can still read how each feature works on the <a href="/features"><u>Features</u></a> page.</div></noscript></div></div></section>`;
   return [{ path: '/product-tour', html: page({ head, body, active: '', scripts: ['/static/tour.js', '/static/tour-boot.js'] }), priority: 0.5, changefreq: 'weekly', noindex: !TOUR_LIVE }];
