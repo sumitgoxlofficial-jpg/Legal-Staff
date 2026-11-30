@@ -48,9 +48,9 @@ for (const v of videos) {
   .cat{position:absolute;left:64px;bottom:56px;font-size:22px;color:#CFCFCF;border:1.5px solid #444;border-radius:999px;padding:8px 20px;font-weight:500}
   .frame{position:absolute;left:690px;top:96px;width:540px;height:528px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1.5px #3a3a3a}
   .frame .bar{height:34px;background:#ECECEA;display:flex;align-items:center;gap:7px;padding:0 14px}.frame .bar i{width:10px;height:10px;border-radius:50%;background:#C9C9C6}
-  .frame img.s{display:block;width:540px;height:494px;object-fit:cover;object-position:left top}</style></head><body><div class="grid"></div>
+  .frame{position:absolute}.frame .w{width:540px;height:494px;overflow:hidden}.frame img.s{display:block;height:650px;width:auto;max-width:none}</style></head><body><div class="grid"></div>
   <div class="brand"><img src="${logo}" alt="">Legal Staff<span>Product Tour</span></div><div class="ep">${label}</div><h1>${v.title.replace(/&/g, '&amp;')}</h1><div class="cat">${v.category}</div>
-  <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img class="s" src="${img}" alt=""></div></body></html>`, { waitUntil: 'networkidle' });
+  <div class="frame"><div class="bar"><i></i><i></i><i></i></div><div class="w"><img class="s" src="${img}" alt=""></div></div></body></html>`, { waitUntil: 'networkidle' });
   await pg.evaluate(() => document.fonts.ready);
   await pg.screenshot({ path: join(TMP, v.slug + '-t.png'), clip: { x: 0, y: 0, width: 1280, height: 720 } });
   execFileSync('python3', ['-c', `from PIL import Image; Image.open(r'${join(TMP, v.slug + '-t.png')}').convert('RGB').save(r'${join(THUMBS, v.slug + '.webp')}','WEBP',quality=82)`]);

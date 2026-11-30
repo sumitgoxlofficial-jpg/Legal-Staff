@@ -1,0 +1,650 @@
+{
+ "updated": "2026-11-30",
+ "videos": [
+  {
+   "slug": "complete-product-tour",
+   "kind": "guide",
+   "title": "Legal Staff – Complete Product Tour",
+   "subtitle": "Poora product tour: sign-up se lekar cases, court orders, AI tools aur directory tak",
+   "description": "The whole of the Legal Staff practice software in 30 short videos, played one after another. Recorded on a demo firm with made-up data.",
+   "category": "Getting Started",
+   "seconds": 1653,
+   "sources": [
+    "legal-staff-overview",
+    "platform-overview",
+    "plans-and-free-trial",
+    "my-workspace",
+    "cases",
+    "dashboard",
+    "adding-clients-and-cases",
+    "court-orders",
+    "hearings-causelist",
+    "legal-deadlines",
+    "documents-evidence",
+    "labels",
+    "court-intelligence",
+    "orders-by-date-and-notification",
+    "display-board",
+    "advocate-directory",
+    "client-portal",
+    "reports",
+    "settings",
+    "team",
+    "billing-finance",
+    "subscription",
+    "ai-case-brain",
+    "reading-a-court-order",
+    "limitation-calculator",
+    "drafting-studio",
+    "legal-research",
+    "ai-agents",
+    "adding-a-hearing",
+    "directory-application"
+   ],
+   "chapters": [
+    {
+     "at": 0,
+     "label": "Legal Staff – Overview"
+    },
+    {
+     "at": 104,
+     "label": "Platform Overview"
+    },
+    {
+     "at": 167,
+     "label": "Choose a Plan and Start Your Free Trial"
+    },
+    {
+     "at": 218,
+     "label": "My Workspace"
+    },
+    {
+     "at": 268,
+     "label": "Cases and the Case Workspace"
+    },
+    {
+     "at": 338,
+     "label": "Understanding Your Dashboard"
+    },
+    {
+     "at": 392,
+     "label": "Adding Clients and Cases"
+    },
+    {
+     "at": 479,
+     "label": "Court Orders"
+    },
+    {
+     "at": 535,
+     "label": "Hearings Calendar and Daily Causelist"
+    },
+    {
+     "at": 573,
+     "label": "Legal Deadlines and Limitation"
+    },
+    {
+     "at": 614,
+     "label": "Documents and Evidence"
+    },
+    {
+     "at": 648,
+     "label": "Labels"
+    },
+    {
+     "at": 696,
+     "label": "Court Intelligence"
+    },
+    {
+     "at": 751,
+     "label": "Orders by Date and by Notification"
+    },
+    {
+     "at": 809,
+     "label": "Display Board"
+    },
+    {
+     "at": 850,
+     "label": "Exploring the Advocate Directory"
+    },
+    {
+     "at": 902,
+     "label": "Client Portal"
+    },
+    {
+     "at": 950,
+     "label": "Reports"
+    },
+    {
+     "at": 1007,
+     "label": "Settings"
+    },
+    {
+     "at": 1057,
+     "label": "Team Management"
+    },
+    {
+     "at": 1094,
+     "label": "Billing and Finance"
+    },
+    {
+     "at": 1127,
+     "label": "Your Subscription"
+    },
+    {
+     "at": 1171,
+     "label": "AI Case Brain"
+    },
+    {
+     "at": 1235,
+     "label": "Reading a Court Order and the Next Date"
+    },
+    {
+     "at": 1313,
+     "label": "Limitation Tracker and Calculator"
+    },
+    {
+     "at": 1371,
+     "label": "AI Drafting Studio"
+    },
+    {
+     "at": 1431,
+     "label": "AI Legal Research"
+    },
+    {
+     "at": 1488,
+     "label": "AI Agents"
+    },
+    {
+     "at": 1546,
+     "label": "Adding a Hearing to a Case"
+    },
+    {
+     "at": 1596,
+     "label": "Applying for a Directory Profile"
+    }
+   ],
+   "date": "2026-11-30",
+   "language": "Hindi-English"
+  },
+  {
+   "slug": "legal-staff-overview",
+   "kind": "part",
+   "part": 1,
+   "title": "Legal Staff – Overview",
+   "subtitle": "Namaste! Legal Staff mein aapka swagat hai. Yeh Bharatiya advocates aur law firms ke liye practice management software hai.",
+   "description": "A 2-minute look at the Legal Staff landing page: one workspace for cases, court orders, hearing dates, documents, AI tools and billing.",
+   "category": "Getting Started",
+   "seconds": 104,
+   "language": "Hindi-English",
+   "sources": [
+    "legal-staff-overview"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "platform-overview",
+   "kind": "part",
+   "part": 3,
+   "title": "Platform Overview",
+   "subtitle": "Namaste! Is chapter mein hum Legal Staff ke sabhi modules par ek nazar daalenge.",
+   "description": "A walk through the sidebar: Overview, Case management, Court and orders, Records, AI and Firm modules.",
+   "category": "Getting Started",
+   "seconds": 63,
+   "language": "Hindi-English",
+   "sources": [
+    "platform-overview"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "plans-and-free-trial",
+   "kind": "part",
+   "part": 4,
+   "title": "Choose a Plan and Start Your Free Trial",
+   "subtitle": "Namaste! Ab dekhte hain ki Legal Staff shuru kaise karein.",
+   "description": "The Solo, Professional and Firm plans on the home page and how the 7-day free trial starts.",
+   "category": "Getting Started",
+   "seconds": 51,
+   "language": "Hindi-English",
+   "sources": [
+    "plans-and-free-trial"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "my-workspace",
+   "kind": "part",
+   "part": 5,
+   "title": "My Workspace",
+   "subtitle": "Namaste! Is chapter mein hum My Workspace dekhenge, jo aapke apne kaam ka ek panna hai.",
+   "description": "Your own tasks, the hearings of the next seven days and private notes on one page.",
+   "category": "Getting Started",
+   "seconds": 50,
+   "language": "Hindi-English",
+   "sources": [
+    "my-workspace"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "cases",
+   "kind": "part",
+   "part": 6,
+   "title": "Cases and the Case Workspace",
+   "subtitle": "Namaste! Ab dekhte hain Cases, jo Legal Staff ka sabse zaroori hissa hai.",
+   "description": "The case list with its filters, and a case workspace with Overview, Orders, Hearings, Documents and Timeline.",
+   "category": "Cases & Orders",
+   "seconds": 70,
+   "language": "Hindi-English",
+   "sources": [
+    "cases"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "dashboard",
+   "kind": "part",
+   "part": 7,
+   "title": "Understanding Your Dashboard",
+   "subtitle": "Namaste! Dashboard aapka roz ka starting point hai. Aaiye dekhein ismein kya-kya hai.",
+   "description": "Your plan and trial, the four quick actions, today's court intelligence and the briefing preview.",
+   "category": "Getting Started",
+   "seconds": 54,
+   "language": "Hindi-English",
+   "sources": [
+    "dashboard"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "adding-clients-and-cases",
+   "kind": "part",
+   "part": 8,
+   "title": "Adding Clients and Cases",
+   "subtitle": "Is chapter mein hum client aur case add karna seekhenge.",
+   "description": "Add a client in Clients CRM, then create a case with its court, stage and next hearing.",
+   "category": "Cases & Orders",
+   "seconds": 87,
+   "language": "Hindi-English",
+   "sources": [
+    "adding-clients-and-cases"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "court-orders",
+   "kind": "part",
+   "part": 9,
+   "title": "Court Orders",
+   "subtitle": "Namaste! Is chapter mein hum Court Orders section dekhenge.",
+   "description": "The Court Orders list with each order's summary and next hearing date.",
+   "category": "Cases & Orders",
+   "seconds": 56,
+   "language": "Hindi-English",
+   "sources": [
+    "court-orders"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "hearings-causelist",
+   "kind": "part",
+   "part": 10,
+   "title": "Hearings Calendar and Daily Causelist",
+   "subtitle": "Namaste! Ab dekhte hain Hearings calendar aur Daily Causelist.",
+   "description": "Confirmed hearing dates in the calendar, and the daily causelist for planning a court day.",
+   "category": "Court Tools",
+   "seconds": 38,
+   "language": "Hindi-English",
+   "sources": [
+    "hearings-causelist"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "legal-deadlines",
+   "kind": "part",
+   "part": 11,
+   "title": "Legal Deadlines and Limitation",
+   "subtitle": "Namaste! Is chapter mein hum Legal Deadlines dekhenge.",
+   "description": "Where limitation and other deadlines are tracked, and why the final date must be checked against the Act.",
+   "category": "Court Tools",
+   "seconds": 41,
+   "language": "Hindi-English",
+   "sources": [
+    "legal-deadlines"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "documents-evidence",
+   "kind": "part",
+   "part": 12,
+   "title": "Documents and Evidence",
+   "subtitle": "Namaste! Ab dekhte hain Documents aur Evidence sections.",
+   "description": "Case documents and evidence items kept together under the right case.",
+   "category": "Court Tools",
+   "seconds": 34,
+   "language": "Hindi-English",
+   "sources": [
+    "documents-evidence"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "labels",
+   "kind": "part",
+   "part": 13,
+   "title": "Labels",
+   "subtitle": "Namaste! Is chapter mein hum Labels dekhenge.",
+   "description": "Tag cases with labels such as Commercial, Criminal or Family, and open all cases under a label.",
+   "category": "Cases & Orders",
+   "seconds": 48,
+   "language": "Hindi-English",
+   "sources": [
+    "labels"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "court-intelligence",
+   "kind": "part",
+   "part": 14,
+   "title": "Court Intelligence",
+   "subtitle": "Namaste! Ab dekhte hain Court Intelligence.",
+   "description": "Court-by-court figures worked out from your own hearings and recorded outcomes.",
+   "category": "Court Tools",
+   "seconds": 55,
+   "language": "Hindi-English",
+   "sources": [
+    "court-intelligence"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "orders-by-date-and-notification",
+   "kind": "part",
+   "part": 15,
+   "title": "Orders by Date and by Notification",
+   "subtitle": "Namaste! Is chapter mein hum do aur order screens dekhenge.",
+   "description": "Browse orders by day, and by whether the next date still needs your confirmation.",
+   "category": "Cases & Orders",
+   "seconds": 58,
+   "language": "Hindi-English",
+   "sources": [
+    "orders-by-date-and-notification"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "display-board",
+   "kind": "part",
+   "part": 16,
+   "title": "Display Board",
+   "subtitle": "Namaste! Ab dekhte hain Display Board.",
+   "description": "A court-by-court board showing which item is running now and which is next.",
+   "category": "Court Tools",
+   "seconds": 41,
+   "language": "Hindi-English",
+   "sources": [
+    "display-board"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "advocate-directory",
+   "kind": "part",
+   "part": 17,
+   "title": "Exploring the Advocate Directory",
+   "subtitle": "Namaste! Ab dekhte hain public Advocate Directory.",
+   "description": "The public advocate directory: no rankings or paid placement, profiles only after moderator verification.",
+   "category": "Directory",
+   "seconds": 52,
+   "language": "Hindi-English",
+   "sources": [
+    "advocate-directory"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "client-portal",
+   "kind": "part",
+   "part": 18,
+   "title": "Client Portal",
+   "subtitle": "Namaste! Ab dekhte hain Client Portal.",
+   "description": "Choose what each client can see, and preview exactly what they would see.",
+   "category": "Firm & Billing",
+   "seconds": 48,
+   "language": "Hindi-English",
+   "sources": [
+    "client-portal"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "reports",
+   "kind": "part",
+   "part": 19,
+   "title": "Reports",
+   "subtitle": "Namaste! Ab dekhte hain Reports. Yeh Firm plan mein milta hai, isliye humne demo ko Firm plan par rakha hai.",
+   "description": "Live figures and charts from your cases, hearings, tasks and invoices (Firm plan).",
+   "category": "Firm & Billing",
+   "seconds": 57,
+   "language": "Hindi-English",
+   "sources": [
+    "reports"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "settings",
+   "kind": "part",
+   "part": 20,
+   "title": "Settings",
+   "subtitle": "Namaste! Ab dekhte hain Settings.",
+   "description": "Firm profile, your profile, notifications and how court orders are handled.",
+   "category": "Firm & Billing",
+   "seconds": 50,
+   "language": "Hindi-English",
+   "sources": [
+    "settings"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "team",
+   "kind": "part",
+   "part": 21,
+   "title": "Team Management",
+   "subtitle": "Namaste! Is chapter mein hum Team section dekhenge.",
+   "description": "The members of your firm and the member limit that comes with your plan.",
+   "category": "Firm & Billing",
+   "seconds": 37,
+   "language": "Hindi-English",
+   "sources": [
+    "team"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "billing-finance",
+   "kind": "part",
+   "part": 22,
+   "title": "Billing and Finance",
+   "subtitle": "Namaste! Ab dekhte hain Billing and Finance.",
+   "description": "Invoices, what is outstanding and what is overdue for your own practice.",
+   "category": "Firm & Billing",
+   "seconds": 33,
+   "language": "Hindi-English",
+   "sources": [
+    "billing-finance"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "subscription",
+   "kind": "part",
+   "part": 23,
+   "title": "Your Subscription",
+   "subtitle": "Namaste! Ab dekhte hain Subscription page, jahan aap apna plan chunte hain.",
+   "description": "Your free trial and the Solo, Professional, Firm and Enterprise plans.",
+   "category": "Firm & Billing",
+   "seconds": 44,
+   "language": "Hindi-English",
+   "sources": [
+    "subscription"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "ai-case-brain",
+   "kind": "part",
+   "part": 24,
+   "title": "AI Case Brain",
+   "subtitle": "Namaste! Ab dekhte hain AI Case Brain ki screen.",
+   "description": "The AI Case Brain chat screen, and why live answers need the server.",
+   "category": "AI Workspace",
+   "seconds": 64,
+   "language": "Hindi-English",
+   "sources": [
+    "ai-case-brain"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "reading-a-court-order",
+   "kind": "part",
+   "part": 25,
+   "title": "Reading a Court Order and the Next Date",
+   "subtitle": "Namaste! Ab hum Legal Staff ka sabse khaas hissa dekhenge: court order padhna aur agli taareekh confirm karna.",
+   "description": "Paste an order, read it, and see the key points and the next date added to the calendar.",
+   "category": "Cases & Orders",
+   "seconds": 78,
+   "language": "Hindi-English",
+   "sources": [
+    "reading-a-court-order"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "limitation-calculator",
+   "kind": "part",
+   "part": 26,
+   "title": "Limitation Tracker and Calculator",
+   "subtitle": "Namaste! Ab dekhte hain ki Legal Staff mein limitation ki taareekh kaise nikalti hai.",
+   "description": "How a limitation date is worked out, step by step, and how to start a new calculation.",
+   "category": "Court Tools",
+   "seconds": 58,
+   "language": "Hindi-English",
+   "sources": [
+    "limitation-calculator"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "drafting-studio",
+   "kind": "part",
+   "part": 27,
+   "title": "AI Drafting Studio",
+   "subtitle": "Namaste! Ab dekhte hain Drafting Studio.",
+   "description": "The template library and a letterhead draft, with Dictation, Save version and export.",
+   "category": "AI Workspace",
+   "seconds": 60,
+   "language": "Hindi-English",
+   "sources": [
+    "drafting-studio"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "legal-research",
+   "kind": "part",
+   "part": 28,
+   "title": "AI Legal Research",
+   "subtitle": "Namaste! Ab dekhte hain Legal Research.",
+   "description": "Search the built-in reference notes and save the ones you need. Not a case-law database.",
+   "category": "AI Workspace",
+   "seconds": 57,
+   "language": "Hindi-English",
+   "sources": [
+    "legal-research"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "ai-agents",
+   "kind": "part",
+   "part": 29,
+   "title": "AI Agents",
+   "subtitle": "Namaste! Ab dekhte hain AI Agents. Yeh Firm plan mein milta hai.",
+   "description": "Four ready agents you can switch on and run, available on the Firm plan.",
+   "category": "AI Workspace",
+   "seconds": 58,
+   "language": "Hindi-English",
+   "sources": [
+    "ai-agents"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "adding-a-hearing",
+   "kind": "part",
+   "part": 30,
+   "title": "Adding a Hearing to a Case",
+   "subtitle": "Namaste! Ab dekhte hain ki kisi case mein hearing kaise jodte hain.",
+   "description": "Add a hearing from the case page and see it in the Hearings tab and the calendar.",
+   "category": "Cases & Orders",
+   "seconds": 50,
+   "language": "Hindi-English",
+   "sources": [
+    "adding-a-hearing"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "directory-application",
+   "kind": "part",
+   "part": 31,
+   "title": "Applying for a Directory Profile",
+   "subtitle": "Namaste! Ab dekhte hain ki advocate directory mein profile ke liye aavedan kaise hota hai.",
+   "description": "The step-by-step application form for a verified directory profile.",
+   "category": "Directory",
+   "seconds": 57,
+   "language": "Hindi-English",
+   "sources": [
+    "directory-application"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  }
+ ]
+}
