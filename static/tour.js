@@ -31,7 +31,7 @@
   function fileUrl(slug) { return base() + '/' + slug + '.mp4'; }
   function okHttps(u) { return /^https:\/\//.test(u || ''); }
   function fromManifest(m) {
-    var b = base(); if (!b || !okHttps(b + '/') || !m || !Array.isArray(m.videos)) return [];
+    var b = base(); if (!b || !(okHttps(b + '/') || /^\/[A-Za-z0-9_\/.-]*$/.test(b)) || !m || !Array.isArray(m.videos)) return [];   // an https host, or a path on this site
     return m.videos.filter(function (v) { return v && /^[a-z0-9-]+$/.test(v.slug || '') && v.title && v.seconds > 0; }).map(function (v) {
       v.sources = (v.sources && v.sources.length ? v.sources : [v.slug]); v.chapters = v.chapters || []; v.kind = v.kind || 'part'; v.language = v.language || 'Hindi-English'; v.subtitle = v.subtitle || ''; v.description = v.description || '';
       v.thumb = v.thumb || ('/assets/tour/thumbs/' + v.slug + '.webp'); v.src = null; return v;

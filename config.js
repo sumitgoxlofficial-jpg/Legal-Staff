@@ -16,6 +16,6 @@ window.LS_CONFIG = {
   supabaseUrl: 'https://ihbbfgzzbpxznbpspyam.supabase.co',
   directoryReviews: false,
   supabaseKey: 'sb_publishable_JFuccB-z-0I1zRlzuAi0VA_-84zj94g',
-  // Product Tour videos: the https address of the folder (a storage bucket or CDN) that holds the <slug>.mp4 files. Empty = no videos are shown.
-  tourVideoBase: ''
+  // Product Tour videos: the folder holding the <slug>.mp4 files, either a path on this site or the https address of a storage bucket / CDN. Empty = no videos are shown.
+  tourVideoBase: '/static/tour-videos'
 };
