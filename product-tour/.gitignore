@@ -3,3 +3,4 @@ videos/*.srt
 videos/.rec*/
 videos/tour-files/
 videos/.frames/
+videos/*.zip
