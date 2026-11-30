@@ -6,9 +6,9 @@
    "kind": "guide",
    "title": "Legal Staff – Complete Product Tour",
    "subtitle": "Poora product tour: sign-up se lekar cases, court orders, AI tools aur directory tak",
-   "description": "The whole of the Legal Staff practice software in 30 short videos, played one after another. Recorded on a demo firm with made-up data.",
+   "description": "The whole of the Legal Staff practice software in 38 short videos, played one after another. Recorded on a demo firm with made-up data.",
    "category": "Getting Started",
-   "seconds": 1653,
+   "seconds": 2143,
    "sources": [
     "legal-staff-overview",
     "platform-overview",
@@ -39,7 +39,15 @@
     "legal-research",
     "ai-agents",
     "adding-a-hearing",
-    "directory-application"
+    "directory-application",
+    "confirming-the-next-date",
+    "hearings-week-and-clashes",
+    "creating-an-invoice",
+    "tasks-and-labels",
+    "copilot",
+    "case-brain-question",
+    "uploading-a-document",
+    "new-limitation-calculation"
    ],
    "chapters": [
     {
@@ -161,6 +169,38 @@
     {
      "at": 1596,
      "label": "Applying for a Directory Profile"
+    },
+    {
+     "at": 1653,
+     "label": "Confirming the Next Date Yourself"
+    },
+    {
+     "at": 1720,
+     "label": "Hearings Week View and Clash Warnings"
+    },
+    {
+     "at": 1776,
+     "label": "Creating an Invoice"
+    },
+    {
+     "at": 1834,
+     "label": "Adding a Task and a Label"
+    },
+    {
+     "at": 1892,
+     "label": "Copilot"
+    },
+    {
+     "at": 1946,
+     "label": "Asking AI Case Brain a Question"
+    },
+    {
+     "at": 2031,
+     "label": "Uploading a Document to a Case"
+    },
+    {
+     "at": 2081,
+     "label": "Starting a New Limitation Calculation"
     }
    ],
    "date": "2026-11-30",
@@ -642,6 +682,134 @@
    "language": "Hindi-English",
    "sources": [
     "directory-application"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "confirming-the-next-date",
+   "kind": "part",
+   "part": 32,
+   "title": "Confirming the Next Date Yourself",
+   "subtitle": "Namaste! Agar aap chahte hain ki har agli taareekh aapke confirm karne ke baad hi calendar mein jaaye, to yeh chapter aapke liye hai.",
+   "description": "Switch off automatic next dates in Settings, so each date from a court order waits for your confirmation.",
+   "category": "Cases & Orders",
+   "seconds": 67,
+   "language": "Hindi-English",
+   "sources": [
+    "confirming-the-next-date"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "hearings-week-and-clashes",
+   "kind": "part",
+   "part": 33,
+   "title": "Hearings Week View and Clash Warnings",
+   "subtitle": "Namaste! Ab dekhte hain Hearings ka hafte wala view, aur jab do hearings ek hi samay par hon.",
+   "description": "The week and day views of Hearings, and the red warning when two hearings fall at the same time.",
+   "category": "Court Tools",
+   "seconds": 56,
+   "language": "Hindi-English",
+   "sources": [
+    "hearings-week-and-clashes"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "creating-an-invoice",
+   "kind": "part",
+   "part": 34,
+   "title": "Creating an Invoice",
+   "subtitle": "Namaste! Ab dekhte hain ki apne client ke liye invoice kaise banate hain.",
+   "description": "Create an invoice for a case: description, amount, date and GST, and see it in the invoice list.",
+   "category": "Firm & Billing",
+   "seconds": 58,
+   "language": "Hindi-English",
+   "sources": [
+    "creating-an-invoice"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "tasks-and-labels",
+   "kind": "part",
+   "part": 35,
+   "title": "Adding a Task and a Label",
+   "subtitle": "Namaste! Is chapter mein hum naya task aur naya label jodna seekhenge.",
+   "description": "Add a task in My Workspace and a new label, with its code, colour and name.",
+   "category": "Cases & Orders",
+   "seconds": 58,
+   "language": "Hindi-English",
+   "sources": [
+    "tasks-and-labels"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "copilot",
+   "kind": "part",
+   "part": 36,
+   "title": "Copilot",
+   "subtitle": "Namaste! Upar Copilot ka button hai. Dekhte hain yeh kya dikhata hai.",
+   "description": "The Copilot panel: suggestions from your own records, open tasks and limitation alerts.",
+   "category": "AI Workspace",
+   "seconds": 54,
+   "language": "Hindi-English",
+   "sources": [
+    "copilot"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "case-brain-question",
+   "kind": "part",
+   "part": 37,
+   "title": "Asking AI Case Brain a Question",
+   "subtitle": "Namaste! Ab AI Case Brain mein sawaal poochkar dekhte hain.",
+   "description": "Ask AI Case Brain a question, and see why live answers need the Legal Staff server.",
+   "category": "AI Workspace",
+   "seconds": 85,
+   "language": "Hindi-English",
+   "sources": [
+    "case-brain-question"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "uploading-a-document",
+   "kind": "part",
+   "part": 38,
+   "title": "Uploading a Document to a Case",
+   "subtitle": "Namaste! Ab dekhte hain ki case mein document kaise jodte hain.",
+   "description": "Add a document to a case, choose its type and title, and see it in the Documents tab.",
+   "category": "Court Tools",
+   "seconds": 50,
+   "language": "Hindi-English",
+   "sources": [
+    "uploading-a-document"
+   ],
+   "chapters": [],
+   "date": "2026-11-30"
+  },
+  {
+   "slug": "new-limitation-calculation",
+   "kind": "part",
+   "part": 39,
+   "title": "Starting a New Limitation Calculation",
+   "subtitle": "Namaste! Ab apni ek nayi limitation calculation shuru karte hain.",
+   "description": "Start a limitation calculation: the matter, the rule and the decree date, then review each step.",
+   "category": "Court Tools",
+   "seconds": 62,
+   "language": "Hindi-English",
+   "sources": [
+    "new-limitation-calculation"
    ],
    "chapters": [],
    "date": "2026-11-30"
