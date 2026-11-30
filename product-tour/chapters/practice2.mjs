@@ -37,9 +37,9 @@ export const chapters = [
   mk(15, 'orders-by-date-and-notification', 'Orders by Date and by Notification',
     'नमस्ते! इस chapter में हम दो और order screens देखेंगे।', 'Namaste! Is chapter mein hum do aur order screens dekhenge.',
     [S('Orders by Date में दिन चुनकर देखिए कि उस दिन कौन से orders आए। ऊपर की पट्टी में अगले दिनों की तारीखें हैं।', 'Orders by Date mein din chunkar dekhiye ki us din kaun se orders aaye. Upar ki patti mein agle dinon ki taareekhein hain.', seq(nav('Orders by Date'), clickText('30 Nov', { exact: false, wait: 1500 }), clickText('29 Nov', { exact: false, wait: 1500 }))),
-     S('Orders by Notification में नया order आपकी confirmation का इंतज़ार करता है। यहाँ तीन हिस्से हैं: नई तारीख confirm करनी है, confirmed, और जिसमें अगली तारीख नहीं मिली।', 'Orders by Notification mein naya order aapki confirmation ka intezaar karta hai. Yahan teen hisse hain: nayi taareekh confirm karni hai, confirmed, aur jismein agli taareekh nahin mili.', nav('Orders by Notification')),
-     S('हर order के साथ summary और प्रस्तावित अगली तारीख दिखती है। तारीख तभी diary में जाती है जब आप confirm करें।', 'Har order ke saath summary aur prastavit agli taareekh dikhti hai. Taareekh tabhi diary mein jaati hai jab aap confirm karein.', clickText('Confirmed', { exact: false, wait: 1800 }))],
-    'हर तारीख पर आखिरी फ़ैसला आपका रहता है।', 'Har taareekh par aakhiri faisla aapka rehta hai.'),
+     S('Orders by Notification में नए orders की स्थिति के हिसाब से तीन हिस्से हैं: नई तारीख confirm करनी है, confirmed, और जिसमें अगली तारीख नहीं मिली।', 'Orders by Notification mein naye orders ki sthiti ke hisaab se teen hisse hain: nayi taareekh confirm karni hai, confirmed, aur jismein agli taareekh nahin mili.', nav('Orders by Notification')),
+     S('हर order के साथ summary और प्रस्तावित अगली तारीख दिखती है। अगर Settings में अपने आप जोड़ना बंद है, तो तारीख आपके confirm करने पर ही diary में जाती है।', 'Har order ke saath summary aur prastavit agli taareekh dikhti hai. Agar Settings mein apne aap jodna band hai, to taareekh aapke confirm karne par hi diary mein jaati hai.', clickText('Confirmed', { exact: false, wait: 1800 }))],
+    'हर तारीख को मूल order से मिलाना आपकी ज़िम्मेदारी है।', 'Har taareekh ko mool order se milaana aapki zimmedari hai.'),
 
   mk(16, 'display-board', 'Display Board',
     'नमस्ते! अब देखते हैं Display Board।', 'Namaste! Ab dekhte hain Display Board.',

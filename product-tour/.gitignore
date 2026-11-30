@@ -1,3 +1,5 @@
 videos/*.mp4
 videos/*.srt
 videos/.rec*/
+videos/tour-files/
+videos/.frames/

@@ -8,7 +8,7 @@
 | Admin "Product Tour" tab and `tour_*` actions in `functions/admin` | Built; **not deployed**; not exercised against a live Supabase |
 | 23 unique 1280×720 thumbnails | Generated (`thumbnails/`, see `thumbnails/manifest.json`) |
 | Hinglish narration scripts | Drafted for all 23 (`scripts/narration/`) – need a fact-check against the recording |
-| Narrated video files, subtitles | **None produced – 0 episodes published** |
+| Narrated video files (Swara Hindi voice, Hinglish subtitles burned in) | 30 chapters + complete tour recorded on the demo firm; hosting and publishing pending (see below) |
 
 ## Why there are no videos
 This build environment has no text-to-speech voice (ElevenLabs is not authorised; model hosts such as Hugging Face and Microsoft TTS are blocked; no local TTS installed) and the signed-in app cannot be recorded without a real or seeded account. Narrated tutorials were therefore not faked. The site keeps the Product Tour hidden until an episode is genuinely published.
@@ -43,13 +43,17 @@ See `episodes.json` → `dropped`. In short: no advocate-profile editor, no part
 | 22 | Billing and Finance | Team & Billing | thumbnail ready · script draft · video **pending** |
 | 23 | Your Subscription and UPI Payment | Team & Billing | thumbnail ready · script draft · video **pending** |
 
-## How to publish the first episode (runbook)
-1. Apply `supabase/migrations/0025_product_tour.sql` (Supabase SQL editor or CLI) – review it first.
-2. Deploy the whole `supabase/functions/` folder (`admin` imports `_shared/tour-logic.js`), JWT verification off like the other functions.
-3. Record the episode (fictional demo firm), add Hinglish voice-over, export MP4 H.264/AAC 1080p30, and write English (and Hindi) `.vtt`.
-4. Admin → **Product Tour** → New episode: fill title/description/category, upload thumbnail (`thumbnails/episode-NN.png`), video, subtitles; set the duration; **Preview**; then **Publish**. The database refuses to publish a row without video, thumbnail and duration.
-5. Set `TOUR_LIVE = true` in `seo/data/tour.mjs` and run `node seo/build.mjs` (it also regenerates dates in other pages and the sitemap – commit only the intended diff; `robots.txt` in git has a hand edit the generator would drop), then add `/product-tour` to the sitemap. Deploy.
-6. Verify on a Vercel preview that `/product-tour/episode-01` serves the page (rewrite in `vercel.json`; only emulated locally).
+## How to put the videos on the website (Medoro-style library)
+The pages read `static/tour-manifest.json` (metadata for 30 chapters + the complete tour, committed) and play the MP4s from a video host you control. Nothing shows until the host is configured, so there is no way for a page to point at a file that does not exist.
+1. Rebuild after any re-recording: `node product-tour/scripts/record-all.sh` (needs Playwright, ffmpeg and `pip install edge-tts`), then `node product-tour/scripts/build-tour-assets.mjs`. This writes `static/tour-manifest.json`, the WebP thumbnails in `assets/tour/thumbs/` and renames the MP4s to `<slug>.mp4` in `product-tour/videos/tour-files/` (about 175 MB for all 31; not committed).
+2. Upload `tour-files/*.mp4` to a public bucket or CDN. With Supabase Storage: create (or use, after applying migration 0025) the public bucket `product-tour` and upload the files at its top level; the base address is `https://<project>.supabase.co/storage/v1/object/public/product-tour`. The free plan allows 50 MB per object, so the 31 files fit individually (largest ~19 MB).
+3. Put that address in `config.js` as `tourVideoBase`. Commit and deploy.
+4. Set `TOUR_LIVE = true` in `seo/data/tour.mjs` and regenerate `product-tour.html` (running `node seo/build.mjs` also rewrites dates in other pages and the sitemap; commit only the intended change), then add `/product-tour` to `sitemap.xml`.
+5. Confirm on a Vercel preview that `/product-tour/complete-product-tour` serves the page (rewrite in `vercel.json`) and that the video plays.
+
+The Admin → Product Tour tab and the `product_tour_videos` table (migration 0025) remain as an optional extra: rows published there are added to the same library. They are not needed for the manifest videos.
+
+How the video pages behave (copied from Medoro's layout): the home section shows the complete tour as a large tile with six chapter cards and "See all N videos"; `/product-tour` has topic chips with counts, search and sorting; the watch page plays the complete tour part after part with clickable chapters (`?t=<seconds>` starts at a point) and an Up next list.
 
 ## Storage, limits and cost
 - Bucket `product-tour` (public read by URL, no listing, uploads only through admin-issued signed URLs). Allowed: JPG/PNG/WebP ≤ 2 MB, MP4 ≤ 200 MB, VTT ≤ 512 KB.

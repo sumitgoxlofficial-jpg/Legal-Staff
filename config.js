@@ -9,10 +9,13 @@
                    advocates may be restricted by Bar Council of India advertising rules: take legal advice before switching this on.
 
    With supabaseUrl and supabaseKey set, data is stored on the server and shared across devices and team members.
-   Without them the site keeps data in the browser only. */
+   Without them the site keeps data in the browser only.
+   tourVideoBase   Where the Product Tour MP4 files are hosted, e.g. https://<project>.supabase.co/storage/v1/object/public/product-tour (see product-tour/documentation). */
 window.LS_CONFIG = {
   googleClientId: '548334921913-me654lnfe1mn7q8rsrn5hsj01u0sj91t.apps.googleusercontent.com',
   supabaseUrl: 'https://ihbbfgzzbpxznbpspyam.supabase.co',
   directoryReviews: false,
-  supabaseKey: 'sb_publishable_JFuccB-z-0I1zRlzuAi0VA_-84zj94g'
+  supabaseKey: 'sb_publishable_JFuccB-z-0I1zRlzuAi0VA_-84zj94g',
+  // Product Tour videos: the https address of the folder (a storage bucket or CDN) that holds the <slug>.mp4 files. Empty = no videos are shown.
+  tourVideoBase: ''
 };
