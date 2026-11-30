@@ -1,32 +1,230 @@
 {
-  "saas-overview": { "n": 1, "title": "Legal Staff – Overview", "category": "Getting Started", "description": "A 2-minute look at the Legal Staff landing page: one workspace for cases, court orders, hearing dates, documents, AI tools and billing." },
-  "ep03-platform-overview": { "n": 3, "title": "Platform Overview", "category": "Getting Started", "description": "A walk through the sidebar: Overview, Case management, Court and orders, Records, AI and Firm modules." },
-  "ep04-plans-and-free-trial": { "n": 4, "title": "Choose a Plan and Start Your Free Trial", "category": "Getting Started", "description": "The Solo, Professional and Firm plans on the home page and how the 7-day free trial starts." },
-  "ep05-my-workspace": { "n": 5, "title": "My Workspace", "category": "Getting Started", "description": "Your own tasks, the hearings of the next seven days and private notes on one page." },
-  "ep06-cases": { "n": 6, "title": "Cases and the Case Workspace", "category": "Cases & Orders", "description": "The case list with its filters, and a case workspace with Overview, Orders, Hearings, Documents and Timeline." },
-  "ep07-dashboard": { "n": 7, "title": "Understanding Your Dashboard", "category": "Getting Started", "description": "Your plan and trial, the four quick actions, today's court intelligence and the briefing preview." },
-  "ep08-adding-clients-and-cases": { "n": 8, "title": "Adding Clients and Cases", "category": "Cases & Orders", "description": "Add a client in Clients CRM, then create a case with its court, stage and next hearing." },
-  "ep09-court-orders": { "n": 9, "title": "Court Orders", "category": "Cases & Orders", "description": "The Court Orders list with each order's summary and next hearing date." },
-  "ep10-hearings-causelist": { "n": 10, "title": "Hearings Calendar and Daily Causelist", "category": "Court Tools", "description": "Confirmed hearing dates in the calendar, and the daily causelist for planning a court day." },
-  "ep11-legal-deadlines": { "n": 11, "title": "Legal Deadlines and Limitation", "category": "Court Tools", "description": "Where limitation and other deadlines are tracked, and why the final date must be checked against the Act." },
-  "ep12-documents-evidence": { "n": 12, "title": "Documents and Evidence", "category": "Court Tools", "description": "Case documents and evidence items kept together under the right case." },
-  "ep13-labels": { "n": 13, "title": "Labels", "category": "Cases & Orders", "description": "Tag cases with labels such as Commercial, Criminal or Family, and open all cases under a label." },
-  "ep14-court-intelligence": { "n": 14, "title": "Court Intelligence", "category": "Court Tools", "description": "Court-by-court figures worked out from your own hearings and recorded outcomes." },
-  "ep15-orders-by-date-and-notification": { "n": 15, "title": "Orders by Date and by Notification", "category": "Cases & Orders", "description": "Browse orders by day, and by whether the next date still needs your confirmation." },
-  "ep16-display-board": { "n": 16, "title": "Display Board", "category": "Court Tools", "description": "A court-by-court board showing which item is running now and which is next." },
-  "ep17-advocate-directory": { "n": 17, "title": "Exploring the Advocate Directory", "category": "Directory", "description": "The public advocate directory: no rankings or paid placement, profiles only after moderator verification." },
-  "ep18-client-portal": { "n": 18, "title": "Client Portal", "category": "Firm & Billing", "description": "Choose what each client can see, and preview exactly what they would see." },
-  "ep19-reports": { "n": 19, "title": "Reports", "category": "Firm & Billing", "description": "Live figures and charts from your cases, hearings, tasks and invoices (Firm plan)." },
-  "ep20-settings": { "n": 20, "title": "Settings", "category": "Firm & Billing", "description": "Firm profile, your profile, notifications and how court orders are handled." },
-  "ep21-team": { "n": 21, "title": "Team Management", "category": "Firm & Billing", "description": "The members of your firm and the member limit that comes with your plan." },
-  "ep22-billing-finance": { "n": 22, "title": "Billing and Finance", "category": "Firm & Billing", "description": "Invoices, what is outstanding and what is overdue for your own practice." },
-  "ep23-subscription": { "n": 23, "title": "Your Subscription", "category": "Firm & Billing", "description": "Your free trial and the Solo, Professional, Firm and Enterprise plans." },
-  "ep24-ai-case-brain": { "n": 24, "title": "AI Case Brain", "category": "AI Workspace", "description": "The AI Case Brain chat screen, and why live answers need the server." },
-  "ep25-reading-a-court-order": { "n": 25, "title": "Reading a Court Order and the Next Date", "category": "Cases & Orders", "description": "Paste an order, read it, and see the key points and the next date added to the calendar." },
-  "ep26-limitation-calculator": { "n": 26, "title": "Limitation Tracker and Calculator", "category": "Court Tools", "description": "How a limitation date is worked out, step by step, and how to start a new calculation." },
-  "ep27-drafting-studio": { "n": 27, "title": "AI Drafting Studio", "category": "AI Workspace", "description": "The template library and a letterhead draft, with Dictation, Save version and export." },
-  "ep28-legal-research": { "n": 28, "title": "AI Legal Research", "category": "AI Workspace", "description": "Search the built-in reference notes and save the ones you need. Not a case-law database." },
-  "ep29-ai-agents": { "n": 29, "title": "AI Agents", "category": "AI Workspace", "description": "Four ready agents you can switch on and run, available on the Firm plan." },
-  "ep30-adding-a-hearing": { "n": 30, "title": "Adding a Hearing to a Case", "category": "Cases & Orders", "description": "Add a hearing from the case page and see it in the Hearings tab and the calendar." },
-  "ep31-directory-application": { "n": 31, "title": "Applying for a Directory Profile", "category": "Directory", "description": "The step-by-step application form for a verified directory profile." }
+  "saas-overview": {
+    "n": 1,
+    "title": "Legal Staff – Overview",
+    "category": "Getting Started",
+    "description": "A 2-minute look at the Legal Staff landing page: one workspace for cases, court orders, hearing dates, documents, AI tools and billing."
+  },
+  "ep03-platform-overview": {
+    "n": 3,
+    "title": "Platform Overview",
+    "category": "Getting Started",
+    "description": "A walk through the sidebar: Overview, Case management, Court and orders, Records, AI and Firm modules."
+  },
+  "ep04-plans-and-free-trial": {
+    "n": 4,
+    "title": "Choose a Plan and Start Your Free Trial",
+    "category": "Getting Started",
+    "description": "The Solo, Professional and Firm plans on the home page and how the 7-day free trial starts."
+  },
+  "ep05-my-workspace": {
+    "n": 5,
+    "title": "My Workspace",
+    "category": "Getting Started",
+    "description": "Your own tasks, the hearings of the next seven days and private notes on one page."
+  },
+  "ep06-cases": {
+    "n": 6,
+    "title": "Cases and the Case Workspace",
+    "category": "Cases & Orders",
+    "description": "The case list with its filters, and a case workspace with Overview, Orders, Hearings, Documents and Timeline."
+  },
+  "ep07-dashboard": {
+    "n": 7,
+    "title": "Understanding Your Dashboard",
+    "category": "Getting Started",
+    "description": "Your plan and trial, the four quick actions, today's court intelligence and the briefing preview."
+  },
+  "ep08-adding-clients-and-cases": {
+    "n": 8,
+    "title": "Adding Clients and Cases",
+    "category": "Cases & Orders",
+    "description": "Add a client in Clients CRM, then create a case with its court, stage and next hearing."
+  },
+  "ep09-court-orders": {
+    "n": 9,
+    "title": "Court Orders",
+    "category": "Cases & Orders",
+    "description": "The Court Orders list with each order's summary and next hearing date."
+  },
+  "ep10-hearings-causelist": {
+    "n": 10,
+    "title": "Hearings Calendar and Daily Causelist",
+    "category": "Court Tools",
+    "description": "Confirmed hearing dates in the calendar, and the daily causelist for planning a court day."
+  },
+  "ep11-legal-deadlines": {
+    "n": 11,
+    "title": "Legal Deadlines and Limitation",
+    "category": "Court Tools",
+    "description": "Where limitation and other deadlines are tracked, and why the final date must be checked against the Act."
+  },
+  "ep12-documents-evidence": {
+    "n": 12,
+    "title": "Documents and Evidence",
+    "category": "Court Tools",
+    "description": "Case documents and evidence items kept together under the right case."
+  },
+  "ep13-labels": {
+    "n": 13,
+    "title": "Labels",
+    "category": "Cases & Orders",
+    "description": "Tag cases with labels such as Commercial, Criminal or Family, and open all cases under a label."
+  },
+  "ep14-court-intelligence": {
+    "n": 14,
+    "title": "Court Intelligence",
+    "category": "Court Tools",
+    "description": "Court-by-court figures worked out from your own hearings and recorded outcomes."
+  },
+  "ep15-orders-by-date-and-notification": {
+    "n": 15,
+    "title": "Orders by Date and by Notification",
+    "category": "Cases & Orders",
+    "description": "Browse orders by day, and by whether the next date still needs your confirmation."
+  },
+  "ep16-display-board": {
+    "n": 16,
+    "title": "Display Board",
+    "category": "Court Tools",
+    "description": "A court-by-court board showing which item is running now and which is next."
+  },
+  "ep17-advocate-directory": {
+    "n": 17,
+    "title": "Exploring the Advocate Directory",
+    "category": "Directory",
+    "description": "The public advocate directory: no rankings or paid placement, profiles only after moderator verification."
+  },
+  "ep18-client-portal": {
+    "n": 18,
+    "title": "Client Portal",
+    "category": "Firm & Billing",
+    "description": "Choose what each client can see, and preview exactly what they would see."
+  },
+  "ep19-reports": {
+    "n": 19,
+    "title": "Reports",
+    "category": "Firm & Billing",
+    "description": "Live figures and charts from your cases, hearings, tasks and invoices (Firm plan)."
+  },
+  "ep20-settings": {
+    "n": 20,
+    "title": "Settings",
+    "category": "Firm & Billing",
+    "description": "Firm profile, your profile, notifications and how court orders are handled."
+  },
+  "ep21-team": {
+    "n": 21,
+    "title": "Team Management",
+    "category": "Firm & Billing",
+    "description": "The members of your firm and the member limit that comes with your plan."
+  },
+  "ep22-billing-finance": {
+    "n": 22,
+    "title": "Billing and Finance",
+    "category": "Firm & Billing",
+    "description": "Invoices, what is outstanding and what is overdue for your own practice."
+  },
+  "ep23-subscription": {
+    "n": 23,
+    "title": "Your Subscription",
+    "category": "Firm & Billing",
+    "description": "Your free trial and the Solo, Professional, Firm and Enterprise plans."
+  },
+  "ep24-ai-case-brain": {
+    "n": 24,
+    "title": "AI Case Brain",
+    "category": "AI Workspace",
+    "description": "The AI Case Brain chat screen, and why live answers need the server."
+  },
+  "ep25-reading-a-court-order": {
+    "n": 25,
+    "title": "Reading a Court Order and the Next Date",
+    "category": "Cases & Orders",
+    "description": "Paste an order, read it, and see the key points and the next date added to the calendar."
+  },
+  "ep26-limitation-calculator": {
+    "n": 26,
+    "title": "Limitation Tracker and Calculator",
+    "category": "Court Tools",
+    "description": "How a limitation date is worked out, step by step, and how to start a new calculation."
+  },
+  "ep27-drafting-studio": {
+    "n": 27,
+    "title": "AI Drafting Studio",
+    "category": "AI Workspace",
+    "description": "The template library and a letterhead draft, with Dictation, Save version and export."
+  },
+  "ep28-legal-research": {
+    "n": 28,
+    "title": "AI Legal Research",
+    "category": "AI Workspace",
+    "description": "Search the built-in reference notes and save the ones you need. Not a case-law database."
+  },
+  "ep29-ai-agents": {
+    "n": 29,
+    "title": "AI Agents",
+    "category": "AI Workspace",
+    "description": "Four ready agents you can switch on and run, available on the Firm plan."
+  },
+  "ep30-adding-a-hearing": {
+    "n": 30,
+    "title": "Adding a Hearing to a Case",
+    "category": "Cases & Orders",
+    "description": "Add a hearing from the case page and see it in the Hearings tab and the calendar."
+  },
+  "ep31-directory-application": {
+    "n": 31,
+    "title": "Applying for a Directory Profile",
+    "category": "Directory",
+    "description": "The step-by-step application form for a verified directory profile."
+  },
+  "ep32-confirming-the-next-date": {
+    "n": 32,
+    "title": "Confirming the Next Date Yourself",
+    "category": "Cases & Orders",
+    "description": "Switch off automatic next dates in Settings, so each date from a court order waits for your confirmation."
+  },
+  "ep33-hearings-week-and-clashes": {
+    "n": 33,
+    "title": "Hearings Week View and Clash Warnings",
+    "category": "Court Tools",
+    "description": "The week and day views of Hearings, and the red warning when two hearings fall at the same time."
+  },
+  "ep34-creating-an-invoice": {
+    "n": 34,
+    "title": "Creating an Invoice",
+    "category": "Firm & Billing",
+    "description": "Create an invoice for a case: description, amount, date and GST, and see it in the invoice list."
+  },
+  "ep35-tasks-and-labels": {
+    "n": 35,
+    "title": "Adding a Task and a Label",
+    "category": "Cases & Orders",
+    "description": "Add a task in My Workspace and a new label, with its code, colour and name."
+  },
+  "ep36-copilot": {
+    "n": 36,
+    "title": "Copilot",
+    "category": "AI Workspace",
+    "description": "The Copilot panel: suggestions from your own records, open tasks and limitation alerts."
+  },
+  "ep37-case-brain-question": {
+    "n": 37,
+    "title": "Asking AI Case Brain a Question",
+    "category": "AI Workspace",
+    "description": "Ask AI Case Brain a question, and see why live answers need the Legal Staff server."
+  },
+  "ep38-uploading-a-document": {
+    "n": 38,
+    "title": "Uploading a Document to a Case",
+    "category": "Court Tools",
+    "description": "Add a document to a case, choose its type and title, and see it in the Documents tab."
+  },
+  "ep39-new-limitation-calculation": {
+    "n": 39,
+    "title": "Starting a New Limitation Calculation",
+    "category": "Court Tools",
+    "description": "Start a limitation calculation: the matter, the rule and the decree date, then review each step."
+  }
 }
