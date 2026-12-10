@@ -11,6 +11,10 @@
       "destination": "/api/advocates-sitemap"
     },
     {
+      "source": "/api/digilocker/:path*",
+      "destination": "https://ihbbfgzzbpxznbpspyam.supabase.co/functions/v1/digilocker/:path*"
+    },
+    {
       "source": "/api/whatsapp/:path*",
       "destination": "https://ihbbfgzzbpxznbpspyam.supabase.co/functions/v1/whatsapp/:path*"
     }
