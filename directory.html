@@ -90,6 +90,9 @@ a.lsd-a{text-decoration:none}
 .lsd-card:hover .lsd-ico{background:#0A0A0A;color:#fff;transform:rotate(-7deg) scale(1.1)}
 table tbody tr{transition:background .2s}
 table tbody tr:hover{background:#FAFAF9}
+.lh-vid{position:absolute;left:0;right:0;top:0;height:100%;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);animation:ls-fade-in 1.6s ease both}
+.lh-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.55}
+.lh-vid-scrim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 40% 42%,rgba(10,10,10,.78),rgba(10,10,10,.35) 70%,rgba(10,10,10,.6)),linear-gradient(180deg,rgba(10,10,10,.7),rgba(10,10,10,.15) 30%,rgba(10,10,10,.55))}
 @media(max-width:960px){.lsd-hero-art{display:none}.lsd-hero-grid{grid-template-columns:minmax(0,1fr)!important}}
 @keyframes lsdRingFill{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--o)}}
 @keyframes lsdPulse{0%{box-shadow:0 0 0 0 rgba(10,10,10,.35)}70%{box-shadow:0 0 0 9px rgba(10,10,10,0)}100%{box-shadow:0 0 0 0 rgba(10,10,10,0)}}
@@ -137,7 +140,7 @@ table tbody tr:hover{background:#FAFAF9}
   </div>
 
   <section style="background:#0A0A0A;color:#fff;position:relative;overflow:hidden">
-    {{ heroGrid }}
+    {{ heroVideo }}
     <div class="lsd-orb" aria-hidden="true" style="width:420px;height:420px;background:#4B4B4B;top:-140px;right:-60px"></div>
     <div class="lsd-orb" aria-hidden="true" style="width:320px;height:320px;background:#2F3B52;bottom:-120px;left:8%;animation-delay:-5s;opacity:.4"></div>
     <div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,84px) clamp(20px,4vw,24px) 76px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center" class="lsd-hero-grid">
@@ -2002,7 +2005,13 @@ class Component extends DCLogic {
     const g = 'rgba(255,255,255,.07)';
     const navBtn = on => ({ border: 0, background: 'none', padding: '8px 12px', fontSize: 14, color: on ? '#fff' : '#C9C9C9' });
     const openM = kind => e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ modal: kind, lookup: '', lookupMsg: '', rfDone: null, rfErr: {}, ...(kind === 'report' && S.screen === 'profile' ? { rf: { ...S.rf, profile: P.id } } : {}) }); };
+    const calmV = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
+      heroVideo: h('div', { className: 'lh-vid', 'aria-hidden': true },
+        h('video', { muted: true, loop: true, playsInline: true, autoPlay: !calmV, preload: 'metadata', poster: 'assets/directory-hero-poster.jpg', tabIndex: -1, disablePictureInPicture: true,
+          ref: el => { if (el && !el._ls) { el._ls = 1; el.muted = true; if (!calmV) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } } } },
+          h('source', { src: 'assets/directory-hero.mp4', type: 'video/mp4' })),
+        h('div', { className: 'lh-vid-scrim' })),
       heroGrid: h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: `linear-gradient(${g} 1px,transparent 1px),linear-gradient(90deg,${g} 1px,transparent 1px)`, backgroundSize: '64px 64px', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', maskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', animation: 'lsDrift 12s linear infinite' } }),
       s, modal: this.renderModal(), compareBar,
       navStyle: { results: navBtn(s.results || s.profile), home: navBtn(false), register: navBtn(s.register || s.status || s.pay) },
