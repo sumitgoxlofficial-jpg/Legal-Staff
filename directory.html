@@ -698,6 +698,7 @@ table tbody tr:hover{background:#FAFAF9}
       {{ stat.actions }}
     </sc-if>
     {{ stat.noteBox }}
+    {{ stat.dlBox }}
     <sc-if value="{{ stat.has }}" hint-placeholder-val="{{ true }}">
       {{ stat.dash }}
     </sc-if>
@@ -970,6 +971,15 @@ class Component extends DCLogic {
     await this.refreshStatus();
     this.setState({ busy: '', late: {}, lateErr: '' });
   }
+  /* identity check through DigiLocker / MeriPehchaan (functions/digilocker): sends the advocate to DigiLocker and back */
+  async startDigiLocker(id) {
+    if (this.state.busy) return;
+    this.setState({ busy: 'dl', dlMsg: null });
+    const r = await this.fnCall('digilocker', { action: 'start', application_id: id }, 20000);
+    if (r.data && r.data.url) { window.location.href = r.data.url; return; }
+    this.setState({ busy: '', dlMsg: r.data && r.data.done ? { ok: true, t: 'Your identity is already confirmed with DigiLocker.' } : { ok: false, t: r.error || 'DigiLocker sign-in could not start. Try again.' } });
+    if (r.data && r.data.done) this.loadStore();
+  }
   /* run the automatic document check again (for an application whose check could not run) */
   async recheck(id) {
     if (this.state.busy) return;
@@ -1094,7 +1104,7 @@ class Component extends DCLogic {
       if (r.error || !Array.isArray(r.data)) { done({ statusErr: this.errText(r.error || { message: 'Unexpected response' }) }); return; }
       const mine = {}, apps = r.data.map(x => {
         const d = x.details || {}, docs = {}; (Array.isArray(d.documents) ? d.documents : []).forEach(f => { if (f && f.kind) docs[f.kind] = { name: f.name, size: f.size, path: f.path, preview: f.preview }; });
-        mine[x.id] = { enr: x.enr, email: x.email || '', mobile: x.mobile || '', city: x.city, cop: d.cop || '', areas: Array.isArray(d.areas) ? d.areas : this.splitList(d.areas), courts: d.courts || '', district: d.district || '', langs: d.langs || '', quals: d.quals || '', chamber: d.chamber || '', docs, photo: x.photo || '', submittedAt: x.created_at, updatedAt: x.created_at };
+        mine[x.id] = { enr: x.enr, email: x.email || '', mobile: x.mobile || '', city: x.city, cop: d.cop || '', areas: Array.isArray(d.areas) ? d.areas : this.splitList(d.areas), courts: d.courts || '', district: d.district || '', langs: d.langs || '', quals: d.quals || '', chamber: d.chamber || '', docs, photo: x.photo || '', submittedAt: x.created_at, updatedAt: x.created_at, dl: x.dl_verified_at ? { at: x.dl_verified_at, name: x.dl_name || '' } : null };
         return this.rowToApp(x);
       });
       let leads = [];
@@ -1255,6 +1265,15 @@ class Component extends DCLogic {
     window.addEventListener('popstate', this.onPop); window.addEventListener('hashchange', this.onPop);
     window.addEventListener('storage', this.onStore); window.addEventListener('focus', this.onStore); window.addEventListener('keydown', this.onKey);
     this.captureReferral();
+    try {   // back from DigiLocker: show the result once, then drop ?dl= from the address
+      const q = new URLSearchParams(window.location.search), dl = q.get('dl');
+      if (dl) {
+        const M = { ok: [true, 'Identity confirmed with DigiLocker. Your profile now shows "Identity verified via DigiLocker".'], mismatch: [false, 'The name on your DigiLocker account does not match the name on your application. Correct the name on your application, or sign in with your own DigiLocker account.'], used: [false, 'This DigiLocker account has already confirmed another profile. Each DigiLocker account can confirm only one profile.'], cancelled: [false, 'DigiLocker sign-in was cancelled. Try again when you are ready.'], expired: [false, 'The DigiLocker sign-in took too long. Please start again.'] };
+        const m = M[dl] || [false, 'DigiLocker could not confirm your identity right now. Please try again.'];
+        this.state.dlMsg = { ok: m[0], t: m[1] };
+        q.delete('dl'); window.history.replaceState(null, '', window.location.pathname + (q.toString() ? '?' + q : '') + window.location.hash);
+      }
+    } catch (e) {}
     this.loadStore();
     if (this.sb()) this.loadProfiles();
     setTimeout(() => { if (window.location.hash) this.fromHash(); this.reveal(); }, 30);
@@ -1759,6 +1778,7 @@ class Component extends DCLogic {
     else {
       if (on && !paid && status !== 'rejected') actions.push(act('Pay ₹49 to go live', () => this.openPay(), true, 'p'));
       if (isLive && status !== 'rejected') actions.push(act('View your profile', () => this.openProfile(app.id), true, 'v'));
+      if (on && det && !det.dl && status !== 'rejected') actions.push(act(S.busy === 'dl' ? 'Opening DigiLocker…' : 'Verify identity with DigiLocker', () => this.startDigiLocker(app.id), true, 'dl'));
       if (on && status === 'pending' && bothUp) actions.push(act(S.busy === 'verify' ? 'Checking…' : 'Check my documents again', () => this.recheck(app.id), true, 'ck'));
       if (status === 'info' && det) actions.push(act('Update and resubmit', () => this.editApp(app.id), true, 'e'));
       if (status === 'rejected') actions.push(act('Start a new application', () => this.startApply(), true, 'n'));
@@ -1998,6 +2018,9 @@ class Component extends DCLogic {
       sub: !app ? (S.statusErr ? 'The server could not be reached, so the status of your application is not shown. Try again in a moment.' : on ? 'This browser does not remember a directory application. Apply for a profile, or look up an existing application with its reference and enrolment number.' : '') || 'There is no directory application saved in this browser. Apply for a profile, or look up an existing application by its reference or enrolment number.'
         : 'Reference ' + app.id + (app.name ? ' · ' + app.name : '') + (app.date ? ' · submitted ' + app.date : '') + '. ' + { pending: bothUp ? 'Your documents are read automatically, usually within a minute. Press Refresh status in a moment.' : 'Your profile is not visible to clients yet. Upload your enrolment certificate and photo ID below and they are checked automatically.', info: 'Your profile is not visible to clients until the documents are verified.', verified: isLive ? 'Your profile is listed with the blue tick.' : 'Your documents are verified. Pay the one-time ₹49 fee and your profile is listed at once.', rejected: 'Your documents could not be verified after several attempts, so the profile is no longer listed. You can start a new application with correct documents.' }[status],
       docBox,
+      dlBox: !app ? null : (det && det.dl) ? h('div', { style: { background: '#ECFDF3', border: '1px solid #ABEFC6', borderRadius: 8, padding: '12px 16px', fontSize: 14, color: '#067647', display: 'flex', gap: 10, alignItems: 'center' } }, '✓ Identity verified via DigiLocker' + (det.dl.name ? ' as ' + det.dl.name : '') + '.')
+        : S.dlMsg ? h('div', { role: 'status', style: { background: S.dlMsg.ok ? '#ECFDF3' : '#FDECEA', borderRadius: 8, padding: '12px 16px', fontSize: 14, color: S.dlMsg.ok ? '#067647' : '#B42318' } }, S.dlMsg.t)
+        : on ? h('div', { style: { background: '#F5F5F4', borderRadius: 8, padding: '12px 16px', fontSize: 14, color: '#363636' } }, 'Confirm your identity in one minute with DigiLocker (Government of India). We only read your name from DigiLocker to match it with your application; your Aadhaar number, date of birth and documents are not stored.') : null,
       noteBox: S.statusErr ? h('div', { role: 'alert', style: { background: '#FDECEA', borderRadius: 8, padding: '14px 16px', fontSize: 14, color: '#B42318', display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' } }, h('span', null, (app ? 'The latest status could not be loaded (' : 'Status check failed (') + S.statusErr + ').'), h('button', { type: 'button', onClick: () => { this.setState({ statusErr: '' }); this.loadStore(); }, style: { height: 36, padding: '0 14px', border: '1px solid #B42318', background: '#FFFFFF', borderRadius: 8, fontSize: 13, color: '#B42318' } }, 'Try again')) : app && app.note ? h('div', { style: { background: '#F0F0EF', border: '1px solid #E3E3E2', borderRadius: 8, padding: '14px 16px', fontSize: 14, color: '#2B2B2B', display: 'flex', flexDirection: 'column', gap: 4 } }, h('div', { style: { fontSize: 12, color: '#5E5E5E', fontWeight: 600 } }, 'Note from the moderator'), h('div', { style: { overflowWrap: 'anywhere' } }, String(app.note))) : null,
       actions: h('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } }, ...actions),
       visibility: status === 'rejected' ? 'Not published' : !paid && on ? 'Hidden until the ₹49 fee is paid' : status === 'verified' ? 'Listed with the blue tick' : 'Listed, no blue tick until verified',
