@@ -13,6 +13,10 @@
     {
       "source": "/api/whatsapp/:path*",
       "destination": "https://ihbbfgzzbpxznbpspyam.supabase.co/functions/v1/whatsapp/:path*"
+    },
+    {
+      "source": "/product-tour/:slug",
+      "destination": "/product-tour"
     }
   ],
   "redirects": [
@@ -360,12 +364,6 @@
           "value": "DENY"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/product-tour/:slug",
-      "destination": "/product-tour"
     }
   ]
 }

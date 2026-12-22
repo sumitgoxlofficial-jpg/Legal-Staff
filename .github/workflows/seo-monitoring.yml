@@ -1,0 +1,22 @@
+name: Production SEO monitoring
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check indexable pages and sample a profile shard
+        run: |
+          set -o pipefail
+          python3 scripts/seo/audit.py --live 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Periodic performance review
+        if: always()
+        run: |
+          if [ "$(date -u +%u)" = 1 ]; then cat seo/WEEKLY_REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$(date -u +%d)" = 01 ]; then cat seo/MONTHLY_REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi

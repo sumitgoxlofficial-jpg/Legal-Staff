@@ -23,7 +23,7 @@ const stubSupabase = `window.supabase = { createClient() { const w = window.__ca
     return { data: [], error: null }; } }; } };`;
 
 async function open(mode) {
-  const browser = await chromium.launch(); const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage();
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH }); const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage();
   await ctx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.LS_CONFIG = { supabaseUrl: "https://stub.supabase.test", supabaseKey: "anon-key", googleClientId: "" };' }));
   await ctx.route('**/vendor/supabase.js', r => r.fulfill({ contentType: 'text/javascript', body: stubSupabase }));
   await page.addInitScript(([rows, pic, m]) => { window.__ROWS = rows; window.__PIC = pic; window.__mode = m; }, [ROWS, PIC, mode]);

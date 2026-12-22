@@ -5,8 +5,8 @@ module.exports = async (req, res) => {
   try {
     const p = /^[A-Za-z0-9_-]{3,40}$/.test(id) ? (await profiles()).find(x => String(x.id) === id) : null;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    if (!p) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, max-age=60'); return res.end(notFound()); }
-    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
+    if (!p || p.id !== id) { res.statusCode = 404; res.setHeader('Cache-Control', 'no-store'); return res.end(notFound()); }
+    res.setHeader('Cache-Control', 'no-store');
     res.statusCode = 200; res.end(profilePage(p));
   } catch (e) { console.error('advocate page', e && e.message); res.statusCode = 503; res.setHeader('Cache-Control', 'no-store'); res.end('Temporarily unavailable.'); }
 };

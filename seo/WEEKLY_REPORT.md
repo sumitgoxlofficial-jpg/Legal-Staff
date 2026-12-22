@@ -1,0 +1,2 @@
+# Weekly review
+No connected search or conversion baseline. Compare the last seven complete days with the preceding seven, noting reporting lag. Export aggregated query,page,clicks,impressions,position CSV privately and run python3 scripts/seo/opportunities.py FILE. Review flagged query overlap manually and split CTR by device, brand and position before changing snippets. Check Bing, profile exclusions, geographic coverage, authorized registrations and errors, competitors and next editorial decision. Do not put raw queries in CI.

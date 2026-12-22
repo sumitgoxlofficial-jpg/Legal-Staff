@@ -13,7 +13,7 @@ async function profiles(fetchImpl = fetch) {
   return Array.isArray(rows) ? rows : [];
 }
 
-/** The page for one profile: real head tags and visible text for search engines and link previews; people are sent on to the directory app. */
+/** The page for one profile: real head tags and visible text for search engines and link previews; people can open the directory app. */
 function profilePage(p) {
   const d = p.details || {}, id = String(p.id);
   const areas = list(d.areas), courts = list(d.courts), langs = list(d.langs);
@@ -23,7 +23,12 @@ function profilePage(p) {
   const title = clip(`${name}, Advocate${city ? ' in ' + city : ''}${areas.length ? ' · ' + areas.slice(0, 2).join(', ') : ''} | Legal Staff Directory`, 70);
   const desc = clip(`${name} is an advocate${city ? ' in ' + city : ''}${areas.length ? ' practising ' + areas.slice(0, 4).join(', ') : ''}${courts.length ? ' before ' + courts.slice(0, 3).join(', ') : ''}. ${verified ? 'Legal Staff has checked the enrolment documents (not a Bar Council certificate).' : 'Enrolment documents not checked yet.'} Send a contact request through the Legal Staff Directory.`, 300);
   const url = `${SITE}/advocate/${encodeURIComponent(id)}`, app = `${SITE}/directory#profile/${encodeURIComponent(id)}`;
-  const ld = { '@context': 'https://schema.org', '@type': 'Attorney', name, url, ...(city ? { address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: 'IN' } } : {}), ...(areas.length ? { knowsAbout: areas } : {}), ...(langs.length ? { knowsLanguage: langs } : {}), ...(p.year ? { description: `Enrolled ${p.year}${p.council ? ', ' + p.council : ''}` } : {}), isPartOf: { '@type': 'WebSite', name: 'Legal Staff Directory', url: SITE + '/directory' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', url,
+    mainEntity: { '@type': 'Person', name, jobTitle: 'Advocate', url, ...(langs.length ? { knowsLanguage: langs } : {}) },
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Directory', item: SITE + '/directory' },
+      { '@type': 'ListItem', position: 2, name, item: url }
+    ] } };
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}">
 <meta name="robots" content="${verified ? 'index, follow, max-image-preview:large' : 'noindex, follow'}">
@@ -31,15 +36,15 @@ function profilePage(p) {
 <meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/assets/ls-favicon.png">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>body{margin:0;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#0A0A0A;background:#fff}main{max-width:720px;margin:0 auto;padding:40px 20px}h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}.m{color:#5E5E5E}.chip{display:inline-block;font-size:13px;background:#F0F0EF;border-radius:8px;padding:2px 10px;margin:0 6px 6px 0}a.btn{display:inline-block;margin-top:22px;background:#0A0A0A;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px}</style></head>
-<body><main><p class="m"><a href="/directory" style="color:inherit">Legal Staff Directory</a></p>
+<body><main><nav aria-label="Breadcrumb"><a href="/directory" style="color:inherit">Legal Staff Directory</a> / ${esc(name)}</nav>
 <h1>${esc(name)}</h1><p class="m">Advocate${where ? ' · ' + esc(where) : ''}${p.year ? ' · enrolled ' + esc(p.year) : ''}</p>
 <p>${verified ? '<span class="chip">Documents checked by Legal Staff</span>' : '<span class="chip">Documents not checked yet</span>'}</p>
 <p class="m" style="font-size:14px">${verified ? 'Legal Staff has checked this advocate\'s enrolment documents. This is not a Bar Council certificate: confirm the enrolment number with the State Bar Council.' : 'Legal Staff has not checked this advocate\'s documents yet. Confirm the enrolment number with the State Bar Council before relying on this profile.'}</p>
 ${areas.length ? `<h2 style="font-size:18px">Practice areas</h2><p>${areas.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</p>` : ''}
 ${courts.length ? `<h2 style="font-size:18px">Courts</h2><p>${esc(courts.join('; '))}</p>` : ''}
 ${langs.length ? `<h2 style="font-size:18px">Languages</h2><p>${esc(langs.join(', '))}</p>` : ''}
-<a class="btn" href="${esc(app)}">View profile and contact</a></main>
-<script>if(!/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))location.replace(${JSON.stringify(app)});</script></body></html>`;
+<a class="btn" href="${esc(app)}">Open in the directory</a><p><a href="/data-rights">Request correction or removal</a></p></main>
+</body></html>`;
 }
 const notFound = () => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Profile not found | Legal Staff Directory</title></head><body style="font:16px/1.6 system-ui;margin:0"><main style="max-width:520px;margin:12vh auto;padding:0 20px;text-align:center"><h1>Profile not found</h1><p>This advocate is not listed in the Legal Staff Directory (or the link is wrong).</p><p><a href="/directory">Search the directory</a></p></main></body></html>`;
 
