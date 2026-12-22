@@ -45,6 +45,16 @@ try {
   await plain.route('**/*', r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
   await plain.goto(origin + '/directory');
   assert.match(await plain.locator('body').innerText(), /Confirm current enrolment/);
+  const guide = '/guide/find-an-advocate-in-india';
+  await plain.getByRole('link', {name:'Read the advocate search guide'}).click();
+  assert.equal(plain.url(), origin + guide);
+  assert.equal(await plain.locator('link[rel=canonical]').getAttribute('href'), 'https://legalstaff.in' + guide);
+  const article = await plain.locator('script[type="application/ld+json"]').evaluateAll(
+    nodes => nodes.map(n => JSON.parse(n.textContent)).find(x => x['@type'] === 'Article'));
+  assert.equal(article.headline, await plain.locator('h1').textContent());
+  assert.equal(article.url, 'https://legalstaff.in' + guide);
+  await plain.getByRole('link', {name:'Search the advocate directory'}).click();
+  assert.equal(plain.url(), origin + '/directory');
   console.log('Mobile directory, search, registration entry, event privacy and no-JS fallback passed');
 } finally {
   await browser.close();
