@@ -10,3 +10,23 @@
 6. Google Business Profile and Bing Places require genuine eligible operations. Confirm public name, address, telephone and service location before any submission. Avoid virtual branches. Use Trends for relative interest, Keyword Planner for demand ranges and PageSpeed Insights for public lab and field checks. No paid subscription authorized.
 
 Yahoo and DuckDuckGo may use partner indexes. Brave runs a crawler. Check actual referrals separately. Check OAI-SearchBot, PerplexityBot, Googlebot and Bingbot against robots and firewall logs. Search, training and user-initiated fetches have different controls. No guaranteed submission to AI Overviews, Gemini, ChatGPT, AI Mode, Perplexity or Copilot. Review [Google Search Essentials](https://developers.google.com/search/docs/essentials) and [OpenAI crawler guidance](https://platform.openai.com/docs/bots). [ChatGPT advertising](https://ads.openai.com/) is separate. India availability, sector eligibility, pricing and requirements remain unverified. No campaign.
+
+## Phase 7 operator guide
+
+The Search platforms workflow runs from main only. Its Monday schedule at 03:37 UTC (09:07 IST) reads provider status. It never sends a sitemap or IndexNow notification on a schedule. For a local read-only run use `python3 scripts/seo/webmasters.py report`. Missing accounts display “Not connected”. Public Actions summaries omit Google traffic figures and show availability instead. Keep local output private.
+
+### Google Search Console
+1. Complete the apex TXT verification above. Use the domain property sc-domain:legalstaff.in. Enable Google Search Console API and IAM Service Account Credentials API in Google Cloud. Create a dedicated service account with no project-wide roles. In Search Console → Settings → Users and permissions add its email with Full access for sitemap submission.
+2. Configure [GitHub OIDC federation](https://github.com/google-github-actions/auth#workload-identity-federation-through-a-service-account) for that service account. Restrict the provider to this repository, refs/heads/main and the search-platforms.yml workflow using the OIDC repository, ref and workflow_ref claims. Grant roles/iam.workloadIdentityUser to the restricted principal. Do not generate a downloadable private key.
+3. In GitHub → Settings → Secrets and variables → Actions → Variables add GSC_IDENTITY_PROVIDER (full projects/NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER path) and GSC_SERVICE_ACCOUNT (service email). Google reporting requests webmasters.readonly. Only submit-google requests webmasters write scope.
+4. For a private analysis use a short-lived OAuth token in the local environment variable GSC_ACCESS_TOKEN with webmasters.readonly scope. The report compares two adjacent 28-day periods ending four days before today using final web data for the exact directory URL, all countries. No query strings or individual profiles are requested. The URL Inspection verdict reflects Google's recorded state, not a live crawl. Use the Search Console UI for a live test.
+
+### Bing Webmaster Tools
+After verifying https://legalstaff.in/ in Bing, add BING_WEBMASTER_KEY in GitHub Actions **Secrets**. For private reports provide it via the local environment. The workflow checks GetFeeds for the static sitemap. SubmitFeed is a manual operation. This direct connection is independent of GSC Wizard. Keep the API key out of workflow inputs, tickets and logs.
+
+### Manual production checks
+After merge and production deployment open Actions → Search platforms → Run workflow → main. Select report first. If the sitemap is missing select submit-google or submit-bing once for the relevant provider. These actions send only the static sitemap. Check processing and errors in the provider UI.
+
+For IndexNow, select directory or guide only after that particular URL changes in production. The root .txt file is a public ownership challenge, not an account credential. The submission checks that the production sitemap matches the audited URL set, the selected page is present, its canonical matches, no noindex directive is present and the ownership file matches exactly. Redirects fail closed. No user-supplied URLs, paid profile URLs, filters or private pages can be sent. HTTP 202 means validation is pending. Neither 200 nor 202 proves indexing.
+
+References for provider validation include [Search Console API](https://developers.google.com/webmaster-tools), [Bing Webmaster API](https://www.bing.com/webmasters/help/webmaster-api-2a7a65f7) and [IndexNow](https://www.indexnow.org/documentation). Provider schemas, access and production responses still need live validation.
