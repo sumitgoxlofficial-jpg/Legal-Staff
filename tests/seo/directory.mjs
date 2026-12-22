@@ -46,6 +46,47 @@ try {
     assert.deepEqual(errors,[]);
     await page.close();
   }
+  // Stub playback only, so this also runs on CI Chromium without H.264 support.
+  const media = await browser.newPage({viewport:{width:375,height:810}});
+  media.setDefaultTimeout(8000);
+  await media.route('**/*', r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
+  await media.addInitScript(() => {
+    HTMLVideoElement.prototype.play = function () {
+      this.dataset.playing = document.readyState;
+      return Promise.resolve();
+    };
+    HTMLVideoElement.prototype.pause = function () { this.dataset.playing = 'paused'; };
+    window.testNetwork = Object.assign(new EventTarget(), {saveData:true});
+    Object.defineProperty(navigator, 'connection', {value:window.testNetwork});
+  });
+  await media.goto(origin + '/directory');
+  const hero = media.locator('.lh-vid video');
+  await hero.waitFor();
+  const waitState = state => media.waitForFunction(
+    expected => document.querySelector('.lh-vid video')?.dataset.playing === expected, state);
+  await waitState('paused');
+  assert.equal(await hero.getAttribute('src'), null);
+  await media.evaluate(() => {
+    window.testNetwork.saveData = false;
+    window.testNetwork.dispatchEvent(new Event('change'));
+  });
+  await waitState('complete');
+  assert.equal(await hero.getAttribute('src'), 'assets/directory-hero.mp4');
+  await media.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await waitState('paused');
+  await media.evaluate(() => scrollTo(0, 0));
+  await waitState('complete');
+  for (const hidden of [true, false]) {
+    await media.evaluate(value => {
+      Object.defineProperty(document, 'hidden', {value, configurable:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+    await waitState(hidden ? 'paused' : 'complete');
+  }
+  await media.emulateMedia({reducedMotion:'reduce'});
+  await waitState('paused');
+  assert.equal(await hero.getAttribute('src'), null);
+  await media.close();
   const plain = await browser.newPage({javaScriptEnabled:false});
   await plain.route('**/*', r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
   await plain.goto(origin + '/directory');

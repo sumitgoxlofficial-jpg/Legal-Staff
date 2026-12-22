@@ -30,3 +30,8 @@ Fixed the light footer button's inherited grey text and white hover text. Added 
 The audit now follows static links from home, so isolated clusters cannot pass by linking to each other. It reached 95 sitemap URLs, including /directory at depth one and the search guide at depth two. An in-memory disconnected homepage failed as expected. This is a source-level check, not evidence of search engine indexing.
 
 Local mobile Lighthouse for the guide measured accessibility 100 (previously 96), SEO 100 and performance 97 (previously 98). The previous color contrast finding passed. Single lab runs are not production field data. Roll back by reverting the phase 5 commit. No migration or indexing permission changes.
+
+## Phase 6 — directory background video
+The directory shows its existing poster until the document finishes loading and the hero is visible. Pause when offscreen or hidden, detach the MP4 for reduced motion or data saving, and clean up observers on navigation. Browsers without IntersectionObserver retain the poster. No route, data, billing or permission changes.
+
+Real Chromium playback paused on scroll. The codec-independent mobile test simulates tab visibility and preference changes. Local Lighthouse 12.8.2 mobile runs against a29ed22 and this change measured performance 54 → 63, LCP 7.50 → 6.55 seconds, total blocking time 589 → 327 ms, CLS 0 on both, accessibility and SEO 100 on both. Single runs vary. Field data remains unavailable and LCP still exceeds 2.5 seconds. Revert the phase 6 commit to restore the previous playback behavior.
