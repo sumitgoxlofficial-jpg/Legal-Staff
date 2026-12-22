@@ -1,4 +1,4 @@
-import { breadcrumbs, ld, page, seoHead } from '../lib.mjs';
+import { faqBlock, breadcrumbs, ld, page, seoHead } from '../lib.mjs';
 
 export function pages() {
   const path = '/guide/find-an-advocate-in-india';
@@ -6,7 +6,13 @@ export function pages() {
   const description = 'Use city, court and practice filters, distinguish namesakes, and confirm an enrolment number with the relevant State Bar Council before sharing case details.';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Advocate directory', path: '/directory' }, { name: 'Search guide', path }];
   const modified = '2026-12-22';
+  const questions = [
+    { q: 'Which court name should I search for?', a: 'Read the court heading on your latest hearing notice. Start with the court name and district. Leave out the case number, party names and hearing date. If the notice lists a bench, check its city before narrowing the results.' },
+    { q: 'What if two advocates have the same name?', a: 'Compare the court and city first. Ask each office for the issuing council and enrolment number, including the year. Confirm the entry with that council before sharing any papers.' },
+    { q: 'What should I prepare for a first call?', a: 'Write down your next hearing date, the court and the question you want answered. Ask about availability, the consultation fee and which documents to bring. Keep this note offline and out of the directory search box.' }
+  ];
   const head = seoHead({ title, description, path, type: 'article', jsonld: [
+    ld.faqPage(questions),
     ld.breadcrumb(crumbs),
     ld.article({ title, description, path, modified, section: 'Directory guide', keywords: ['advocate search', 'advocate enrolment verification'] })
   ] });
@@ -38,6 +44,7 @@ export function pages() {
     <h2>Before sharing documents</h2>
     <p>Ask who will handle the matter, what a consultation costs, and which secure channel to use. Keep identity numbers, private addresses and unredacted documents out of public messages. For a directory error, use the <a href="/data-rights">correction or removal process</a>.</p>
     <p><a class="btn btn-dark" href="/directory">Search the advocate directory</a></p>
-  </article>`;
+  </article>
+  ${faqBlock(questions, 'Court search and first consultation questions')}`;
   return [{ path, html: page({ head, body }), lastmod: modified, changefreq: 'monthly' }];
 }
