@@ -9,7 +9,7 @@ const ROWS = [
   { id: 'LS-DIR-2026-33333', name: '</script><img src=x onerror=alert(1)>', enr: 'D/7/2018', council: 'c', year: '2018', city: '"><svg onload=alert(1)>', verified: true, details: { areas: ['<b>x</b>'] } }];
 let calls = [], down = false;
 globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init }); if (down) return new Response('boom', { status: 500 }); const {p_id, p_bucket} = JSON.parse(init.body);
-  if (url.endsWith("/directory_profiles")) return Response.json(ROWS);
+  if (new URL(url).pathname.endsWith("/directory_profiles")) return Response.json(ROWS);
   return Response.json(p_id ? ROWS.find(x => x.id === p_id) || null :
     p_bucket ? (p_bucket === 'ab' ? [ROWS[0].id] : []) : ['ab']); };
 const advocate = require(join(here, '../api/advocate.js')), sitemap = require(join(here, '../api/advocates-sitemap.js'));
@@ -21,9 +21,44 @@ await t('default endpoints require no migration and serve a flat verified sitema
   const map = await run(sitemap, {});
   ok(map.body.includes('<urlset') && map.body.includes(ROWS[0].id) && !map.body.includes(ROWS[1].id));
   eq((await run(sitemap, {query:{bucket:'ab'}})).statusCode, 404);
-  ok(calls.every(c => c.url.endsWith('/directory_profiles')));
+  ok(calls.every(c => new URL(c.url).pathname.endsWith('/directory_profiles')));
+  const pageQuery = new URL(calls[0].url).searchParams;
+  eq(pageQuery.get('id'), 'eq.' + ROWS[0].id);
+  eq(pageQuery.get('limit'), '1');
+  eq(pageQuery.get('select'), 'id,name,city,year,verified,details');
+  eq(new URL(calls[1].url).searchParams.get('select'), 'id,verified');
 });
 process.env.DIRECTORY_REVIEWED_SEARCH = '1';
+await t('invalid configuration and hold never fetch or publish profiles', async () => {
+  calls = [];
+  try {
+    for (const mode of ['hold', 'unexpected']) {
+      process.env.DIRECTORY_REVIEWED_SEARCH = mode;
+      for (const response of [await run(sitemap, {}), await run(advocate, {query:{id:ROWS[0].id}})]) {
+        eq(response.statusCode,503);
+        eq(response.headers['cache-control'],'no-store');
+        eq(response.headers['retry-after'],'300');
+      }
+    }
+    eq(calls.length,0);
+  } finally { process.env.DIRECTORY_REVIEWED_SEARCH = '1'; }
+});
+await t('oversized, duplicate and malformed shards are never partially published', async () => {
+  const previous = globalThis.fetch;
+  try {
+    for (const ids of [Array.from({length:40001},(_,i) => 'ID-' + i),['ABC','ABC'],['abc','bad/private']]) {
+      globalThis.fetch = async () => Response.json(ids);
+      const response = await run(sitemap,{query:{bucket:'ab'}});
+      eq(response.statusCode,503);
+      ok(!response.body.includes('<loc>'));
+    }
+  } finally { globalThis.fetch = previous; }
+});
+await t('ambiguous profile query fails without a database read', async () => {
+  calls = [];
+  eq((await run(advocate, {query:{id:[ROWS[0].id]}})).statusCode,404);
+  eq(calls.length,0);
+});
 await t('reviewed mode never falls back during an outage', async () => {
   calls = []; down = true;
   try {

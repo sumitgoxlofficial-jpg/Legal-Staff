@@ -38,3 +38,8 @@ Real Chromium playback paused on scroll. The codec-independent mobile test simul
 
 ## Phase 7 — webmaster connections
 Added a read-only weekly check, a private local Search Console comparison, manual static sitemap requests, and production-gated IndexNow notifications for two public pages. A public verification file is included. No DNS change, account connection or submission performed. Eight isolated tests cover provider routing, credential handling, public report redaction, date windows, allowlists and rejection paths. Static audit passed 95 URLs. Production and provider requests blocked by the workspace proxy or unavailable account access. Disable the Search platforms workflow and revert the phase 7 commit to remove the code and ownership file. Revoke configured access separately if needed.
+
+## Phase 9 — reviewed search readiness
+Added migration 0057, a private shared eligibility view, ownership-transfer revocation, bounded sharding, minimal legacy API reads, aggregate preflight and a read-only rollout check. See DIRECTORY_ARCHITECTURE.md for activation and rollback. No production migration, profile publication or setting change. Legacy mode remains the default.
+
+Local checks passed 151 PostgreSQL hardening assertions plus eligibility, revocation, repeat migration and rollout checks, 12 API tests, mobile interaction tests, 312 browser checks, 95 sitemap URLs and 101 generated pages. Simulated up to 500,000 identifiers without creating profiles. No production capacity or indexing conclusions. Before activation revert the API commit if necessary. After activation use hold mode and keep the ledger intact.

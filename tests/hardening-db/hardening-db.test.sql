@@ -414,3 +414,5 @@ select 'RESULT', count(*) filter (where ok), count(*) filter (where not ok) from
 select 'FAIL: ' || name from t.r where not ok;
 
 \ir ../../scripts/seo/profile-preflight.sql
+
+\ir directory-search.test.sql
