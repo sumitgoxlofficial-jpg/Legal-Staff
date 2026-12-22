@@ -2,6 +2,7 @@ name: Search platforms
 on:
   schedule:
     - cron: '37 3 * * 1'
+    - cron: '17 5 1 * *'
   workflow_dispatch:
     inputs:
       action:
@@ -46,3 +47,4 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/seo/webmasters.py "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$ACTION" = report ]; then python3 scripts/seo/period_report.py --public | tee -a "$GITHUB_STEP_SUMMARY"; fi
