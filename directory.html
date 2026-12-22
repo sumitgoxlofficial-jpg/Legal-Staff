@@ -26,6 +26,7 @@ x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-of
 <script defer src="vendor/react.production.min.js"></script>
 <script defer src="vendor/react-dom.production.min.js"></script>
 <script defer src="config.js"></script>
+<script defer src="/static/directory-metrics.js"></script>
 <script defer src="vendor/supabase.js"></script>
 <script defer src="support.js"></script>
 </head>
@@ -947,7 +948,6 @@ class Component extends DCLogic {
   loadRazorpay() { return window.Razorpay ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://checkout.razorpay.com/v1/checkout.js'; sc.onload = res; sc.onerror = () => rej(new Error('Could not load Razorpay checkout. Check your connection and try again.')); document.head.appendChild(sc); }); }
   async payRazorpay(id) {
     if (!this.sb()) return;
-    this.metric('payment_initiated');
     this.stopPay(); this._rzDone = false;
     this.setState({ pay: { phase: 'creating', id } });
     const fail = msg => { if (this.state.screen === 'pay') this.setState({ pay: { phase: 'error', id, msg } }); };
@@ -965,12 +965,14 @@ class Component extends DCLogic {
         this.setState({ pay: { phase: 'creating', id } });
         const v = await this.fnCall('razorpay', { action: 'dir-verify-payment', application_id: id, ...resp });
         if (v.error) return fail(v.error);
+        window.LSDirectoryMetrics?.payment(v.data);
         this.setState({ pay: { phase: 'paid', id, r: { order_no: v.data.order_no }, x: { utr: v.data.utr, method: 'razorpay' } } }); this.refreshStatus();
       },
       modal: { ondismiss: () => { const p = this.state.pay; if (p && p.phase === 'creating' && !this._rzDone) this.startPay(id); } }
     });
     rz.on('payment.failed', e => { this._rzDone = true; try { rz.close(); } catch (x) {} fail((e.error && e.error.description) || 'The payment failed. You have not been charged, or any amount will be refunded.'); });
     this.setState({ pay: { phase: 'creating', id } }); rz.open();
+    this.metric('payment_initiated');
   }
   /* documents chosen on the status page (an advocate who skipped them at signup) */
   pickLate(k) {
@@ -993,7 +995,7 @@ class Component extends DCLogic {
     const r = await this.call(sb.rpc('directory_set_documents', { p_ref: id, p_documents: documents }));
     if (r.error || r.data !== true) { this.setState({ busy: '', lateErr: 'Your documents could not be saved (' + this.errText(r.error || { message: 'not allowed' }) + '). Please try again.' }); return; }
     this._files = {};
-    await this.fnCall('directory-verify', { application_id: id }, 60000);
+    await this.verifyDocuments(id);
     await this.refreshStatus();
     this.setState({ busy: '', late: {}, lateErr: '' });
   }
@@ -1001,7 +1003,7 @@ class Component extends DCLogic {
   async recheck(id) {
     if (this.state.busy) return;
     this.setState({ busy: 'verify' });
-    await this.fnCall('directory-verify', { application_id: id }, 60000);
+    await this.verifyDocuments(id);
     await this.refreshStatus();
     this.setState({ busy: '' });
   }
@@ -1237,9 +1239,11 @@ class Component extends DCLogic {
   }
   go(screen) { this.nav({ screen }); }
   // No identifiers, filter values, URL, matter text or storage. Disabled until explicit analytics opt-in.
-  metric(event) {
-    if (window.lsDirectoryAnalyticsConsent !== true || navigator.globalPrivacyControl) return;
-    try { window.dispatchEvent(new CustomEvent('ls-directory-event', { detail: event })); } catch {}
+  metric(event) { window.LSDirectoryMetrics?.emit(event); }
+  async verifyDocuments(id) {
+    this.metric('verification_submitted');
+    const result = await this.fnCall('directory-verify', { application_id: id }, 60000);
+    if (!result.error) window.LSDirectoryMetrics?.verification(result.data);
   }
   search(patch) {
     const criteria = { ...this.state, ...patch };
@@ -1257,11 +1261,13 @@ class Component extends DCLogic {
     setTimeout(() => this.setState({ linkMsg: '' }), done ? 2200 : 9000);
   }
   openProfile(id) { this.metric('profile_view'); this.nav({ screen: 'profile', profileId: id, cf: this.blankContact(), cfErr: {}, reviews: [] }); this.loadReviews(id); }
+  registrationProgress = 0;
   startApply() {
     try { window.LSEmailAttribution && window.LSEmailAttribution.registrationStarted(); } catch (e) {}
     const S = this.state, ex = this.sb() && S.user ? S.apps.find(a => a.status !== 'rejected') || null : null;
     if (ex) { this.nav({ screen: 'status', viewId: ex.id }); return; }
     const app = this.blankApp(); if (S.user) { app.name = S.user.name || ''; app.email = S.user.email || ''; }
+    this.registrationProgress = 0;
     this.metric('registration_started');
     this.nav({ screen: 'register', step: 0, app, appErr: {}, editingId: null });
   }
@@ -1447,7 +1453,15 @@ class Component extends DCLogic {
   nextStep() {
     const S = this.state, err = this.validateStep(S.step);
     if (Object.keys(err).length) { this.setState({ appErr: err }); return; }
-    if (S.step < 4) { this.setState({ step: S.step + 1, appErr: {} }); window.scrollTo(0, 0); return; }
+    if (S.step < 4) {
+      if (!S.editingId && this.sb() && S.user && S.step >= this.registrationProgress) {
+        this.registrationProgress = S.step + 1;
+        this.metric(['enrolment_reached', 'practice_reached', 'documents_reached', 'review_reached'][S.step]);
+      }
+      this.setState({ step: S.step + 1, appErr: {} });
+      window.scrollTo(0, 0);
+      return;
+    }
     for (let i = 0; i < 4; i++) { const e = this.validateStep(i); if (Object.keys(e).length) { this.setState({ step: i, appErr: e }); return; } }
     this.submitApp();
   }
@@ -1478,7 +1492,7 @@ class Component extends DCLogic {
       if (!S.editingId) this.metric('application_submitted');
       this._files = {};
       this.setState({ busy: 'verify' });
-      if (up.docs.cert && up.docs.id && up.docs.cert.path && up.docs.id.path) await this.fnCall('directory-verify', { application_id: id }, 60000);   // reads the documents; the result shows on the status page
+      if (up.docs.cert && up.docs.id && up.docs.cert.path && up.docs.id.path) await this.verifyDocuments(id);   // reads the documents; the result shows on the status page
       await this.refreshStatus();
       const row = this.state.apps.find(x => x.id === id);
       this.setState({ busy: '', app: this.blankApp(), appErr: {}, step: 0, editingId: null });

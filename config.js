@@ -15,6 +15,7 @@ window.LS_CONFIG = {
   googleClientId: '548334921913-me654lnfe1mn7q8rsrn5hsj01u0sj91t.apps.googleusercontent.com',
   supabaseUrl: 'https://ihbbfgzzbpxznbpspyam.supabase.co',
   directoryReviews: false,
+  directoryAnalytics: false, // Enable only after consent and tag review. See seo/INTEGRATIONS.md.
   supabaseKey: 'sb_publishable_JFuccB-z-0I1zRlzuAi0VA_-84zj94g',
   // Product Tour videos: the folder holding the <slug>.mp4 files, either a path on this site or the https address of a storage bucket / CDN. Empty = no videos are shown.
   tourVideoBase: '/static/tour-videos'

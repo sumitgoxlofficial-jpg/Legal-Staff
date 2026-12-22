@@ -38,3 +38,8 @@ Real Chromium playback paused on scroll. The codec-independent mobile test simul
 
 ## Phase 7 — webmaster connections
 Added a read-only weekly check, a private local Search Console comparison, manual static sitemap requests, and production-gated IndexNow notifications for two public pages. A public verification file is included. No DNS change, account connection or submission performed. Eight isolated tests cover provider routing, credential handling, public report redaction, date windows, allowlists and rejection paths. Static audit passed 95 URLs. Production and provider requests blocked by the workspace proxy or unavailable account access. Disable the Search platforms workflow and revert the phase 7 commit to remove the code and ownership file. Revoke configured access separately if needed.
+
+## Phase 8 — consent-based directory measurement
+Added allowlisted event names, validated registration milestones, document check attempts and verified responses, checkout opening and server-confirmed nonduplicate payment signals. Added a private aggregate GA4 Data API comparison. Delivery defaults off and requires an approved consent manager, explicit opt-in, separate configuration and an existing production tag container. No live GA4 connection, conversion figures, payment or document submission.
+
+Eight offline tests cover the actual form logic, mock checkout and verification, event privacy, withdrawal, error isolation and private reporting. Mobile search and registration entry, five directory filter/photo tests, nine profile API tests, 95 sitemap URLs and 101 generated pages passed. Disable directoryAnalytics and withdraw the analytics tag before reverting this change. No database rollback required.
