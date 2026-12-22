@@ -13,3 +13,8 @@ Staging only. Apply 0056 and run scripts/seo/profile-preflight.sql as database o
 
 ## Phase 2 deployment
 Default mode preserves the current directory_profiles RPC and flat verified sitemap. No live migration or activation in this release. After counsel approval, apply 0056 in staging, populate documented permissions, run the preflight, and set DIRECTORY_REVIEWED_SEARCH=1 in staging. Test removals and both XML routes before authorized production activation. Once activated never unset the flag or revert to legacy permissions after a withdrawal. If necessary disable public profile endpoints at the edge while fixing the reviewed path. Audit supports both XML formats.
+
+## Phase 3 — mobile discovery
+Added a court selector beside the main search controls using courts in loaded listings. Grouped cities and districts in one pass and reused normalized profiles when filtering. Delayed loading the footer logo and omitted the background MP4 source for reduced-motion and data-saver users. No new indexable pages, pricing changes or database migration.
+
+Local Chromium checks passed for combined city, court and practice searches, photo pagination, no-JS fallback, reduced motion, registration entry and consent-gated events. Static checks covered 94 URLs and 100 generated pages. Lighthouse 12.8.2 simulated mobile runs against local copies of 3dbff15 and phase 3 scored 61 and 62 for performance, 100 for SEO and accessibility on both. LCP measured 7.89 s and 6.56 s respectively. Single-run differences may reflect noise. Production field data unavailable. Roll back by reverting the phase 3 commit, leaving phase 2 server configuration intact.

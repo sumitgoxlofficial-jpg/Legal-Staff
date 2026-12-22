@@ -165,7 +165,7 @@ table tbody tr:hover{background:#FAFAF9}
           <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(74,222,128,.45);background:rgba(74,222,128,.08);border-radius:999px;font-size:13.5px;color:#fff;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Registered partner on DigiLocker &amp; API Setu · Government of India</div>
           <div style="display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#C9C9C9;font-weight:600;letter-spacing:.04em;text-transform:uppercase"><span style="width:28px;height:1px;background:#8A8A8A;display:inline-block"></span>India's directory built only for lawyers</div>
           <h1 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5.2vw,62px);line-height:1.05;margin:0;letter-spacing:-.03em;text-wrap:balance">Discover Advocates <span class="lsd-gradtext">Across India</span></h1>
-          <p style="font-size:17px;color:#C9C9C9;margin:0;max-width:620px;text-wrap:pretty">Search by name, city, district or practice area. Results appear alphabetically. A blue tick means Legal Staff checked the submitted documents.</p>
+          <p style="font-size:17px;color:#C9C9C9;margin:0;max-width:620px;text-wrap:pretty">Search by name, city, district, court or practice area. Results appear alphabetically. A blue tick means Legal Staff checked the submitted documents.</p>
         </div>
         <div data-reveal="" data-delay="180" style="background:#FFFFFF;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;box-shadow:0 30px 80px rgba(0,0,0,.35)">
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
@@ -183,6 +183,10 @@ table tbody tr:hover{background:#FAFAF9}
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
             <label for="darea" style="font-size:11px;color:#5E5E5E;font-weight:600">Practice area</label>
             {{ areaSelect }}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
+            <label for="dcourt" style="font-size:11px;color:#5E5E5E;font-weight:600">Court</label>
+            {{ courtSelect }}
           </div>
           <button onClick="{{ doSearch }}" class="lsd-cta ls-press" style="min-height:58px;border:0;border-radius:10px;background:#0A0A0A;color:#fff;font-size:16px;font-weight:600" style-hover="background:#2B2B2B">Search</button>
         </div>
@@ -723,7 +727,7 @@ table tbody tr:hover{background:#FAFAF9}
 
 <footer style="background:#0A0A0A;color:#fff">
   <div style="max-width:1240px;margin:0 auto;padding:32px 24px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;font-size:13px;color:#A3A3A3">
-    <div style="max-width:640px;display:flex;flex-direction:column;gap:14px"><img src="assets/ls-logo-white.png" alt="Legal Staff" style="height:84px;width:auto;align-self:flex-start"><div style="text-wrap:pretty">Legal Staff Directory shows verified, factual professional information so the public can find advocates themselves. It does not rank, rate or promote advocates: every listing is shown alphabetically, and the one-time listing fee never buys a better position.</div></div>
+    <div style="max-width:640px;display:flex;flex-direction:column;gap:14px"><img loading="lazy" decoding="async" src="assets/ls-logo-white.png" alt="Legal Staff" style="height:84px;width:auto;align-self:flex-start"><div style="text-wrap:pretty">Legal Staff Directory shows verified, factual professional information so the public can find advocates themselves. It does not rank, rate or promote advocates: every listing is shown alphabetically, and the one-time listing fee never buys a better position.</div></div>
     <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/privacy" style="color:#A3A3A3">Privacy</a><a href="/cookies" style="color:#A3A3A3">Cookies</a><a href="/terms" style="color:#A3A3A3">Terms</a><a href="/data-rights" style="color:#A3A3A3">Your data rights</a><a href="#report" onClick="{{ openReport }}" style="color:#A3A3A3">Report a profile</a><a href="index.html" style="color:#A3A3A3">Practice software</a><a href="app.html" style="color:#A3A3A3">Software sign in</a></div>
   </div>
   <div style="max-width:1240px;margin:0 auto;padding:0 24px 32px">
@@ -1192,11 +1196,11 @@ class Component extends DCLogic {
   }
   yearBand(p) { const n = new Date().getFullYear() - (+p.year || 0); return n < 5 ? '0–5' : (n < 10 ? '5–10' : '10+'); }
   /* everything matching the search criteria, before the sidebar filters */
-  baseSet() {
+  baseSet(people = this.people()) {
     const S = this.state, eg = {}; this.AREAS.forEach(([n, e]) => eg[n] = e);
     const [st, city] = S.loc.split('|');
     const toks = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-    return this.people().filter(p => {
+    return people.filter(p => {
       if (st && p.state !== st) return false;
       if (city && p.city !== city) return false;
       if (S.area && p.areas.indexOf(S.area) < 0) return false;
@@ -1631,13 +1635,25 @@ class Component extends DCLogic {
 
     /* ----- search controls ----- */
     const bare = { border: 0, background: 'transparent', outline: 'none', fontSize: 15, color: '#0A0A0A', padding: '2px 0', width: '100%', minWidth: 0 };
-    const states = uniq(all.map(p => p.state));
-    const courtNames = uniq(all.flatMap(p => p.courts)).sort();
-    const locOpts = [['', 'Any state or city']];
-    uniq(this.COUNCILS.map(c => c[0]).concat(states)).forEach(st => { const cities = uniq(all.filter(p => p.state === st).map(p => p.city)); locOpts.push([st, cities.length ? st + ' · All cities' : st]); cities.forEach(c => locOpts.push([st + '|' + c, st + ' · ' + c])); });
+    // Group cities once instead of scanning every listing once per council.
     const [locState, locCity] = S.loc.split('|');
-    const inLoc = all.filter(p => (!locState || p.state === locState) && (!locCity || p.city === locCity));
-    const distOpts = locState ? uniq(inLoc.map(p => p.district)).sort() : [];
+    const cities = new Map(), courts = new Set(), districts = new Set();
+    for (const p of all) {
+      if (!cities.has(p.state)) cities.set(p.state, new Set());
+      if (p.city) cities.get(p.state).add(p.city);
+      for (const court of p.courts) if (court) courts.add(court);
+      if (locState && locState === p.state && (!locCity || locCity === p.city) && p.district)
+        districts.add(p.district);
+    }
+    const states = [...cities.keys()].sort();
+    const courtNames = [...courts].sort();
+    const distOpts = [...districts].sort();
+    const locOpts = [['', 'Any state or city']];
+    for (const st of uniq(this.COUNCILS.map(c => c[0]).concat(states))) {
+      const names = cities.get(st);
+      locOpts.push([st, names?.size ? st + ' · All cities' : st]);
+      if (names) for (const c of [...names].sort()) locOpts.push([st + '|' + c, st + ' · ' + c]);
+    }
     const sel = (id, label, value, opts, onChange, style, disabled) => h('select', { id, 'aria-label': label, value, disabled: !!disabled, onChange: e => onChange(e.target.value), style }, opts.map(o => h('option', { key: o[0], value: o[0] }, o[1])));
     const areaOpts = [['', 'Any practice area']].concat(this.AREAS.map(([n]) => [n, n]));
     const live = S.screen === 'results';
@@ -1647,7 +1663,7 @@ class Component extends DCLogic {
     const doSearch = () => this.search({ fDistrict: S.district ? [S.district] : [] });
 
     /* ----- results ----- */
-    const base = this.baseSet(), list = this.filtered(base);
+    const base = this.baseSet(all), list = this.filtered(base);
     const pages = Math.max(1, Math.ceil(list.length / this.PAGE)), page = Math.min(S.page, pages);
     const pageRows = list.slice((page - 1) * this.PAGE, page * this.PAGE);
     this.wantPhotos(pageRows.map(p => p.id));
@@ -2044,7 +2060,7 @@ class Component extends DCLogic {
       heroVideo: h('div', { className: 'lh-vid', 'aria-hidden': true },
         h('video', { muted: true, loop: true, playsInline: true, autoPlay: !calmV, preload: 'none', poster: 'assets/directory-hero-poster.jpg', tabIndex: -1, disablePictureInPicture: true,
           ref: el => { if (el && !el._ls) { el._ls = 1; el.muted = true; if (!calmV) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } } } },
-          h('source', { src: 'assets/directory-hero.mp4', type: 'video/mp4' })),
+          calmV ? null : h('source', { src: 'assets/directory-hero.mp4', type: 'video/mp4' })),
         h('div', { className: 'lh-vid-scrim' })),
       heroGrid: h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: `linear-gradient(${g} 1px,transparent 1px),linear-gradient(90deg,${g} 1px,transparent 1px)`, backgroundSize: '64px 64px', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', maskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', animation: 'lsDrift 12s linear infinite' } }),
       s, modal: this.renderModal(), compareBar,
@@ -2057,6 +2073,7 @@ class Component extends DCLogic {
       q: S.q, setQ: e => this.setState({ q: e.target.value }), qKey: e => { if (e.key === 'Enter') doSearch(); }, doSearch,
       locSelect: sel('dloc', 'State or city', S.loc, locOpts, setLoc, bare),
       distSelect: sel('ddist', 'District', S.district, [['', !locState ? 'Choose a state first' : (distOpts.length ? 'Any district' : 'No districts listed yet')]].concat(distOpts.map(d => [d, d])), v => this.setState({ district: v }), { ...bare, color: distOpts.length ? '#0A0A0A' : '#8A8A8A' }, !distOpts.length),
+      courtSelect: sel('dcourt', 'Court', S.court, [['', 'Any court'], ...courtNames.map(c => [c, c])], court => this.setState({ court }), bare, !courtNames.length),
       areaSelect: sel('darea', 'Practice area', S.area, areaOpts, setArea, bare),
       areas: this.AREAS.map(([name, eg], i) => ({ icon: areaIcon(name), name, eg, delay: (i % 4) * 60 + Math.floor(i / 4) * 80, go: () => this.search({ q: '', loc: '', district: '', court: '', area: name }) })),
       regionNote: states.some(st => st !== 'Other') ? null : h('p', null, S.pState === 'error' ? 'Listings could not load. Please try again later.' : on && S.pState !== 'ready' ? 'Loading listings…' : 'No council regions available yet.'),
