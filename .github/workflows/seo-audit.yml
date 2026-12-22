@@ -12,13 +12,14 @@ jobs:
         with:
           node-version: 22
       - run: python3 scripts/seo/audit.py
+      - run: python3 tests/seo/reachability.py
       - run: node tests/site-build-drift.test.mjs && node tests/advocate-page.test.mjs
       - run: |
           npm install --prefix "$RUNNER_TEMP/seo" playwright@1.56.1 lighthouse@12.8.2
           export NODE_PATH="$RUNNER_TEMP/seo/node_modules"
           "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
           node tests/seo/directory.mjs
-          ONLY='^/(directory)?$' node tests/site-smoke.mjs
+          ONLY='^/(directory|guide/find-an-advocate-in-india)?$' node tests/site-smoke.mjs
           node tests/serve.mjs 8096 &
           server=$!
           trap 'kill "$server"' EXIT

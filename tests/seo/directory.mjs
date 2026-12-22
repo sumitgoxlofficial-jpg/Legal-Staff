@@ -22,6 +22,11 @@ try {
     }, enabled);
     await page.goto(origin + '/directory');
     await page.locator('#dq').waitFor();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').innerText(), 'Skip to advocate search');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator(':focus').getAttribute('id'), 'dq');
+    assert.equal(page.url(), origin + '/directory');
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('h1').innerText(), 'Discover Advocates Across India');
     assert.equal(await page.locator('html').getAttribute('lang'), 'en-IN');
@@ -53,6 +58,28 @@ try {
     nodes => nodes.map(n => JSON.parse(n.textContent)).find(x => x['@type'] === 'Article'));
   assert.equal(article.headline, await plain.locator('h1').textContent());
   assert.equal(article.url, 'https://legalstaff.in' + guide);
+  const pricing = plain.locator('.site-footer .f-brand a.btn-light');
+  for (const state of ['default', 'hover', 'focus']) {
+    if (state === 'hover') await pricing.hover();
+    if (state === 'focus') {
+      await plain.mouse.move(0, 0);
+      await pricing.focus();
+      await plain.keyboard.press('Tab');
+      await plain.keyboard.press('Shift+Tab');
+      assert.ok(await pricing.evaluate(el => el.matches(':focus-visible')));
+    }
+    const ratio = await pricing.evaluate(el => {
+      function luminance(rgb) {
+        const channels = rgb.match(/\d+/g).slice(0, 3).map(n => Number(n) / 255)
+          .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+        return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+      }
+      const style = getComputedStyle(el);
+      const a = luminance(style.color), b = luminance(style.backgroundColor);
+      return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+    });
+    assert.ok(ratio >= 4.5, 'Footer contrast on ' + state + ' was ' + ratio);
+  }
   await plain.getByRole('link', {name:'Search the advocate directory'}).click();
   assert.equal(plain.url(), origin + '/directory');
   console.log('Mobile directory, search, registration entry, event privacy and no-JS fallback passed');
