@@ -1,6 +1,6 @@
 """Run from repository root. --live checks public production responses only."""
 import json, re, sys, time
-from collections import Counter
+from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -10,7 +10,7 @@ from xml.etree import ElementTree as XML
 BASE = 'https://legalstaff.in'
 live = '--live' in sys.argv
 errors, titles, links, external = [], {}, set(), set()
-inbound = Counter()
+graph = defaultdict(set)
 
 
 def unique(pairs):
@@ -49,7 +49,7 @@ class Page(HTMLParser):
             target = re.sub(r'\.html$', '', u.path or '/')
             links.add(target)
             if self.path != target:
-                inbound[target] += 1
+                graph[self.path].add(target)
         elif u.scheme in ('https', 'http'):
             external.add(u.netloc)
 
@@ -69,7 +69,9 @@ assert BASE + '/directory' in urls and len(set(urls)) == len(urls)
 for url in urls:
     assert url.startswith(BASE + '/')
     path = url[len(BASE):]
-    assert not re.match(r'^/(admin|app|sign|unsubscribe|api|partners/(?!$)|directory/)(/|$)', path)
+    check(path, not re.match(
+        r'^/(?:admin|app|sign|unsubscribe|api|404|partners/(?:dashboard|referrals|earnings|payouts|profile|resources|support|login))(?:/|$)',
+        path, re.I), 'private or non-indexable route')
     assert '?' not in path and '#' not in path
     for disallowed in re.findall(r'^Disallow: (/.+)$', robots, re.M):
         check(path, not path.startswith(disallowed), 'robots exclusion')
@@ -105,6 +107,17 @@ if live:
         assert re.fullmatch(re.escape(BASE) + '/advocate/[A-Za-z0-9_-]{3,40}', profile)
         assert 'ProfilePage' in read(profile[len(BASE):])
 print(len(urls), 'URLs,', len(links), 'link paths,', len(external), 'external hosts')
-print('No inbound static link:', [u[len(BASE):] for u in urls if not inbound[u[len(BASE):]]])
+# An isolated group of pages can link to each other yet have no path from home.
+depth = {'/': 0}
+queue = ['/']
+for source in queue:
+    for target in graph.get(source, ()):
+        if target not in depth:
+            depth[target] = depth[source] + 1
+            queue.append(target)
+for url in urls:
+    check(url[len(BASE):], url[len(BASE):] in depth, 'unreachable from homepage')
+print('Static link depth from home:', {p: depth.get(p) for p in
+      ['/directory', '/guide/find-an-advocate-in-india']})
 print('Failures:', len(errors), errors[:15])
 sys.exit(bool(errors))

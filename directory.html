@@ -11,7 +11,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/ls-favicon.png">
 <link rel="preload" as="image" href="/assets/directory-hero-poster.jpg" fetchpriority="high">
-<style>x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-offset:3px}</style>
+<style>
+.lsd-skip { position:fixed; top:12px; left:12px; transform:translateY(-160%); z-index:100; background:#fff; color:#0A0A0A; border:0; border-radius:8px; padding:12px 16px; }
+.lsd-skip:focus { transform:none; }
+#dq { scroll-margin-top:140px; }
+x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-offset:3px}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"CollectionPage","url":"https://legalstaff.in/directory","name":"All India Advocate & Lawyer Directory","inLanguage":"en-IN","isPartOf":{"@id":"https://legalstaff.in/#website"},"breadcrumb":{"@id":"https://legalstaff.in/directory#breadcrumb"}},
@@ -127,6 +131,9 @@ table tbody tr:hover{background:#FAFAF9}
 </helmet>
 <div style="min-height:100vh;background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;color:#0A0A0A;font-size:15px;line-height:1.5;display:flex;flex-direction:column">
 
+<sc-if value="{{ s.home }}">
+  <button type="button" class="lsd-skip" onClick="{{ skipSearch }}">Skip to advocate search</button>
+</sc-if>
 <header class="ls-hd" style="position:sticky;top:0;z-index:20;background:#0A0A0A;backdrop-filter:blur(6px);border-bottom:1px solid #E5E5E5;border-bottom:1px solid #1F1F1F">
   <div style="max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <button onClick="{{ goHome }}" style="border:0;background:none;padding:0;display:flex;align-items:center;gap:12px">
@@ -2065,6 +2072,7 @@ class Component extends DCLogic {
       heroGrid: h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: `linear-gradient(${g} 1px,transparent 1px),linear-gradient(90deg,${g} 1px,transparent 1px)`, backgroundSize: '64px 64px', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', maskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', animation: 'lsDrift 12s linear infinite' } }),
       s, modal: this.renderModal(), compareBar,
       navStyle: { results: navBtn(s.results || s.profile), home: navBtn(false), register: navBtn(s.register || s.status || s.pay) },
+      skipSearch: () => document.getElementById('dq')?.focus(),
       goHome: () => this.go('home'), goHomeBrowse: () => this.browse(), goAll: () => this.searchAll(), goResults: () => this.nav({ screen: 'results' }),
       goRegister: () => this.startApply(), goStatus: () => this.nav({ screen: 'status', viewId: null }),
       goAdvocates: () => this.toLanding(), goClients: () => this.toLanding('clients'), goLanding: () => this.toLanding(),

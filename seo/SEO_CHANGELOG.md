@@ -23,3 +23,10 @@ Local Chromium checks passed for combined city, court and practice searches, pho
 Added /guide/find-an-advocate-in-india to the static generator and sitemap. Linked the guide from the directory with and without JavaScript, corrected the listing eligibility copy, and mapped three educational queries to the guide. The directory remains the search destination. No profile permission or pricing changes.
 
 Verified 95 sitemap URLs, 101 generated pages, nine profile tests, mobile search and registration, and no-script navigation in both directions. Local mobile Lighthouse on the guide measured SEO 100, performance 98, accessibility 96 and LCP 2.12 s. Contrast was flagged on the shared pricing link. No production measurements. Review the council guidance and official link before publication. Revert the phase 4 commit to roll back the guide, links and sitemap together.
+
+## Phase 5 — accessible directory navigation and crawl paths
+Fixed the light footer button's inherited grey text and white hover text. Added visible keyboard outlines on dark navigation, respected reduced-motion scrolling and added a keyboard shortcut to the directory search without changing its URL. The browser test checks the first Tab stop, search focus and WCAG contrast for default, hover and keyboard focus.
+
+The audit now follows static links from home, so isolated clusters cannot pass by linking to each other. It reached 95 sitemap URLs, including /directory at depth one and the search guide at depth two. An in-memory disconnected homepage failed as expected. This is a source-level check, not evidence of search engine indexing.
+
+Local mobile Lighthouse for the guide measured accessibility 100 (previously 96), SEO 100 and performance 97 (previously 98). The previous color contrast finding passed. Single lab runs are not production field data. Roll back by reverting the phase 5 commit. No migration or indexing permission changes.
