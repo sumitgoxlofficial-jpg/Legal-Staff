@@ -33,6 +33,22 @@ async function open(mode) {
 const calls = (page, name) => page.evaluate(n => (window.__calls || []).filter(c => c.name === n), name);
 const imgs = page => page.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.src.startsWith('data:image/png')).length);
 
+await t('listed courts and cities are deduplicated and can be searched together', async () => {
+  const { browser, page } = await open('new');
+  try {
+    await page.goto(base + '/directory');
+    await page.locator('#dcourt option[value="Delhi High Court"]').waitFor({state:'attached'});
+    ok(await page.locator('#dcourt option').count() === 2, 'duplicate courts');
+    ok(await page.locator('#dloc option[value="Delhi|Delhi"]').count() === 1, 'duplicate city');
+    await page.selectOption('#dloc', 'Delhi|Delhi');
+    await page.selectOption('#dcourt', 'Delhi High Court');
+    await page.selectOption('#darea', 'Criminal');
+    await page.locator('#dq').press('Enter');
+    await page.getByText('Adv Accc', {exact:true}).first().waitFor();
+    ok((await page.locator('body').innerText()).includes('Delhi High Court'), 'missing court');
+  } finally { await browser.close(); }
+});
+
 await t('the list is loaded without photos (the lite function), and the full one is not called', async () => {
   const { browser, page } = await open('new'); try {
     ok((await calls(page, 'directory_profiles_lite')).length === 1, 'lite list not requested');

@@ -10,6 +10,9 @@ try {
     const page = await browser.newPage({viewport:{width:375,height:810}});
     page.setDefaultTimeout(8000);
     const errors = [];
+    const videos = [];
+    if (enabled) await page.emulateMedia({ reducedMotion: 'reduce' });
+    page.on('request', r => { if (r.url().includes('directory-hero.mp4')) videos.push(r.url()); });
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
     await page.addInitScript(opt => {
@@ -31,6 +34,10 @@ try {
     await page.getByText(/List your profile for ₹49/).first().click();
     await page.locator('#dq').waitFor({state:'hidden'});
     assert.deepEqual(await page.evaluate(() => window.events), enabled ? ['directory_view','registration_started'] : []);
+    if (enabled) {
+      assert.deepEqual(videos, []);
+      assert.equal(await page.locator('.lh-vid video source').count(), 0);
+    }
     assert.deepEqual(errors,[]);
     await page.close();
   }
