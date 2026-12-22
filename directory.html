@@ -1287,6 +1287,51 @@ class Component extends DCLogic {
     window.scrollTo(0, 0);
   }
 
+  // Stable React ref so typing in search never restarts the background video.
+  attachHero = video => {
+    this.releaseHero?.();
+    this.releaseHero = null;
+    if (!video || !window.IntersectionObserver) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = navigator.connection;
+    let visible = false, active = true;
+    const sync = () => {
+      if (!active) return;
+      if (motion.matches || connection?.saveData) {
+        video.pause();
+        if (video.hasAttribute('src')) {
+          video.removeAttribute('src');
+          video.load();
+        }
+        return;
+      }
+      if (!visible || document.hidden || document.readyState !== 'complete') {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = 'assets/directory-hero.mp4';
+      video.muted = true;
+      video.play()?.catch(() => {}); // Retain the poster when autoplay is blocked.
+    };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    window.addEventListener('load', sync);
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener?.('change', sync);
+    connection?.addEventListener?.('change', sync);
+    this.releaseHero = () => {
+      active = false;
+      observer.disconnect();
+      window.removeEventListener('load', sync);
+      document.removeEventListener('visibilitychange', sync);
+      motion.removeEventListener?.('change', sync);
+      connection?.removeEventListener?.('change', sync);
+      video.pause();
+    };
+  };
   componentDidMount() {
     this.metric('directory_view');
     this.onPop = () => this.fromHash();
@@ -2062,12 +2107,10 @@ class Component extends DCLogic {
     const g = 'rgba(255,255,255,.07)';
     const navBtn = on => ({ border: 0, background: 'none', padding: '8px 12px', fontSize: 14, color: on ? '#fff' : '#C9C9C9' });
     const openM = kind => e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ modal: kind, lookup: '', lookupMsg: '', rfDone: null, rfErr: {}, ...(kind === 'report' && S.screen === 'profile' ? { rf: { ...S.rf, profile: P.id } } : {}) }); };
-    const calmV = navigator.connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
       heroVideo: h('div', { className: 'lh-vid', 'aria-hidden': true },
-        h('video', { muted: true, loop: true, playsInline: true, autoPlay: !calmV, preload: 'none', poster: 'assets/directory-hero-poster.jpg', tabIndex: -1, disablePictureInPicture: true,
-          ref: el => { if (el && !el._ls) { el._ls = 1; el.muted = true; if (!calmV) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } } } },
-          calmV ? null : h('source', { src: 'assets/directory-hero.mp4', type: 'video/mp4' })),
+        h('video', { ref: this.attachHero, muted: true, loop: true, playsInline: true,
+          preload: 'none', poster: 'assets/directory-hero-poster.jpg', tabIndex: -1, disablePictureInPicture: true }),
         h('div', { className: 'lh-vid-scrim' })),
       heroGrid: h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: `linear-gradient(${g} 1px,transparent 1px),linear-gradient(90deg,${g} 1px,transparent 1px)`, backgroundSize: '64px 64px', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', maskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', animation: 'lsDrift 12s linear infinite' } }),
       s, modal: this.renderModal(), compareBar,
