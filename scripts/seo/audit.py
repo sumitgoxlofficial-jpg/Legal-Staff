@@ -98,8 +98,10 @@ if live:
     shards = [x.text for x in root.findall('.//{*}loc')]
     if shards:
         shard = shards[time.gmtime().tm_yday % len(shards)]
-        assert re.fullmatch(re.escape(BASE) + '/advocates-sitemap-[a-f0-9]{2}.xml', shard)
-        profile = XML.fromstring(read(shard[len(BASE):])).find('.//{*}loc').text
+        profile = shard
+        if root.tag.endswith('sitemapindex'):
+            assert re.fullmatch(re.escape(BASE) + '/advocates-sitemap-[a-f0-9]{2}.xml', shard)
+            profile = XML.fromstring(read(shard[len(BASE):])).find('.//{*}loc').text
         assert re.fullmatch(re.escape(BASE) + '/advocate/[A-Za-z0-9_-]{3,40}', profile)
         assert 'ProfilePage' in read(profile[len(BASE):])
 print(len(urls), 'URLs,', len(links), 'link paths,', len(external), 'external hosts')

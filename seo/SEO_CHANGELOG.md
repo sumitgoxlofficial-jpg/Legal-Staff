@@ -10,3 +10,6 @@ Rollback by restoring the last approved Vercel deployment only if it respects cu
 
 ## Phase 2 draft
 Staging only. Apply 0056 and run scripts/seo/profile-preflight.sql as database owner before rollout. Any unexpected public URL blocks release. Review all losses against documented permissions and obtain explicit owner approval before cutover. Never backfill consent from payment. No production rollout in this draft.
+
+## Phase 2 deployment
+Default mode preserves the current directory_profiles RPC and flat verified sitemap. No live migration or activation in this release. After counsel approval, apply 0056 in staging, populate documented permissions, run the preflight, and set DIRECTORY_REVIEWED_SEARCH=1 in staging. Test removals and both XML routes before authorized production activation. Once activated never unset the flag or revert to legacy permissions after a withdrawal. If necessary disable public profile endpoints at the edge while fixing the reviewed path. Audit supports both XML formats.

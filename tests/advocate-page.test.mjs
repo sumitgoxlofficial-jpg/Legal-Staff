@@ -9,10 +9,29 @@ const ROWS = [
   { id: 'LS-DIR-2026-33333', name: '</script><img src=x onerror=alert(1)>', enr: 'D/7/2018', council: 'c', year: '2018', city: '"><svg onload=alert(1)>', verified: true, details: { areas: ['<b>x</b>'] } }];
 let calls = [], down = false;
 globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init }); if (down) return new Response('boom', { status: 500 }); const {p_id, p_bucket} = JSON.parse(init.body);
+  if (url.endsWith("/directory_profiles")) return Response.json(ROWS);
   return Response.json(p_id ? ROWS.find(x => x.id === p_id) || null :
     p_bucket ? (p_bucket === 'ab' ? [ROWS[0].id] : []) : ['ab']); };
 const advocate = require(join(here, '../api/advocate.js')), sitemap = require(join(here, '../api/advocates-sitemap.js'));
 const run = async (h, req) => { const r = { statusCode: 200, headers: {}, body: '', setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(b) { this.body = b || ''; } }; await h(req, r); return r; };
+delete process.env.DIRECTORY_REVIEWED_SEARCH;
+await t('default endpoints require no migration and serve a flat verified sitemap', async () => {
+  const r = await run(advocate, {query:{id:ROWS[0].id}});
+  eq(r.statusCode, 200);
+  const map = await run(sitemap, {});
+  ok(map.body.includes('<urlset') && map.body.includes(ROWS[0].id) && !map.body.includes(ROWS[1].id));
+  eq((await run(sitemap, {query:{bucket:'ab'}})).statusCode, 404);
+  ok(calls.every(c => c.url.endsWith('/directory_profiles')));
+});
+process.env.DIRECTORY_REVIEWED_SEARCH = '1';
+await t('reviewed mode never falls back during an outage', async () => {
+  calls = []; down = true;
+  try {
+    eq((await run(sitemap, {})).statusCode,503);
+    eq((await run(advocate,{query:{id:ROWS[0].id}})).statusCode,503);
+    ok(calls.every(c => c.url.endsWith('/directory_search_public')));
+  } finally { down = false; }
+});
 await t('a listed, checked profile gets a real page: title, canonical, description, JSON-LD, indexable', async () => { const r = await run(advocate, { query: { id: 'LS-DIR-2026-11111' } }); eq(r.statusCode, 200);
   for (const k of ['<title>Asha Rao, Advocate in Delhi', 'rel="canonical" href="https://legalstaff.in/advocate/LS-DIR-2026-11111"', 'name="description"', 'application/ld+json', '"@type":"ProfilePage"', '"@type":"Person"', 'index, follow', 'Documents checked by Legal Staff', 'not a Bar Council certificate', 'directory#profile/LS-DIR-2026-11111']) ok(r.body.includes(k), 'missing ' + k);
   ok(!r.body.includes('navigator.userAgent')); eq(r.headers['cache-control'], 'no-store'); ok(!r.body.includes('data:image'), 'the base64 photo must not be inlined'); });
