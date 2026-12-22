@@ -273,7 +273,7 @@
   // ---------- layout ----------
   const TABS = [['overview', 'Overview'], ['firms', 'Firms & users'], ['payments', 'Payments'], ['directory', 'Directory'], ['dirinbox', 'Directory inbox'], ['coupons', 'Coupons'], ['support', 'Support'], ['expenses', 'Expenses'], ['tour', 'Product Tour'], ['activity', 'Activity log'], ['esign', 'E-Signing'], ['settings', 'Settings', [[null, [['general', 'General'], ['banner', 'Site banner'], ['integrations', 'Integrations']]]]]];
   // sidebar sections (anything an extension adds that is not listed here lands under "More")
-  const NAV = [['', ['overview']], ['Business', ['firms', 'payments', 'coupons', 'expenses']], ['Growth', ['directory', 'dirinbox', 'email', 'partners']], ['Help', ['support']], ['System', ['settings', 'activity']]];
+  const NAV = [['', ['overview']], ['Business', ['firms', 'payments', 'coupons', 'expenses']], ['Growth', ['seo', 'directory', 'dirinbox', 'email', 'partners']], ['Help', ['support']], ['System', ['settings', 'activity']]];
   const IC = {
     overview: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>',
     firms: '<path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M9 21v-5h6v5M8.5 9.5h1M14.5 9.5h1M8.5 13h1M14.5 13h1"/>',
@@ -339,6 +339,29 @@
 
   // ---------- views ----------
   const VIEWS = {};
+
+  TABS.push(['seo', 'Search & directory']);
+  VIEWS.seo = async p => {
+    p.innerHTML = `<h1>Search &amp; directory</h1>
+      <p>All channels combined. Applications and payment markers are counted by their own timestamps and may cover different people.</p>
+      <label>Rolling period <select><option>7</option><option selected>28</option><option>90</option></select> days</label>
+      <div class="card" role="status"></div>
+      <p>Organic clicks, impressions, rankings and attributed revenue — Not connected to this dashboard.</p>`;
+    const select = p.querySelector('select'), output = p.querySelector('[role=status]');
+    select.onchange = async () => {
+      select.disabled = true;
+      output.textContent = 'Loading…';
+      try {
+        const { current, previous, asOf } = await api('directory_metrics', { days: Number(select.value) });
+        output.innerHTML = `<table><caption>Through ${esc(new Date(asOf).toLocaleString('en-IN'))}</caption>
+          <thead><tr><th>Metric</th><th>Current</th><th>Previous</th></tr></thead>
+          <tbody><tr><th>Applications created</th><td>${esc(current.applications)}</td><td>${esc(previous.applications)}</td></tr>
+          <tr><th>Applications marked paid</th><td>${esc(current.markedPaid)}</td><td>${esc(previous.markedPaid)}</td></tr></tbody></table>`;
+      } catch { output.textContent = 'Directory metrics unavailable.'; }
+      finally { select.disabled = false; }
+    };
+    await select.onchange();
+  };
 
   VIEWS.overview = async p => {
     const o = await api('overview');
