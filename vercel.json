@@ -7,6 +7,10 @@
       "destination": "/api/advocate?id=:id"
     },
     {
+      "source": "/advocates-sitemap-:bucket([a-f0-9]{2}).xml",
+      "destination": "/api/advocates-sitemap?bucket=:bucket"
+    },
+    {
       "source": "/advocates-sitemap.xml",
       "destination": "/api/advocates-sitemap"
     },

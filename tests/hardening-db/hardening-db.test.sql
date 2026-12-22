@@ -388,8 +388,29 @@ select t.a($q$(select count(*) from public.directory_photos(null)) = 0$q$, 'a nu
 set role anon;
 select count(*) as dir_rows from public.directory_applications \gset
 reset role;
+\set ON_ERROR_STOP 1
+begin;
+update public.directory_applications set paid_at=now(), status='verified' where id='APP-A1';
+do $$ begin
+  if public.directory_search_public('APP-A1') is not null then raise exception 'indexed without approval'; end if;
+  insert into public.directory_search_permissions(application_id,consent_at,approved_at) values ('APP-A1',now(),now());
+  if public.directory_search_public('APP-A1')->>'id' is distinct from 'APP-A1' then raise exception 'missing eligible profile'; end if;
+  if public.directory_search_public('APP-A1') ?| array['mobile','email','photo','enr'] then raise exception 'unexpected fields'; end if;
+  if public.directory_search_public(null,left(md5('APP-A1'),2)) <> '["APP-A1"]' then raise exception 'missing shard'; end if;
+  update public.directory_applications set status='info' where id='APP-A1';
+  if public.directory_search_public() <> '[]' then raise exception 'ineligible profile in index'; end if;
+  update public.directory_applications set status='verified' where id='APP-A1';
+  if public.directory_search_public('APP-A1') is not null then raise exception 'permission automatically restored'; end if;
+  update public.directory_search_permissions set revoked_at=null;
+  update public.directory_search_permissions set revoked_at=now();
+  if public.directory_search_public('APP-A1') is not null or public.directory_search_public() <> '[]' then raise exception 'revoked profile'; end if;
+end $$;
+rollback;
+
 select t.a('(' || :dir_rows || ' = 0)', 'anon still cannot read the applications table directly');
 
 \echo
 select 'RESULT', count(*) filter (where ok), count(*) filter (where not ok) from t.r;
 select 'FAIL: ' || name from t.r where not ok;
+
+\ir ../../scripts/seo/profile-preflight.sql

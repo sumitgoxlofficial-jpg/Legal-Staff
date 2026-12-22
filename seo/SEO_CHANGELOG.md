@@ -7,3 +7,6 @@
 Phase 2 release held. Require counsel, approved permission inventory, staging migration, preview QA, required checks and owner approval. Deploy database compatibility first. Test verified, unapproved, edited, revoked and deleted records with a clean cache. No production writes authorized by this change.
 
 Rollback by restoring the last approved Vercel deployment only if it respects current permission withdrawals. Otherwise keep the profile route and sitemap disabled at the edge, retain the permission ledger, and revert the affected UI commit in a follow-up branch. Never restore public access for withdrawn profiles. Check /directory, /sign, WhatsApp routes, XML and application status after rollback.
+
+## Phase 2 draft
+Staging only. Apply 0056 and run scripts/seo/profile-preflight.sql as database owner before rollout. Any unexpected public URL blocks release. Review all losses against documented permissions and obtain explicit owner approval before cutover. Never backfill consent from payment. No production rollout in this draft.
