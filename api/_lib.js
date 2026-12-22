@@ -13,6 +13,17 @@ function reviewedSearch() {
   // Misconfiguration or an explicit hold must never return legacy profiles.
   throw new Error('Search publication unavailable');
 }
+async function directoryRequest(url, args) {
+  const r = await fetch(url.toString(), { method: 'POST', redirect: 'error', cache: 'no-store', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('directory unavailable (' + r.status + ')');
+  return r.json();
+}
+
+async function categoryData(args) {
+  if (process.env.DIRECTORY_CATEGORIES !== '1' || !reviewedSearch()) return null;
+  return directoryRequest(new URL('/rest/v1/rpc/directory_category_public', SUPABASE_URL), args);
+}
+
 async function searchPublic(args) {
   const reviewed = reviewedSearch();
   const rpc = reviewed ? 'directory_search_public' : 'directory_profiles';
@@ -27,9 +38,7 @@ async function searchPublic(args) {
       url.searchParams.set('select', 'id,verified');
     }
   }
-  const r = await fetch(url.toString(), { method: 'POST', redirect: 'error', cache: 'no-store', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(reviewed ? args : {}), signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error('directory unavailable (' + r.status + ')');
-  const data = await r.json();
+  const data = await directoryRequest(url, reviewed ? args : {});
   if (reviewed) return data;
   if (!Array.isArray(data)) throw Error('Invalid directory response');
   const listed = data.filter(p => p.verified === true && /^[A-Za-z0-9_-]{3,40}$/.test(p.id));
@@ -71,4 +80,4 @@ ${langs.length ? `<h2 style="font-size:18px">Languages</h2><p>${esc(langs.join('
 }
 const notFound = () => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Profile not found | Legal Staff Directory</title></head><body style="font:16px/1.6 system-ui;margin:0"><main style="max-width:520px;margin:12vh auto;padding:0 20px;text-align:center"><h1>Profile not found</h1><p>This advocate is not listed in the Legal Staff Directory (or the link is wrong).</p><p><a href="/directory">Search the directory</a></p></main></body></html>`;
 
-module.exports = { reviewedSearch, searchPublic, profilePage, notFound, esc, SITE };
+module.exports = { categoryData, reviewedSearch, searchPublic, profilePage, notFound, esc, SITE };
