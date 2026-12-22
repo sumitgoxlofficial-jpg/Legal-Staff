@@ -1,0 +1,2 @@
+# Indexing
+94 local static sitemap URLs. The dynamic profile count, search-engine index status and exclusions are unavailable. No sitemap submitted, DNS changed or indexing request sent. Confirm robots access, 200 responses, rendered canonical, headers and Google-selected canonical after deployment. Inspect deleted profiles for 404 and noindex. Monitor stale cache until old shared responses expire. Do not submit an empty profile map.

@@ -7,10 +7,10 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const SKIP = new Set(['node_modules', 'supabase', 'tests', 'seo', 'emails', 'docs', 'vendor', 'local', 'server']);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || SKIP.has(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
 const pages = walk(ROOT).map(f => '/' + path.relative(ROOT, f).replace(/\.html$/, '').replace(/^index$/, '')).sort();
-const PRIVATE = /^\/(app|admin|unsubscribe|404|partners\/(dashboard|referrals|earnings|payouts|profile|resources|support|login))$/;
+const PRIVATE = /^\/(app|admin|sign|unsubscribe|404|partners\/(dashboard|referrals|earnings|payouts|profile|resources|support|login))$/;
 const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const srv = await start(0); const BASE = 'http://127.0.0.1:' + srv.address().port;
-const browser = await chromium.launch(); let failed = 0, checked = 0; const fail = (p, m) => { failed++; console.log(`  FAIL ${p}: ${m}`); };
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH }); let failed = 0, checked = 0; const fail = (p, m) => { failed++; console.log(`  FAIL ${p}: ${m}`); };
 for (const [label, opts] of [['desktop', { viewport: { width: 1366, height: 800 } }], ['phone', devices['iPhone 12']]]) {
   const ctx = await browser.newContext(opts);
   await ctx.route(u => !u.href.startsWith(BASE), r => r.abort());

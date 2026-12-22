@@ -1,2 +1,9 @@
 # Production assets for the Product Tour (scripts, plans, QA, large media) are not part of the website.
 product-tour/
+# Keep internal audit records and test fixtures out of the public static tree.
+seo/
+tests/
+scripts/seo/
+.agents/
+AGENTS.md
+supabase/migrations/

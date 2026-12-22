@@ -7,12 +7,20 @@
       "destination": "/api/advocate?id=:id"
     },
     {
+      "source": "/advocates-sitemap-:bucket([a-f0-9]{2}).xml",
+      "destination": "/api/advocates-sitemap?bucket=:bucket"
+    },
+    {
       "source": "/advocates-sitemap.xml",
       "destination": "/api/advocates-sitemap"
     },
     {
       "source": "/api/whatsapp/:path*",
       "destination": "https://ihbbfgzzbpxznbpspyam.supabase.co/functions/v1/whatsapp/:path*"
+    },
+    {
+      "source": "/product-tour/:slug",
+      "destination": "/product-tour"
     }
   ],
   "redirects": [
@@ -360,12 +368,6 @@
           "value": "DENY"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/product-tour/:slug",
-      "destination": "/product-tour"
     }
   ]
 }

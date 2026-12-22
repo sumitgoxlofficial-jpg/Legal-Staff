@@ -1,0 +1,6 @@
+# Legal Staff development
+Preserve canonical clean URLs, language, descriptive titles, summaries, accessible headings, alt text, internal links, sitemap eligibility and JSON-LD matching visible content. Preserve mobile performance, reduced motion and keyboard access. Edit generated content in seo/pages or seo/lib.mjs and run node seo/build.mjs. Retain /advocate/:id and /directory. Never put private routes, filter permutations, unapproved categories or missing listings in sitemaps.
+
+Check separate search permission, current paid and verified status, revocation and field privacy at read time. Never log search terms, names, identity data, case records, payment details or private tokens. No public ranking by payment, solicitation, endorsements, unsupported comparisons or commercial expansion without qualified Indian legal review. Require owner approval for production, outreach and spend.
+
+Run python3 scripts/seo/audit.py, node tests/site-build-drift.test.mjs, node tests/advocate-page.test.mjs, node tests/seo/directory.mjs and node tests/site-smoke.mjs. Exercise database changes with bash tests/hardening-db/run.sh. Record evidence, rollout dependencies and rollback in seo/SEO_CHANGELOG.md. Report unavailable data explicitly.
