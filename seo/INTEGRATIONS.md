@@ -1,4 +1,7 @@
 # Owner connection steps
+
+**PR #145 release scope** — Existing directory_profiles and flat verified-profile sitemap remain active. Permission ledger, migration 0056, withdrawal triggers and sharding described below belong to phase 2 only. No legal clearance or new profile inventory is implied.
+
 1. In [Search Console](https://search.google.com/search-console/) choose Add property → Domain → legalstaff.in. Copy Google's TXT record to the DNS provider at the apex (@), retain existing records, verify and keep the TXT. Authorize the verified Google account in GSC Wizard and select sc-domain:legalstaff.in. Enable Search Console API for a read-only reporting client if using direct exports.
 2. After deployment validate both XML endpoints. Submit https://legalstaff.in/sitemap.xml in Sitemaps. Submit https://legalstaff.in/advocates-sitemap.xml only once nonempty and approved. Inspect /directory, run Live Test and request indexing manually. Sample eligible profiles. The URL Inspection API reports status only. Do not use the Indexing API.
 3. In [Bing](https://www.bing.com/webmasters/) import the verified property or verify with the supplied DNS record. Submit the same eligible maps. In Settings generate the API key and connect in Wizard settings. Never paste credentials into chat. For [IndexNow](https://www.indexnow.org/) verify a host key file before sending approved changed or removed URLs. Connect Yandex Webmaster separately if needed.

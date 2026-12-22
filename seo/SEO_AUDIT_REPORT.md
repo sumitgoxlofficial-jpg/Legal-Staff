@@ -1,4 +1,7 @@
 # Legal Staff directory implementation report
+
+**PR #145 release scope** — Existing directory_profiles and flat verified-profile sitemap remain active. Permission ledger, migration 0056, withdrawal triggers and sharding described below belong to phase 2 only. No legal clearance or new profile inventory is implied.
+
 Source baseline 987faea. Local evidence only. Scope includes every static URL in sitemap.xml and the public HTML browser suite. Live HTTP, DNS, external links, individual records, search results, schema validation services and production logs could not be verified. Proxy CONNECT returned 403 for legalstaff.in and the Vercel connector could not access this domain.
 
 | Priority | Evidence | Branch status |
@@ -25,4 +28,4 @@ Local static audit covered 94 URLs and 98 link paths. Zero detected duplicate ti
 Single simulated runs on a local Python server, without production compression, CDN or verified third-party access. These are directional measurements. INP and field performance are unavailable. LCP and performance remain below target. Profile video poster paint, main-thread template work and unused JavaScript next. Preserve graphics and test with reduced motion.
 
 ## Operations
-Workflow definitions provide a PR gate and daily checks of the static production sitemap, robots, page metadata, internal paths against checkout, registration markup and one rotating profile shard if available. Weekly and monthly checklists require owner data. No proof of an active schedule, branch protection or deployment. Check the PR file list for exact paths. 73 keyword hypotheses and 20 editorial slots are planning inputs, with volumes, rankings and reviewer dates left blank. The five workstreams, competitive research limitations, legal release conditions and day-by-day priorities are in the companion files.
+Workflow definitions provide a PR gate and daily checks of the static production sitemap, robots, page metadata, internal paths against checkout, registration markup and one rotating profile URL if available. Weekly and monthly checklists require owner data. No proof of an active schedule, branch protection or deployment. Check the PR file list for exact paths. 73 keyword hypotheses and 20 editorial slots are planning inputs, with volumes, rankings and reviewer dates left blank. The five workstreams, competitive research limitations, legal release conditions and day-by-day priorities are in the companion files.

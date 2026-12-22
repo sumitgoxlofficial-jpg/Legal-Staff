@@ -1,4 +1,7 @@
 # Publication boundaries
+
+**PR #145 release scope** — Existing directory_profiles and flat verified-profile sitemap remain active. Permission ledger, migration 0056, withdrawal triggers and sharding described below belong to phase 2 only. No legal clearance or new profile inventory is implied.
+
 Keep /directory as the national collection. Browser filters and hash states share the canonical. SSR /advocate/:id is stable. The interactive directory still uses directory_profiles_lite and bounded photo batches. Its council-derived regions cannot establish residence, district coverage or practice location. Never assign a shared council to a single state for SEO.
 
 Migration 0056 is additive. Check production migration history before applying. The scoped public RPC returns one approved projection, occupied buckets, or IDs for one bucket. The legacy sitemap URL points to nonempty shards split by the first byte of a digest of the stable ID. With 500,000 hypothetical eligible IDs the mean would be about 1,953 per shard. No load test is implied. Reject oversized responses. Withdrawals bypass shared caches. Monitor RPC latency, rate limit at the edge before scale and retain the existing duplicate enrolment constraint. Use cursor pagination by sort key and ID before scaling the existing client search beyond the database API row limit.
