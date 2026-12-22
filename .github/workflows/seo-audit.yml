@@ -12,6 +12,7 @@ jobs:
         with:
           node-version: 22
       - run: python3 scripts/seo/audit.py
+      - run: python3 -B -m unittest discover -s tests/seo
       - run: python3 tests/seo/reachability.py
       - run: python3 -B tests/seo/webmasters.py
       - run: node tests/site-build-drift.test.mjs && node tests/advocate-page.test.mjs
