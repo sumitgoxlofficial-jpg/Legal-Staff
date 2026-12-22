@@ -21,6 +21,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/seo/node_modules"
           "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
           node tests/seo/directory.mjs
+          node tests/directory-photos.test.mjs
           ONLY='^/(directory|guide/find-an-advocate-in-india)?$' node tests/site-smoke.mjs
           node tests/serve.mjs 8096 &
           server=$!

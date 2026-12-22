@@ -1204,12 +1204,12 @@ class Component extends DCLogic {
   splitList(v) { return (Array.isArray(v) ? v.join(',') : String(v || '')).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean); }
   /* only paid profiles whose documents have been verified are listed */
   people() {
-    const S = this.state, councilState = {}; this.COUNCILS.forEach(([st, c]) => councilState[c] = st);
-    const src = this.sb() ? S.profiles : S.apps.filter(a => a.status === 'verified' && a.id != null);
+    const S = this.state, remote = !!this.sb(), year = new Date().getFullYear(), councilState = {}; this.COUNCILS.forEach(([st, c]) => councilState[c] = st);
+    const src = remote ? S.profiles : S.apps.filter(a => a.status === 'verified' && a.id != null);
     const own = src.map(a => {
-      const d = (this.sb() ? a.details : S.mine[a.id]) || {}, nm = String(a.name || 'Advocate');
+      const d = (remote ? a.details : S.mine[a.id]) || {}, nm = String(a.name || 'Advocate');
       const parts = nm.split(/\s+/).filter(Boolean);
-      return { id: String(a.id), own: !!S.mine[a.id], sortKey: (parts[parts.length - 1] || nm) + ' ' + nm, ini: ((parts[0] || 'A')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name: nm, photo: a.photo || (S.photos && S.photos[String(a.id)]) || '', verified: this.sb() ? !!a.verified : true, years: Math.max(0, new Date().getFullYear() - (+a.year || new Date().getFullYear())), stat: S.stats[String(a.id)] || null, rev: S.revSum[String(a.id)] || null,
+      return { id: String(a.id), own: !!S.mine[a.id], sortKey: (parts[parts.length - 1] || nm) + ' ' + nm, ini: ((parts[0] || 'A')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name: nm, photo: a.photo || (S.photos && S.photos[String(a.id)]) || '', verified: remote ? !!a.verified : true, years: Math.max(0, year - (+a.year || year)), stat: S.stats[String(a.id)] || null, rev: S.revSum[String(a.id)] || null,
         state: councilState[a.council] || 'Other', city: a.city || d.city || '', district: d.district || '', enr: String(a.enr || ''), council: String(a.council || ''), year: String(a.year || ''),
         areas: Array.isArray(d.areas) ? d.areas : this.splitList(d.areas), courts: this.splitList(d.courts), langs: this.splitList(d.langs), quals: d.quals || '—', chamber: d.chamber || '—', verifiedOn: '' };
     });
@@ -1739,10 +1739,15 @@ class Component extends DCLogic {
     const doSearch = () => this.search({ fDistrict: S.district ? [S.district] : [] });
 
     /* ----- results ----- */
-    const base = this.baseSet(all), list = this.filtered(base);
+    // Resolve a missing profile before deciding whether results will be visible.
+    const P = (s.profile && all.find(p => p.id === S.profileId)) || { id: '', photo: '', ini: '', name: '', state: '', city: '', district: '', enr: '', council: '', year: '', areas: [], courts: [], langs: [], quals: '', chamber: '', verifiedOn: '' };
+    if (!P.id && s.profile) { s.profile = false; s.results = true; }
+    if (s.profile) this.wantPhotos([P.id]);
+    const base = s.results ? this.baseSet(all) : [];
+    const list = s.results ? this.filtered(base) : [];
     const pages = Math.max(1, Math.ceil(list.length / this.PAGE)), page = Math.min(S.page, pages);
     const pageRows = list.slice((page - 1) * this.PAGE, page * this.PAGE);
-    this.wantPhotos(pageRows.map(p => p.id));
+    if (pageRows.length) this.wantPhotos(pageRows.map(p => p.id));
     const toggle = (key, v) => () => { const cur = this.state[key]; this.setState({ [key]: cur.indexOf(v) >= 0 ? cur.filter(x => x !== v) : cur.concat(v), page: 1 }); };
     const facet = (title, key, valuesOf, order) => {
       const counts = {}; base.forEach(p => uniq(valuesOf(p)).forEach(v => counts[v] = (counts[v] || 0) + 1));
@@ -1753,7 +1758,7 @@ class Component extends DCLogic {
       return { title, opts: opts.map(o => ({ label: o, n: counts[o] || 0, on: S[key].indexOf(o) >= 0, toggle: toggle(key, o) })),
         more: total > 7 ? h('button', { type: 'button', 'aria-expanded': open, onClick: () => this.setState({ more: { ...this.state.more, [key]: !open } }), style: { border: 0, background: 'none', padding: 0, fontSize: 13, color: '#5E5E5E', textDecoration: 'underline', textUnderlineOffset: 2, alignSelf: 'flex-start' } }, open ? 'Show fewer' : 'Show all ' + total) : null };
     };
-    const filters = [facet('District', 'fDistrict', p => [p.district]), facet('Court', 'fCourt', p => p.courts), facet('Language', 'fLang', p => p.langs), facet('Verification', 'fVer', p => [p.verified ? 'Documents verified' : 'Not verified yet']), facet('Years since enrolment', 'fYears', p => [this.yearBand(p)], ['0–5', '5–10', '10+'])].filter(f => f.opts.length);
+    const filters = !s.results ? [] : [facet('District', 'fDistrict', p => [p.district]), facet('Court', 'fCourt', p => p.courts), facet('Language', 'fLang', p => p.langs), facet('Verification', 'fVer', p => [p.verified ? 'Documents verified' : 'Not verified yet']), facet('Years since enrolment', 'fYears', p => [this.yearBand(p)], ['0–5', '5–10', '10+'])].filter(f => f.opts.length);
     const nFilters = S.fDistrict.length + S.fCourt.length + S.fLang.length + S.fYears.length + S.fVer.length;
     const anyCriteria = !!(S.q || S.loc || S.area || S.court || nFilters);
     const summary = [locState ? (locCity ? locState + ' · ' + locCity : locState) : 'All India', S.area || 'All practice areas', S.court, S.q ? '“' + S.q + '”' : ''].filter(Boolean).join(' · ');
@@ -1792,9 +1797,6 @@ class Component extends DCLogic {
       h('button', { type: 'button', onClick: clearAll, style: { marginTop: 6, height: 40, padding: '0 16px', border: '1px solid #0A0A0A', background: '#FFFFFF', borderRadius: 8, fontSize: 14, color: '#0A0A0A' } }, 'Clear search and filters'));
 
     /* ----- profile ----- */
-    if (S.screen === 'profile' && S.profileId) this.wantPhotos([S.profileId]);
-    const P = all.find(p => p.id === S.profileId) || { id: '', photo: '', ini: '', name: '', state: '', city: '', district: '', enr: '', council: '', year: '', areas: [], courts: [], langs: [], quals: '', chamber: '', verifiedOn: '' };
-    if (!P.id && s.profile) { s.profile = false; s.results = true; }
     const enq = S.enquiries.find(e => e.advocateId === P.id) || null;
     const fieldStyle = (bad, hgt) => ({ height: hgt || 42, width: '100%', border: '1px solid ' + (bad ? '#B42318' : '#E5E5E5'), background: '#FFFFFF', borderRadius: 8, padding: '0 12px', fontSize: 14, color: '#0A0A0A' });
     const setCf = (k, v) => this.setState({ cf: { ...this.state.cf, [k]: v }, cfErr: { ...this.state.cfErr, [k]: undefined } });
