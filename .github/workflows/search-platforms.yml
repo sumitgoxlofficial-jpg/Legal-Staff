@@ -1,0 +1,48 @@
+name: Search platforms
+on:
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Report or send a single verified production notification
+        type: choice
+        default: report
+        required: true
+        options: [report, submit-google, submit-bing, directory, guide]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: search-platforms
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ACTION: ${{ inputs.action || 'report' }}
+      PROVIDER: ${{ vars.GSC_IDENTITY_PROVIDER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo/audit.py
+      - name: Obtain a short-lived Google token
+        if: env.PROVIDER != '' && (env.ACTION == 'report' || env.ACTION == 'submit-google')
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          create_credentials_file: false
+          access_token_scopes: ${{ env.ACTION == 'submit-google' && 'https://www.googleapis.com/auth/webmasters' || 'https://www.googleapis.com/auth/webmasters.readonly' }}
+      - name: Run selected task
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          BING_WEBMASTER_KEY: ${{ (env.ACTION == 'report' || env.ACTION == 'submit-bing') && secrets.BING_WEBMASTER_KEY || '' }}
+        run: |
+          set -o pipefail
+          python3 scripts/seo/webmasters.py "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
