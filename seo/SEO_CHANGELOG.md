@@ -1,6 +1,8 @@
 # Directory discovery branch
 
 [Phase 11 onward change records and rollback notes](changes/)
+Phase 19 — [Defer results work and profile photos](changes/19.md)
+
 Phase 18 — [Directory font delivery, test evidence and rollback](changes/18.md)
 
 **PR #145 release scope** — Existing directory_profiles and flat verified-profile sitemap remain active. Permission ledger, migration 0056, withdrawal triggers and sharding described below belong to phase 2 only. No legal clearance or new profile inventory is implied.
