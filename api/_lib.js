@@ -1,4 +1,4 @@
-// Shared by the advocate profile page and its sitemap. Switch only after staging migration 0056 and reviewing the preflight counts.
+// Shared by the advocate profile page and its sitemap. Switch only after staging migrations 0056 and 0057 and reviewing the preflight counts.
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ihbbfgzzbpxznbpspyam.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_JFuccB-z-0I1zRlzuAi0VA_-84zj94g';   // the publishable key is public (it is in config.js)
 const SITE = (process.env.SITE_URL || 'https://legalstaff.in').replace(/\/$/, '');
@@ -6,13 +6,39 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&a
 const list = v => Array.isArray(v) ? v.map(String) : String(v || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 
-const reviewedSearch = () => process.env.DIRECTORY_REVIEWED_SEARCH === '1';
+function reviewedSearch() {
+  const mode = process.env.DIRECTORY_REVIEWED_SEARCH;
+  if (mode === '1') return true;
+  if (mode === undefined || mode === '0') return false;
+  // Misconfiguration or an explicit hold must never return legacy profiles.
+  throw new Error('Search publication unavailable');
+}
+async function directoryRequest(url, args) {
+  const r = await fetch(url.toString(), { method: 'POST', redirect: 'error', cache: 'no-store', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('directory unavailable (' + r.status + ')');
+  return r.json();
+}
+
+async function categoryData(args) {
+  if (process.env.DIRECTORY_CATEGORIES !== '1' || !reviewedSearch()) return null;
+  return directoryRequest(new URL('/rest/v1/rpc/directory_category_public', SUPABASE_URL), args);
+}
+
 async function searchPublic(args) {
   const reviewed = reviewedSearch();
   const rpc = reviewed ? 'directory_search_public' : 'directory_profiles';
-  const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + rpc, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(reviewed ? args : {}), signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error('directory unavailable (' + r.status + ')');
-  const data = await r.json();
+  const url = new URL('/rest/v1/rpc/' + rpc, SUPABASE_URL);
+  if (!reviewed) {
+    // Apply PostgREST filters before the API row cap and omit photos and documents.
+    if (args.p_id) {
+      url.searchParams.set('id', 'eq.' + args.p_id);
+      url.searchParams.set('limit', '1');
+      url.searchParams.set('select', 'id,name,city,year,verified,details');
+    } else {
+      url.searchParams.set('select', 'id,verified');
+    }
+  }
+  const data = await directoryRequest(url, reviewed ? args : {});
   if (reviewed) return data;
   if (!Array.isArray(data)) throw Error('Invalid directory response');
   const listed = data.filter(p => p.verified === true && /^[A-Za-z0-9_-]{3,40}$/.test(p.id));
@@ -54,4 +80,4 @@ ${langs.length ? `<h2 style="font-size:18px">Languages</h2><p>${esc(langs.join('
 }
 const notFound = () => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Profile not found | Legal Staff Directory</title></head><body style="font:16px/1.6 system-ui;margin:0"><main style="max-width:520px;margin:12vh auto;padding:0 20px;text-align:center"><h1>Profile not found</h1><p>This advocate is not listed in the Legal Staff Directory (or the link is wrong).</p><p><a href="/directory">Search the directory</a></p></main></body></html>`;
 
-module.exports = { reviewedSearch, searchPublic, profilePage, notFound, esc, SITE };
+module.exports = { categoryData, reviewedSearch, searchPublic, profilePage, notFound, esc, SITE };

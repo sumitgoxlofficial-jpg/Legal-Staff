@@ -50,3 +50,12 @@ Added a read-only weekly check, a private local Search Console comparison, manua
 Added allowlisted event names, validated registration milestones, document check attempts and verified responses, checkout opening and server-confirmed nonduplicate payment signals. Added a private aggregate GA4 Data API comparison. Delivery defaults off and requires an approved consent manager, explicit opt-in, separate configuration and an existing production tag container. No live GA4 connection, conversion figures, payment or document submission.
 
 Eight offline tests cover the actual form logic, mock checkout and verification, event privacy, withdrawal, error isolation and private reporting. Mobile search and registration entry, five directory filter/photo tests, nine profile API tests, 95 sitemap URLs and 101 generated pages passed. Disable directoryAnalytics and withdraw the analytics tag before reverting this change. No database rollback required.
+## Phase 9 — reviewed search readiness
+Added migration 0057, a private shared eligibility view, ownership-transfer revocation, bounded sharding, minimal legacy API reads, aggregate preflight and a read-only rollout check. See DIRECTORY_ARCHITECTURE.md for activation and rollback. No production migration, profile publication or setting change. Legacy mode remains the default.
+
+Local checks passed 151 PostgreSQL hardening assertions plus eligibility, revocation, repeat migration and rollout checks, 12 API tests, mobile interaction tests, 312 browser checks, 95 sitemap URLs and 101 generated pages. Simulated up to 500,000 identifiers without creating profiles. No production capacity or indexing conclusions. Before activation revert the API commit if necessary. After activation use hold mode and keep the ledger intact.
+
+## Phase 10 — category architecture
+Built on Phase 9. Added migration 0058, a browse hub, five server-rendered category types, a separate XML endpoint and local text filtering. All publication controls default off. No actual listings or category claims were generated. The existing static sitemap remains unchanged. See DIRECTORY_ARCHITECTURE.md for review, rollout and rollback.
+
+Local validation passed six category tests including 360 px Chromium and no-script navigation, twelve profile tests, 151 database assertions plus category eligibility and withdrawal checks, 95 sitemap URLs, 101 generated pages and the directory registration-entry suite. Live inventory, Supabase migration and search engine submission remain pending.

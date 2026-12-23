@@ -14,6 +14,7 @@
 window.LS_CONFIG = {
   googleClientId: '548334921913-me654lnfe1mn7q8rsrn5hsj01u0sj91t.apps.googleusercontent.com',
   supabaseUrl: 'https://ihbbfgzzbpxznbpspyam.supabase.co',
+  directoryCategories: false, // Show the browse link only after the category hub passes staging checks.
   directoryReviews: false,
   directoryAnalytics: false, // Enable only after consent and tag review. See seo/INTEGRATIONS.md.
   supabaseKey: 'sb_publishable_JFuccB-z-0I1zRlzuAi0VA_-84zj94g',

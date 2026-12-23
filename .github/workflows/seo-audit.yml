@@ -23,6 +23,7 @@ jobs:
           "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
           node tests/deployment-storage.mjs
           node tests/seo/directory.mjs
+          node --test tests/seo/categories.cjs
           node tests/directory-photos.test.mjs
           ONLY='^/(directory|guide/find-an-advocate-in-india)?$' node tests/site-smoke.mjs
           node tests/serve.mjs 8096 &
