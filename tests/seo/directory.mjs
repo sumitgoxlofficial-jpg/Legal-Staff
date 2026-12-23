@@ -6,6 +6,42 @@ const server = await start(0);
 const origin = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 try {
+  // A visitor should get working navigation before the directory runtime arrives.
+  for (const failure of [false, true]) {
+    const page = await browser.newPage({viewport:{width:375,height:810}});
+    page.setDefaultTimeout(12000);
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await page.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      if (url.pathname === '/support.js') {
+        await gate;
+        if (failure) return route.abort();
+      }
+      return route.continue();
+    });
+    const loaded = page.goto(origin + '/directory');
+    const intro = page.locator('#directory-intro');
+    try {
+      await intro.getByRole('heading', {name:'Discover Advocates Across India'}).waitFor();
+      assert.equal(await intro.getByRole('link', {name:'Read the advocate search guide'}).getAttribute('href'), '/guide/find-an-advocate-in-india');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),375);
+      await intro.getByRole('link', {name:'Legal Staff', exact:true}).focus();
+    } finally { release(); }
+    await loaded;
+    if (failure) {
+      assert.ok(await intro.isVisible());
+      await intro.getByRole('link', {name:'Read the advocate search guide'}).click();
+      assert.equal(page.url(),origin + '/guide/find-an-advocate-in-india');
+    } else {
+      await page.locator('#dq').waitFor();
+      assert.equal(await intro.count(),0);
+      assert.equal(await page.getByRole('main').count(),1);
+      assert.equal(await page.locator(':focus').innerText(), 'Skip to advocate search');
+    }
+    await page.close();
+  }
   for (const enabled of [false, true]) {
     const page = await browser.newPage({viewport:{width:375,height:810}});
     page.setDefaultTimeout(8000);

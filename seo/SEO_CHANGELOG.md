@@ -76,3 +76,11 @@ Combined the changes from #144 and #152–154 against main e08c080. The old draf
 Review this combined branch once. Avoid applying overlapping PR diffs a second time. Before any production change, validate migration history and rehearse 0056–0059 on staging. Check the admin function with its shared modules, permissions, inventory and optional identity provider against approved test accounts. Confirm no private documents appear in directory output. Require counsel approval for paid listings, enquiry features and publication permissions. Leave analytics, DigiLocker, reviewed search and categories disabled until their documented checks pass. Check production environment flags before deployment.
 
 On failure disable affected flags first, revoke affected permissions and switch to a previously approved application deployment that honors withdrawals. Keep consent and revocation records intact. Do not undo database migrations automatically. Revoke OAuth grants and remove credentials if disconnecting reporting.
+
+## Phase 28 — Directory startup fallback
+
+Show a native introduction with the search guide and correction links during startup, including when the directory runtime cannot load. Remove it on mount and preserve keyboard navigation with the skip control. The interactive search and registration still require JavaScript. No new provider, analytics or database settings.
+
+Three alternating local Lighthouse runs per version on /directory compared with 7777af2. Median first contentful paint improved from 2.25 s to 2.11 s. Median LCP went from 7.52 to 7.61 s, total blocking time from 434 to 522 ms and performance from 63 to 61. SEO and accessibility stayed at 100, CLS at zero. Verify startup with real mobile throttling on preview before releasing. These are local measurements only.
+
+Rollback by reverting the Phase 28 commit to restore the noscript-only fallback. Test a blocked support.js request, navigation by Tab, search and registration after rollback.
