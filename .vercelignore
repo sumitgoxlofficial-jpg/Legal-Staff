@@ -7,3 +7,4 @@ scripts/seo/
 .agents/
 AGENTS.md
 supabase/migrations/
+dist/

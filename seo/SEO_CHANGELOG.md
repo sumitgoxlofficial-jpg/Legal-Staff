@@ -1,5 +1,12 @@
 # Directory discovery branch
 
+[Phase 11 onward change records and rollback notes](changes/)
+[Vercel preview storage, test procedure and rollback](DEPLOYMENT_STORAGE.md)
+
+Phase 19 — [Defer results work and profile photos](changes/19.md)
+
+Phase 18 — [Directory font delivery, test evidence and rollback](changes/18.md)
+
 **PR #145 release scope** — Existing directory_profiles and flat verified-profile sitemap remain active. Permission ledger, migration 0056, withdrawal triggers and sharding described below belong to phase 2 only. No legal clearance or new profile inventory is implied.
 
 2026-12-22 — Reviewed baseline 987faea. See SEO_AUDIT_REPORT for local evidence. Changes cover directory.html, index.html, generated product-tour.html, seo/build.mjs, seo/pages/tools.mjs, sitemap.xml, vercel.json, .vercelignore, api/_lib.js, api/advocate.js, api/advocates-sitemap.js, Supabase migration 0056, tests, audit scripts, Actions definitions and repository guidance.
