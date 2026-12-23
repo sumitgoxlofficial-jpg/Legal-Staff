@@ -36,3 +36,6 @@ if $P -f "$gate" >"$D/gate" 2>&1; then
 fi
 grep -q 'Blocked: review potential URL removals' "$D/gate"
 echo 'Rollout gate checks passed'
+$P -f "$ROOT/supabase/migrations/0059_digilocker_identity.sql"
+$P -f "$ROOT/supabase/migrations/0059_digilocker_identity.sql"
+$P -f "$HERE/digilocker.test.sql"
