@@ -10,3 +10,5 @@ Direct requests for all seven nominated domains returned no HTTP response throug
 | Practice platforms including PracticeLeague | advocate case management India | Demonstrated case workflow, pricing and public software documentation |
 
 Record country, language, device, query, date and top organic URLs. Verify actual competitors from results. Compare public templates and field metrics on a small sample. Use authorized backlink reports. Do not collect advocate records. Legal Staff can explain council verification and correction rights directly at discovery regardless of competitors’ choices.
+
+For weekly comparisons, use complete organic top-ten CSV exports with headers keyword,rank,url, matched for India, language, device and city. Run python3 scripts/seo/compare_competitors.py /private/prior.csv /private/latest.csv. Only mapped discovery queries observed in both samples count. A missing domain in an incomplete export can imitate a loss. Verify changes against the original SERP before editing pages. Raw queries and paths stay private.

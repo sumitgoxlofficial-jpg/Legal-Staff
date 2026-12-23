@@ -20,6 +20,7 @@ const TOKEN = env("DIGILOCKER_TOKEN_URL", "https://digilocker.meripehchaan.gov.i
 const REDIRECT = env("DIGILOCKER_REDIRECT_URI", SITE + "/api/digilocker/callback");
 const back = (r: string) => Response.redirect(`${SITE}/directory?dl=${r}#status`, 302);
 
+// logic:start
 // Require a full name match. Variations require human review.
 export function nameMatch(a: string, b: string) {
   const normalize = (s: string) => s.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase();

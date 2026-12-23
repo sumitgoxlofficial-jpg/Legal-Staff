@@ -38,6 +38,35 @@ await t('a signed-in normal user: 403, for read and write actions alike', async 
 await t('a super admin whose email is not confirmed: 403', async () => { fresh(); eq((await call('unconfirmed', { action: 'settings' })).s, 403); });
 await t('a confirmed super admin (email case-insensitive) is let in', async () => { fresh(); db.tables.pay_settings = [{ id: 1, alert_email: 'a@b.in' }]; ok((await call('admin', { action: 'audit_log' })).s === 200); });
 
+await t('search reports require admin and return only bounded aggregate windows', async () => {
+  fresh();
+  const action = 'search_metrics';
+  eq((await call('user', { action, days: 7 })).s, 403);
+  eq((await call('admin', { action, days: 365 })).s, 400);
+  eq((await call('admin', { action, days: 7 })).state, 'disconnected');
+  const original = globalThis.fetch, queries = [];
+  const credentials = { GSC_CLIENT_ID: 'fixture', GSC_CLIENT_SECRET: 'fixture', GSC_REFRESH_TOKEN: 'fixture' };
+  Object.assign(env, credentials);
+  try {
+    globalThis.fetch = async (url, options) => {
+      if (url === 'https://oauth2.googleapis.com/token') return Response.json({ access_token: 'fixture' });
+      queries.push(JSON.parse(options.body));
+      return Response.json({ rows: queries.length === 1 ? [{keys:['redacted'], clicks:2, impressions:10, ctr:.2, position:3.5}] : [] });
+    };
+    const response = await call('admin', {action, days:7});
+    eq(response.state, 'connected');
+    eq(response.periods[0].metrics, {clicks:2, impressions:10, ctr:'20.00%', position:'3.50'});
+    eq(response.periods[1].metrics, null);
+    eq(Date.parse(queries[0].startDate) - Date.parse(queries[1].endDate), 86400000);
+    eq(queries[0].dimensionFilterGroups[0].filters.map(f=>f.expression), ['https://legalstaff.in/directory','ind']);
+    globalThis.fetch = async () => new Response('', {status:403});
+    eq((await call('admin', {action, days:7})).state, 'unavailable');
+  } finally {
+    globalThis.fetch = original;
+    for (const key of Object.keys(credentials)) delete env[key];
+  }
+});
+
 await t('bounded aggregate directory metrics', async () => {
   fresh();
   const action = 'directory_metrics';

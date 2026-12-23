@@ -346,10 +346,28 @@
       <p>All channels combined. Applications and payment markers are counted by their own timestamps and may cover different people.</p>
       <label>Rolling period <select><option>7</option><option selected>28</option><option>90</option></select> days</label>
       <div class="card" role="status"></div>
-      <p>Organic clicks, impressions, rankings and attributed revenue — Not connected to this dashboard.</p>`;
+      <h2>Organic search</h2><div id="india-search" class="card" role="status" style="overflow:auto"></div>
+      <p>Organic registration revenue — Data unavailable</p>`;
     const select = p.querySelector('select'), output = p.querySelector('[role=status]');
+    const search = p.querySelector('#india-search');
+    const refreshSearch = async days => {
+      search.textContent = 'Loading search data…';
+      try {
+        const result = await api('search_metrics', { days });
+        if (result.state === 'disconnected') {
+          search.textContent = 'Search Console — Not connected';
+          return;
+        }
+        if (result.state !== 'connected') throw new Error();
+        const labels = [['clicks','Clicks'],['impressions','Impressions'],['ctr','CTR'],['position','Average position']];
+        search.innerHTML = `<table><caption>India · Google web search · /directory · four-day reporting lag</caption>
+          <thead><tr><th>Metric</th>${result.periods.map(w => `<th>${esc(w.startDate)} to ${esc(w.endDate)}</th>`).join('')}</tr></thead>
+          <tbody>${labels.map(([key,label]) => `<tr><th>${label}</th>${result.periods.map(w => `<td>${esc(w.metrics?.[key] ?? 'Unavailable')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      } catch { search.textContent = 'Search Console — Data unavailable'; }
+    };
     select.onchange = async () => {
       select.disabled = true;
+      const loading = refreshSearch(Number(select.value));
       output.textContent = 'Loading…';
       try {
         const { current, previous, asOf } = await api('directory_metrics', { days: Number(select.value) });
@@ -358,7 +376,7 @@
           <tbody><tr><th>Applications created</th><td>${esc(current.applications)}</td><td>${esc(previous.applications)}</td></tr>
           <tr><th>Applications marked paid</th><td>${esc(current.markedPaid)}</td><td>${esc(previous.markedPaid)}</td></tr></tbody></table>`;
       } catch { output.textContent = 'Directory metrics unavailable.'; }
-      finally { select.disabled = false; }
+      finally { await loading; select.disabled = false; }
     };
     await select.onchange();
   };

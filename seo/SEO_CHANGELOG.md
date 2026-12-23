@@ -59,3 +59,20 @@ Local checks passed 151 PostgreSQL hardening assertions plus eligibility, revoca
 Built on Phase 9. Added migration 0058, a browse hub, five server-rendered category types, a separate XML endpoint and local text filtering. All publication controls default off. No actual listings or category claims were generated. The existing static sitemap remains unchanged. See DIRECTORY_ARCHITECTURE.md for review, rollout and rollback.
 
 Local validation passed six category tests including 360 px Chromium and no-script navigation, twelve profile tests, 151 database assertions plus category eligibility and withdrawal checks, 95 sitemap URLs, 101 generated pages and the directory registration-entry suite. Live inventory, Supabase migration and search engine submission remain pending.
+
+## Phases 20–27 · integration candidate
+
+Combined the changes from #144 and #152–154 against main e08c080. The old draft DigiLocker migration 0056 collides with directory search. Use the new 0059 only after checking remote migration history. Production activation is pending. Do not apply this sequence to a database with divergent history.
+
+- **20** Resolved the test workflow, changelog and PostgreSQL runner conflicts. Rehearsed permission revocation, reviewed categories and identity reset in a temporary PostgreSQL 17 database. The 500,000-row run measured shard distribution using generated test identifiers only.
+- **21 and 26** Admin search comparisons use read-only Google OAuth after confirmed super-admin authorization. See INTEGRATIONS.md. Scheduled reporting uses separate GitHub credentials. No tracking, domain ownership or provider access is implied.
+- **22** Deferred layout of sections after the advocate registration anchor. Three alternating local Lighthouse runs per version at /directory gave median performance 54 → 60, LCP 7.68 → 7.64 seconds, blocking time 831 → 525 ms, CLS 0. Accessibility and SEO scored 100. The comparison isolates the CSS change on the integrated code. No field measurement.
+- **23** Run scripts/seo/category-coverage.sql privately after 0058. It counts reviewed inventory without names. Memberships overlap. Do not publish an empty category or infer coverage from test fixtures.
+- **24 and 25** Added the first consultation checklist, linked it from the search guide and added private comparisons for matched India SERP exports. No observed demand, backlinks or legal review claimed.
+- **27** Anonymous mobile registration check runs locally in PR checks and is configured daily on production after merge. It blocks off-site traffic and submissions. It cannot validate authentication, live profile availability, KYC, payments or email. The local network refused production HTTP requests.
+
+### Release and rollback
+
+Review this combined branch once. Avoid applying overlapping PR diffs a second time. Before any production change, validate migration history and rehearse 0056–0059 on staging. Check the admin function with its shared modules, permissions, inventory and optional identity provider against approved test accounts. Confirm no private documents appear in directory output. Require counsel approval for paid listings, enquiry features and publication permissions. Leave analytics, DigiLocker, reviewed search and categories disabled until their documented checks pass. Check production environment flags before deployment.
+
+On failure disable affected flags first, revoke affected permissions and switch to a previously approved application deployment that honors withdrawals. Keep consent and revocation records intact. Do not undo database migrations automatically. Revoke OAuth grants and remove credentials if disconnecting reporting.

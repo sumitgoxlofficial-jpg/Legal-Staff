@@ -16,6 +16,7 @@ jobs:
       - run: python3 tests/seo/reachability.py
       - run: python3 -B tests/seo/webmasters.py
       - run: node --test tests/seo/metrics.test.cjs
+      - run: node --test tests/seo/digilocker.test.mjs
       - run: node tests/site-build-drift.test.mjs && node tests/advocate-page.test.mjs
       - run: |
           npm install --prefix "$RUNNER_TEMP/seo" playwright@1.56.1 lighthouse@12.8.2
@@ -23,7 +24,9 @@ jobs:
           "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
           node tests/deployment-storage.mjs
           node tests/seo/directory.mjs
+          node scripts/seo/check-entry.mjs --local
           node --test tests/seo/categories.cjs
+          node --test tests/seo/admin-view.cjs
           node tests/directory-photos.test.mjs
           ONLY='^/(directory|guide/find-an-advocate-in-india)?$' node tests/site-smoke.mjs
           node tests/serve.mjs 8096 &
