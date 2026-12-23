@@ -36,6 +36,11 @@
 .lsd-skip { position:fixed; top:12px; left:12px; transform:translateY(-160%); z-index:100; background:#fff; color:#0A0A0A; border:0; border-radius:8px; padding:12px 16px; }
 .lsd-skip:focus { transform:none; }
 #dq { scroll-margin-top:140px; }
+#directory-intro{box-sizing:border-box;min-height:100vh;background:#0a0a0a;color:#ddd;font:17px/1.5 'Instrument Sans',system-ui,sans-serif;padding:20px max(24px,calc((100% - 1192px)/2))}
+#directory-intro a{color:#fff;text-underline-offset:3px}
+#directory-intro h1{color:#fff;font-size:clamp(36px,5.2vw,62px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin:clamp(80px,12vw,144px) 0 18px;text-wrap:balance;max-width:720px}
+#directory-intro p{max-width:620px}
+body{margin:0}
 x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-offset:3px}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -52,12 +57,15 @@ x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-of
 <script defer src="support.js"></script>
 </head>
 <body>
-<noscript><main style="margin:auto;max-width:44rem;padding:2rem;font:1rem/1.6 system-ui">
-<a href="/">Legal Staff</a> / Directory
-<h1>Discover Advocates Across India</h1>
-<p>Enable JavaScript to search available profiles by name, location, court or practice area and to register. Coverage varies by location.</p>
-<p>Legal Staff checks submitted documents. Confirm current enrolment with the State Bar Council using the advocate’s name, number and year.</p>
-<a href="/guide/find-an-advocate-in-india">Read the advocate search guide</a> · <a href="/data-rights">Request a correction or removal</a></main></noscript>
+<!-- Keep useful navigation available during startup and if a script fails. -->
+<main id="directory-intro">
+  <div><a href="/">Legal Staff</a> / Directory</div>
+  <h1>Discover Advocates Across India</h1>
+  <p>Search by name, city, district, court or practice area. Coverage varies by location.</p>
+  <p>Legal Staff checks submitted documents. Confirm current enrolment with the State Bar Council using the advocate’s name, number and year.</p>
+  <p><a href="/guide/find-an-advocate-in-india">Read the advocate search guide</a> · <a href="/data-rights">Request a correction or removal</a></p>
+  <noscript>Enable JavaScript to search profiles or register.</noscript>
+</main>
 <x-dc>
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1371,6 +1379,12 @@ class Component extends DCLogic {
     };
   };
   componentDidMount() {
+    const intro = document.getElementById('directory-intro');
+    if (intro) {
+      const focused = intro.contains(document.activeElement);
+      intro.remove();
+      if (focused) document.querySelector('.lsd-skip')?.focus({ preventScroll: true });
+    }
     this.metric('directory_view');
     this.onPop = () => this.fromHash();
     this.onStore = () => this.loadStore();
