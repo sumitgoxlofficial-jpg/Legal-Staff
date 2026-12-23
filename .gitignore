@@ -3,3 +3,4 @@
 !.env.example
 tests/shots/
 node_modules/
+/dist/

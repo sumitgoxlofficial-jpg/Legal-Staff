@@ -11,7 +11,28 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/ls-favicon.png">
 <link rel="preload" as="image" href="/assets/directory-hero-poster.jpg" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* instrument-sans-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(/assets/fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* instrument-sans-latin-wght-normal */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 .lsd-skip { position:fixed; top:12px; left:12px; transform:translateY(-160%); z-index:100; background:#fff; color:#0A0A0A; border:0; border-radius:8px; padding:12px 16px; }
 .lsd-skip:focus { transform:none; }
 #dq { scroll-margin-top:140px; }
@@ -40,8 +61,7 @@ x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-of
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/ls-favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="motion.css">
 <style>
 body{margin:0;background:#FFFFFF;-webkit-font-smoothing:antialiased}
@@ -168,13 +188,13 @@ table tbody tr:hover{background:#FAFAF9}
     <div class="lsd-orb" aria-hidden="true" style="width:320px;height:320px;background:#2F3B52;bottom:-120px;left:8%;animation-delay:-5s;opacity:.4"></div>
     <div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,84px) clamp(20px,4vw,24px) 76px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center" class="lsd-hero-grid">
       <div style="display:flex;flex-direction:column;gap:30px;min-width:0">
-        <div data-reveal="" style="max-width:760px;display:flex;flex-direction:column;gap:18px">
+        <div style="max-width:760px;display:flex;flex-direction:column;gap:18px">
           <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(74,222,128,.45);background:rgba(74,222,128,.08);border-radius:999px;font-size:13.5px;color:#fff;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Registered partner on DigiLocker &amp; API Setu · Government of India</div>
           <div style="display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#C9C9C9;font-weight:600;letter-spacing:.04em;text-transform:uppercase"><span style="width:28px;height:1px;background:#8A8A8A;display:inline-block"></span>India's directory built only for lawyers</div>
           <h1 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5.2vw,62px);line-height:1.05;margin:0;letter-spacing:-.03em;text-wrap:balance">Discover Advocates <span class="lsd-gradtext">Across India</span></h1>
           <p style="font-size:17px;color:#C9C9C9;margin:0;max-width:620px;text-wrap:pretty">Search by name, city, district, court or practice area. Results appear alphabetically. A blue tick means Legal Staff checked the submitted documents.</p>
         </div>
-        <div data-reveal="" data-delay="180" style="background:#FFFFFF;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;box-shadow:0 30px 80px rgba(0,0,0,.35)">
+        <div style="background:#FFFFFF;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;box-shadow:0 30px 80px rgba(0,0,0,.35)">
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
             <label for="dq" style="font-size:11px;color:#5E5E5E;font-weight:600">Looking for</label>
             <input id="dq" value="{{ q }}" onChange="{{ setQ }}" onKeyDown="{{ qKey }}" placeholder="Advocate name or type of matter" style="border:0;background:transparent;outline:none;font-size:15px;color:#0A0A0A;padding:2px 0;min-width:0">
@@ -206,7 +226,7 @@ table tbody tr:hover{background:#FAFAF9}
       <div class="lsd-hero-art" aria-hidden="true" style="position:relative;height:470px;min-width:0">
         <div class="lsd-float1" style="position:absolute;top:10px;left:6%;right:0;background:#fff;color:#0A0A0A;border-radius:18px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:flex;gap:14px;align-items:center">
           <div style="position:relative;flex-shrink:0;width:62px;height:62px">
-            <img src="assets/abhijeet-kumar.jpg" alt="" width="62" height="62" style="width:62px;height:62px;border-radius:50%;object-fit:cover;display:block">
+            <img loading="lazy" decoding="async" src="assets/abhijeet-kumar.jpg" alt="" width="62" height="62" style="width:62px;height:62px;border-radius:50%;object-fit:cover;display:block">
             <svg width="22" height="22" viewBox="0 0 24 24" style="position:absolute;right:-4px;bottom:-4px"><circle cx="12" cy="12" r="11" fill="#1D9BF0" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div style="min-width:0">
@@ -1185,12 +1205,12 @@ class Component extends DCLogic {
   splitList(v) { return (Array.isArray(v) ? v.join(',') : String(v || '')).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean); }
   /* only paid profiles whose documents have been verified are listed */
   people() {
-    const S = this.state, councilState = {}; this.COUNCILS.forEach(([st, c]) => councilState[c] = st);
-    const src = this.sb() ? S.profiles : S.apps.filter(a => a.status === 'verified' && a.id != null);
+    const S = this.state, remote = !!this.sb(), year = new Date().getFullYear(), councilState = {}; this.COUNCILS.forEach(([st, c]) => councilState[c] = st);
+    const src = remote ? S.profiles : S.apps.filter(a => a.status === 'verified' && a.id != null);
     const own = src.map(a => {
-      const d = (this.sb() ? a.details : S.mine[a.id]) || {}, nm = String(a.name || 'Advocate');
+      const d = (remote ? a.details : S.mine[a.id]) || {}, nm = String(a.name || 'Advocate');
       const parts = nm.split(/\s+/).filter(Boolean);
-      return { id: String(a.id), own: !!S.mine[a.id], sortKey: (parts[parts.length - 1] || nm) + ' ' + nm, ini: ((parts[0] || 'A')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name: nm, photo: a.photo || (S.photos && S.photos[String(a.id)]) || '', verified: this.sb() ? !!a.verified : true, years: Math.max(0, new Date().getFullYear() - (+a.year || new Date().getFullYear())), stat: S.stats[String(a.id)] || null, rev: S.revSum[String(a.id)] || null,
+      return { id: String(a.id), own: !!S.mine[a.id], sortKey: (parts[parts.length - 1] || nm) + ' ' + nm, ini: ((parts[0] || 'A')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name: nm, photo: a.photo || (S.photos && S.photos[String(a.id)]) || '', verified: remote ? !!a.verified : true, years: Math.max(0, year - (+a.year || year)), stat: S.stats[String(a.id)] || null, rev: S.revSum[String(a.id)] || null,
         state: councilState[a.council] || 'Other', city: a.city || d.city || '', district: d.district || '', enr: String(a.enr || ''), council: String(a.council || ''), year: String(a.year || ''),
         areas: Array.isArray(d.areas) ? d.areas : this.splitList(d.areas), courts: this.splitList(d.courts), langs: this.splitList(d.langs), quals: d.quals || '—', chamber: d.chamber || '—', verifiedOn: '' };
     });
@@ -1346,7 +1366,11 @@ class Component extends DCLogic {
     setTimeout(() => { if (window.location.hash) this.fromHash(); this.reveal(); }, 30);
   }
   componentDidUpdate() {
-    clearTimeout(this._rt); this._rt = setTimeout(() => this.reveal(), 0);
+    // The landing sections are static while a visitor types in the search controls.
+    if (this.state.screen !== this._revealScreen) {
+      this._revealScreen = this.state.screen;
+      clearTimeout(this._rt); this._rt = setTimeout(() => this.reveal(), 0);
+    }
     try { document.documentElement.style.overflow = this.state.modal ? 'hidden' : ''; } catch (e) {}
   }
   componentWillUnmount() {
@@ -1716,10 +1740,15 @@ class Component extends DCLogic {
     const doSearch = () => this.search({ fDistrict: S.district ? [S.district] : [] });
 
     /* ----- results ----- */
-    const base = this.baseSet(all), list = this.filtered(base);
+    // Resolve a missing profile before deciding whether results will be visible.
+    const P = (s.profile && all.find(p => p.id === S.profileId)) || { id: '', photo: '', ini: '', name: '', state: '', city: '', district: '', enr: '', council: '', year: '', areas: [], courts: [], langs: [], quals: '', chamber: '', verifiedOn: '' };
+    if (!P.id && s.profile) { s.profile = false; s.results = true; }
+    if (s.profile) this.wantPhotos([P.id]);
+    const base = s.results ? this.baseSet(all) : [];
+    const list = s.results ? this.filtered(base) : [];
     const pages = Math.max(1, Math.ceil(list.length / this.PAGE)), page = Math.min(S.page, pages);
     const pageRows = list.slice((page - 1) * this.PAGE, page * this.PAGE);
-    this.wantPhotos(pageRows.map(p => p.id));
+    if (pageRows.length) this.wantPhotos(pageRows.map(p => p.id));
     const toggle = (key, v) => () => { const cur = this.state[key]; this.setState({ [key]: cur.indexOf(v) >= 0 ? cur.filter(x => x !== v) : cur.concat(v), page: 1 }); };
     const facet = (title, key, valuesOf, order) => {
       const counts = {}; base.forEach(p => uniq(valuesOf(p)).forEach(v => counts[v] = (counts[v] || 0) + 1));
@@ -1730,7 +1759,7 @@ class Component extends DCLogic {
       return { title, opts: opts.map(o => ({ label: o, n: counts[o] || 0, on: S[key].indexOf(o) >= 0, toggle: toggle(key, o) })),
         more: total > 7 ? h('button', { type: 'button', 'aria-expanded': open, onClick: () => this.setState({ more: { ...this.state.more, [key]: !open } }), style: { border: 0, background: 'none', padding: 0, fontSize: 13, color: '#5E5E5E', textDecoration: 'underline', textUnderlineOffset: 2, alignSelf: 'flex-start' } }, open ? 'Show fewer' : 'Show all ' + total) : null };
     };
-    const filters = [facet('District', 'fDistrict', p => [p.district]), facet('Court', 'fCourt', p => p.courts), facet('Language', 'fLang', p => p.langs), facet('Verification', 'fVer', p => [p.verified ? 'Documents verified' : 'Not verified yet']), facet('Years since enrolment', 'fYears', p => [this.yearBand(p)], ['0–5', '5–10', '10+'])].filter(f => f.opts.length);
+    const filters = !s.results ? [] : [facet('District', 'fDistrict', p => [p.district]), facet('Court', 'fCourt', p => p.courts), facet('Language', 'fLang', p => p.langs), facet('Verification', 'fVer', p => [p.verified ? 'Documents verified' : 'Not verified yet']), facet('Years since enrolment', 'fYears', p => [this.yearBand(p)], ['0–5', '5–10', '10+'])].filter(f => f.opts.length);
     const nFilters = S.fDistrict.length + S.fCourt.length + S.fLang.length + S.fYears.length + S.fVer.length;
     const anyCriteria = !!(S.q || S.loc || S.area || S.court || nFilters);
     const summary = [locState ? (locCity ? locState + ' · ' + locCity : locState) : 'All India', S.area || 'All practice areas', S.court, S.q ? '“' + S.q + '”' : ''].filter(Boolean).join(' · ');
@@ -1769,9 +1798,6 @@ class Component extends DCLogic {
       h('button', { type: 'button', onClick: clearAll, style: { marginTop: 6, height: 40, padding: '0 16px', border: '1px solid #0A0A0A', background: '#FFFFFF', borderRadius: 8, fontSize: 14, color: '#0A0A0A' } }, 'Clear search and filters'));
 
     /* ----- profile ----- */
-    if (S.screen === 'profile' && S.profileId) this.wantPhotos([S.profileId]);
-    const P = all.find(p => p.id === S.profileId) || { id: '', photo: '', ini: '', name: '', state: '', city: '', district: '', enr: '', council: '', year: '', areas: [], courts: [], langs: [], quals: '', chamber: '', verifiedOn: '' };
-    if (!P.id && s.profile) { s.profile = false; s.results = true; }
     const enq = S.enquiries.find(e => e.advocateId === P.id) || null;
     const fieldStyle = (bad, hgt) => ({ height: hgt || 42, width: '100%', border: '1px solid ' + (bad ? '#B42318' : '#E5E5E5'), background: '#FFFFFF', borderRadius: 8, padding: '0 12px', fontSize: 14, color: '#0A0A0A' });
     const setCf = (k, v) => this.setState({ cf: { ...this.state.cf, [k]: v }, cfErr: { ...this.state.cfErr, [k]: undefined } });

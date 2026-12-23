@@ -43,9 +43,23 @@ await t('listed courts and cities are deduplicated and can be searched together'
     await page.selectOption('#dloc', 'Delhi|Delhi');
     await page.selectOption('#dcourt', 'Delhi High Court');
     await page.selectOption('#darea', 'Criminal');
+    await page.locator('#dq').fill('Adv');
+    ok((await calls(page, 'directory_photos')).length === 0, 'requested results photos before search');
     await page.locator('#dq').press('Enter');
     await page.getByText('Adv Accc', {exact:true}).first().waitFor();
     ok((await page.locator('body').innerText()).includes('Delhi High Court'), 'missing court');
+  } finally { await browser.close(); }
+});
+
+await t('opening a profile from the landing page requests just its photo', async () => {
+  const { browser, page } = await open('new');
+  try {
+    await page.goto(base + '/directory');
+    await page.locator('#dcourt option[value="Delhi High Court"]').waitFor({state:'attached'});
+    await page.evaluate(() => { location.hash = 'profile/APP-P6'; });
+    await page.waitForFunction(() => window.__calls.some(c => c.name === 'directory_photos'));
+    const photos = await calls(page, 'directory_photos');
+    ok(photos.length === 1 && photos[0].args.p_ids.join() === 'APP-P6', 'unexpected photo batch');
   } finally { await browser.close(); }
 });
 

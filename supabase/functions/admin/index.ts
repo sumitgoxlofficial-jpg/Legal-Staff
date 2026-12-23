@@ -124,6 +124,24 @@ Deno.serve(async (req: Request) => {
     const must = (error: any, msg: string) => { if (error) { console.error(msg, error.message); throw new Fail(msg + " Nothing was changed.", 500); } };
     const action = body.action ?? "", now = Date.now(), thisMonth = istMonth(new Date(now).toISOString());
 
+    if (action === "directory_metrics") {
+      const days = body.days;
+      if (![7, 28, 90].includes(days)) throw new Fail("Invalid period.", 400);
+      const boundary = (n: number) => new Date(now - days * n * 86400000).toISOString();
+      const count = async (field: "created_at" | "paid_at", offset: number) => {
+        const result = await admin.from("directory_applications").select("id", { head: true, count: "exact" })
+          .gte(field, boundary(offset + 1)).lt(field, boundary(offset));
+        if (result.error || result.count == null) throw new Fail("Directory metrics unavailable.", 500);
+        return result.count;
+      };
+      const period = async (offset: number) => {
+        const [applications, markedPaid] = await Promise.all([count("created_at", offset), count("paid_at", offset)]);
+        return { applications, markedPaid };
+      };
+      const [current, previous] = await Promise.all([period(0), period(1)]);
+      return json({ current, previous, asOf: boundary(0) });
+    }
+
     if (action === "overview") {
       const [users, firms, subs, paid0, exps, dirPaid] = await Promise.all([
         userCount(admin),

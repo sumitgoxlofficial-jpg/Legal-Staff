@@ -11,6 +11,10 @@ try {
     page.setDefaultTimeout(8000);
     const errors = [];
     const videos = [];
+    const remoteFonts = [];
+    page.on('request', r => {
+      if (['fonts.googleapis.com', 'fonts.gstatic.com'].includes(new URL(r.url()).hostname)) remoteFonts.push(r.url());
+    });
     if (enabled) await page.emulateMedia({ reducedMotion: 'reduce' });
     page.on('request', r => { if (r.url().includes('directory-hero.mp4')) videos.push(r.url()); });
     page.on('pageerror', e => errors.push(e.message));
@@ -22,6 +26,11 @@ try {
     }, enabled);
     await page.goto(origin + '/directory');
     await page.locator('#dq').waitFor();
+    assert.ok(await page.evaluate(async () => {
+      const faces = await document.fonts.load('600 36px "Instrument Sans"', 'Discover');
+      return faces.some(face => face.status === 'loaded');
+    }));
+    assert.deepEqual(remoteFonts, []);
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').innerText(), 'Skip to advocate search');
     await page.keyboard.press('Enter');
