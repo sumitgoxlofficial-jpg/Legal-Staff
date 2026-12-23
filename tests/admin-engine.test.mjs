@@ -13,9 +13,10 @@ const t = async (name, fn) => { try { await fn(); pass++; console.log('  ok   ' 
 const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || 'values differ') + ': ' + JSON.stringify(a) + ' !== ' + JSON.stringify(b)); };
 const ok = (v, m) => { if (!v) throw new Error(m || 'expected true'); };
 const out = mkdtempSync(join(tmpdir(), 'admin-engine-'));
-const src = readFileSync(join(root, 'supabase/functions/admin/index.ts'), 'utf8').replace('jsr:@supabase/supabase-js@2', 'fake-supabase-shim');
+cpSync(join(root, 'supabase/functions/_shared/tour-logic.js'), join(out, 'tour-logic.js'));
+const src = readFileSync(join(root, 'supabase/functions/admin/index.ts'), 'utf8').replace('../_shared/tour-logic.js', './tour-logic.js').replace('jsr:@supabase/supabase-js@2', 'fake-supabase-shim');
 writeFileSync(join(out, 'index.ts'), 'declare const Deno: any;\n' + src); writeFileSync(join(out, 'shim.d.ts'), 'declare module "fake-supabase-shim" { export const createClient: any; }');
-try { execFileSync('tsc', ['--target', 'es2022', '--module', 'esnext', '--moduleResolution', 'bundler', '--skipLibCheck', '--strict', 'false', '--lib', 'es2022,dom', '--outDir', join(out, 'js'), join(out, 'index.ts'), join(out, 'shim.d.ts')], { stdio: 'pipe' }); }
+try { execFileSync('tsc', ['--allowJs', '--target', 'es2022', '--module', 'esnext', '--moduleResolution', 'bundler', '--skipLibCheck', '--strict', 'false', '--lib', 'es2022,dom', '--outDir', join(out, 'js'), join(out, 'index.ts'), join(out, 'shim.d.ts')], { stdio: 'pipe' }); }
 catch (e) { const m = String(e.stdout || e.stderr || e); if (/error TS/.test(m)) { console.log(m); process.exit(1); } }
 writeFileSync(join(out, 'js/package.json'), '{"type":"module"}'); cpSync(join(here, 'razorpay-fake-db.mjs'), join(out, 'js/fake-db.mjs'));
 const idx = join(out, 'js/index.js'); writeFileSync(idx, readFileSync(idx, 'utf8').replace('fake-supabase-shim', './fake-db.mjs'));
@@ -33,9 +34,22 @@ const fresh = () => { reset(); rz.refunds = []; rz.mode = 'ok'; db.users = { adm
 
 console.log('who may call');
 await t('no sign-in: 401', async () => { fresh(); eq((await call(null, { action: 'settings' })).s, 401); });
-await t('a signed-in normal user: 403, for read and write actions alike', async () => { fresh(); for (const a of ['settings', 'payments', 'audit_log', 'refund', 'firm_update', 'coupon_save', 'directory_decide']) eq((await call('user', { action: a })).s, 403, a); });
+await t('a signed-in normal user: 403, for read and write actions alike', async () => { fresh(); for (const a of ['settings', 'payments', 'audit_log', 'refund', 'firm_update', 'coupon_save', 'directory_decide', 'directory_metrics']) eq((await call('user', { action: a })).s, 403, a); });
 await t('a super admin whose email is not confirmed: 403', async () => { fresh(); eq((await call('unconfirmed', { action: 'settings' })).s, 403); });
 await t('a confirmed super admin (email case-insensitive) is let in', async () => { fresh(); db.tables.pay_settings = [{ id: 1, alert_email: 'a@b.in' }]; ok((await call('admin', { action: 'audit_log' })).s === 200); });
+
+await t('bounded aggregate directory metrics', async () => {
+  fresh();
+  const action = 'directory_metrics';
+  eq((await call('admin', { action, days: 999 })).s, 400);
+  const ago = days => new Date(Date.now() - days * 86400000).toISOString();
+  db.tables.directory_applications = [{ created_at: ago(9), paid_at: ago(1) }, { created_at: ago(15) }];
+  const { s, current, previous, asOf, ...rest } = await call('admin', { action, days: 7 });
+  eq(s, 200);
+  eq(current, { applications: 0, markedPaid: 1 });
+  eq(previous, { applications: 1, markedPaid: 0 });
+  eq(rest, {});
+});
 
 console.log('audit trail and error handling');
 await t('changing a plan is audited with who, before and after', async () => { fresh(); const r = await call('admin', { action: 'firm_update', firm_id: 'f1', plan: 'Professional', cycle: 'annual', renews: '2027-12-01' }); eq(r.s, 200);

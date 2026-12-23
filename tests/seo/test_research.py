@@ -1,0 +1,17 @@
+import sys
+import unittest
+sys.path.insert(0, 'scripts/seo')
+from research import analyze
+
+
+class Research(unittest.TestCase):
+    def test_privacy_and_weighting(self):
+        mapping = [dict(keyword='directory', target='/directory', intent_or_gate='discovery')]
+        row = dict(query='directory', page='https://legalstaff.in/private', impressions=3, clicks=1, position=2)
+        data = [row, dict(row, impressions=1, position=10, page='https://legalstaff.in/'), dict(row, query='private')]
+        results = [dict(keyword='directory', rank=2, url='https://' + d) for d in ['lawrato.com', 'fakelawrato.com']]
+        item, = analyze(mapping, data, results)
+        self.assertEqual(item['position'], 4)
+        self.assertTrue(item['multiple_paths'] and item['opportunity'])
+        self.assertNotIn('private', str(item))
+        self.assertEqual(item['observed_top10_domains'], ['lawrato.com'])
