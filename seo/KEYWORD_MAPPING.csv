@@ -1,0 +1,74 @@
+keyword,cluster,target,intent_or_gate
+advocate directory India,directory,/directory,discovery
+lawyer directory India,directory,/directory,discovery
+all India advocate directory,directory,/directory,discovery
+all India lawyer directory,directory,/directory,discovery
+online lawyer directory,directory,/directory,discovery
+Indian lawyer directory,directory,/directory,discovery
+advocate contact directory,directory,/directory,discovery
+advocate search by name,directory,/directory,discovery
+find advocates in India,directory,/directory,discovery
+find lawyers in India,directory,/directory,discovery
+advocate search India,directory,/directory,discovery
+online advocate directory,directory,/directory,discovery
+lawyer search India,directory,/directory,discovery
+Indian advocate database,directory,/directory,discovery
+find verified advocates,directory,/directory,discovery
+advocate enrolment verification,enrolment,/guide/find-an-advocate-in-india,education
+how to verify State Bar Council enrolment number,enrolment,/guide/find-an-advocate-in-india,education
+identity check vs advocate enrolment,enrolment,/guide/find-an-advocate-in-india,education
+lawyer near me,local,/directory,discovery
+advocate near me,local,/directory,discovery
+district court advocate directory,local,/directory,discovery
+High Court lawyer directory,local,/directory,discovery
+find an advocate by district and court,local,/directory,discovery
+advocate in Bokaro,local,/directory,discovery
+advocate in Ranchi,local,/directory,discovery
+advocate in Patna,local,/directory,discovery
+advocate in Delhi NCR,local,/directory,discovery
+भारत में वकील कैसे खोजें,local,/directory,discovery
+civil lawyer directory,practice area,/directory,discovery
+criminal lawyer directory,practice area,/directory,discovery
+family lawyer directory,practice area,/directory,discovery
+divorce lawyer directory,practice area,/directory,discovery
+property lawyer directory,practice area,/directory,discovery
+consumer lawyer directory,practice area,/directory,discovery
+corporate lawyer directory,practice area,/directory,discovery
+cyber law lawyer directory,practice area,/directory,discovery
+labour lawyer directory,practice area,/directory,discovery
+tax lawyer directory,practice area,/directory,discovery
+advocate profile registration,registration,/directory#advocates,hold for counsel
+lawyer directory registration,registration,/directory#advocates,hold for counsel
+lawyer profile listing,registration,/directory#advocates,hold for counsel
+₹49 advocate registration,registration,/directory#advocates,hold for counsel
+₹49 lawyer listing,registration,/directory#advocates,hold for counsel
+lifetime advocate listing,registration,/directory#advocates,hold for counsel
+lifetime lawyer profile,registration,/directory#advocates,hold for counsel
+one-time lawyer registration,registration,/directory#advocates,hold for counsel
+advocate online profile,registration,/directory#advocates,hold for counsel
+lawyer listing without annual renewal,registration,/directory#advocates,hold for counsel
+lawyer listing website,registration,/directory#advocates,hold for counsel
+advocate listing website,registration,/directory#advocates,hold for counsel
+advocate professional profile,registration,/directory#advocates,hold for counsel
+advocate digital profile,registration,/directory#advocates,hold for counsel
+online professional profile for lawyers,registration,/directory#advocates,hold for counsel
+lawyer leads,enquiries,,research only
+lawyer leads India,enquiries,,research only
+leads for advocates,enquiries,,research only
+client leads for lawyers,enquiries,,research only
+client enquiries for advocates,enquiries,,research only
+lawyer lead generation,enquiries,,research only
+how lawyers get clients,enquiries,,research only
+online visibility for advocates,enquiries,,research only
+lawyer professional networking,enquiries,,research only
+advocate digital presence,enquiries,,research only
+legal practice management software,Practice,/,software
+advocate case management software,Practice,/,software
+lawyer software India,Practice,/,software
+law firm management software,Practice,/,software
+legal document management software India,Practice,/,software
+AI court order reader,AI,/features/ai-court-order-reader,software
+court date reminder software,reminders,/features/whatsapp-hearing-reminders,software
+legal document management software,documents,/features/case-document-management,software
+advocate hearing calendar,diary,/features/digital-advocate-diary,software
+court hearing management software,diary,/features/digital-advocate-diary,software

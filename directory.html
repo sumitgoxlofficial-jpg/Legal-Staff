@@ -1,28 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find an Advocate in India — Advocate Directory | Legal Staff</title>
-<meta name="description" content="Find advocates across India by city, court, practice area and language. Advocates earn a blue tick when Legal Staff has checked their enrolment documents; the tick is not a Bar Council certificate. Results are never ranked. Advocates: a lifetime profile for a one-time Rs 49.">
+<title>All India Advocate &amp; Lawyer Directory | Legal Staff</title>
+<meta name="description" content="Search Legal Staff’s advocate directory by name, city, district, court or practice area. Learn what the document check means and how to confirm enrolment.">
 <link rel="canonical" href="https://legalstaff.in/directory">
 <meta name="robots" content="index, follow">
-<meta property="og:site_name" content="Legal Staff"><meta property="og:type" content="website"><meta property="og:title" content="Find an Advocate in India — Advocate Directory"><meta property="og:description" content="Find advocates across India by city, court, practice area and language. Advocates earn a blue tick when Legal Staff has checked their enrolment documents; the tick is not a Bar Council certificate. Results are never ranked. Advocates: a lifetime profile for a one-time Rs 49."><meta property="og:url" content="https://legalstaff.in/directory"><meta property="og:image" content="https://legalstaff.in/assets/ls-logo-black.png">
+<meta property="og:site_name" content="Legal Staff"><meta property="og:type" content="website"><meta property="og:title" content="All India Advocate &amp; Lawyer Directory | Legal Staff"><meta property="og:description" content="Search Legal Staff’s advocate directory by name, city, district, court or practice area. Learn what the document check means and how to confirm enrolment."><meta property="og:url" content="https://legalstaff.in/directory"><meta property="og:image" content="https://legalstaff.in/assets/ls-logo-black.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/ls-favicon.png">
-<script src="vendor/react.production.min.js"></script>
-<script src="vendor/react-dom.production.min.js"></script>
-<script src="config.js"></script>
-<script src="vendor/supabase.js"></script>
-<script src="support.js"></script>
+<link rel="preload" as="image" href="/assets/directory-hero-poster.jpg" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* instrument-sans-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(/assets/fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* instrument-sans-latin-wght-normal */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+.lsd-skip { position:fixed; top:12px; left:12px; transform:translateY(-160%); z-index:100; background:#fff; color:#0A0A0A; border:0; border-radius:8px; padding:12px 16px; }
+.lsd-skip:focus { transform:none; }
+#dq { scroll-margin-top:140px; }
+x-dc{display:none} :focus-visible{outline:3px solid #3971db!important;outline-offset:3px}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"CollectionPage","url":"https://legalstaff.in/directory","name":"All India Advocate & Lawyer Directory","inLanguage":"en-IN","isPartOf":{"@id":"https://legalstaff.in/#website"},"breadcrumb":{"@id":"https://legalstaff.in/directory#breadcrumb"}},
+ {"@type":"WebSite","@id":"https://legalstaff.in/#website","url":"https://legalstaff.in/","name":"Legal Staff"},
+ {"@type":"BreadcrumbList","@id":"https://legalstaff.in/directory#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Legal Staff","item":"https://legalstaff.in/"},{"@type":"ListItem","position":2,"name":"Directory","item":"https://legalstaff.in/directory"}]}
+]}
+</script>
+<script defer src="vendor/react.production.min.js"></script>
+<script defer src="vendor/react-dom.production.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="vendor/supabase.js"></script>
+<script defer src="support.js"></script>
 </head>
 <body>
+<noscript><main style="margin:auto;max-width:44rem;padding:2rem;font:1rem/1.6 system-ui">
+<a href="/">Legal Staff</a> / Directory
+<h1>Discover Advocates Across India</h1>
+<p>Enable JavaScript to search available profiles by name, location, court or practice area and to register. Coverage varies by location.</p>
+<p>Legal Staff checks submitted documents. Confirm current enrolment with the State Bar Council using the advocate’s name, number and year.</p>
+<a href="/guide/find-an-advocate-in-india">Read the advocate search guide</a> · <a href="/data-rights">Request a correction or removal</a></main></noscript>
 <x-dc>
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/ls-favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="motion.css">
 <style>
 body{margin:0;background:#FFFFFF;-webkit-font-smoothing:antialiased}
@@ -112,6 +151,9 @@ table tbody tr:hover{background:#FAFAF9}
 </helmet>
 <div style="min-height:100vh;background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;color:#0A0A0A;font-size:15px;line-height:1.5;display:flex;flex-direction:column">
 
+<sc-if value="{{ s.home }}">
+  <button type="button" class="lsd-skip" onClick="{{ skipSearch }}">Skip to advocate search</button>
+</sc-if>
 <header class="ls-hd" style="position:sticky;top:0;z-index:20;background:#0A0A0A;backdrop-filter:blur(6px);border-bottom:1px solid #E5E5E5;border-bottom:1px solid #1F1F1F">
   <div style="max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <button onClick="{{ goHome }}" style="border:0;background:none;padding:0;display:flex;align-items:center;gap:12px">
@@ -135,7 +177,7 @@ table tbody tr:hover{background:#FAFAF9}
   <div style="background:linear-gradient(90deg,#0A0A0A,#262626,#0A0A0A);background-size:200% 100%;animation:lsdGradient 9s linear infinite;color:#fff;border-bottom:1px solid #2B2B2B">
     <button onClick="{{ goLanding }}" style="width:100%;border:0;background:none;color:#fff;padding:10px 16px;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center">
       <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0A0A0A;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px"><span class="ls-pulse" style="width:6px;height:6px;border-radius:50%;background:#16A34A;display:inline-block"></span>Lifetime offer</span>
-      <span>Advocates: a verified directory profile for just <b>₹49</b>, paid once. No renewals, no per-lead fees.</span>
+      <span>Advocates: a verified directory profile for just <b>₹49</b>, paid once. No annual renewal fee. Listing requires document checks.</span>
       <span style="text-decoration:underline;text-underline-offset:3px;font-weight:600">See what you get →</span>
     </button>
   </div>
@@ -146,28 +188,32 @@ table tbody tr:hover{background:#FAFAF9}
     <div class="lsd-orb" aria-hidden="true" style="width:320px;height:320px;background:#2F3B52;bottom:-120px;left:8%;animation-delay:-5s;opacity:.4"></div>
     <div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,84px) clamp(20px,4vw,24px) 76px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center" class="lsd-hero-grid">
       <div style="display:flex;flex-direction:column;gap:30px;min-width:0">
-        <div data-reveal="" style="max-width:760px;display:flex;flex-direction:column;gap:18px">
+        <div style="max-width:760px;display:flex;flex-direction:column;gap:18px">
           <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(74,222,128,.45);background:rgba(74,222,128,.08);border-radius:999px;font-size:13.5px;color:#fff;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Registered partner on DigiLocker &amp; API Setu · Government of India</div>
           <div style="display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#C9C9C9;font-weight:600;letter-spacing:.04em;text-transform:uppercase"><span style="width:28px;height:1px;background:#8A8A8A;display:inline-block"></span>India's directory built only for lawyers</div>
-          <h1 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5.2vw,62px);line-height:1.05;margin:0;letter-spacing:-.03em;text-wrap:balance">Find an advocate by <span class="lsd-gradtext">court, city and practice area.</span></h1>
-          <p style="font-size:17px;color:#C9C9C9;margin:0;max-width:620px;text-wrap:pretty">Advocates earn the blue tick by verifying their enrolment documents. Results are listed alphabetically: nobody can pay to rank higher.</p>
+          <h1 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5.2vw,62px);line-height:1.05;margin:0;letter-spacing:-.03em;text-wrap:balance">Discover Advocates <span class="lsd-gradtext">Across India</span></h1>
+          <p style="font-size:17px;color:#C9C9C9;margin:0;max-width:620px;text-wrap:pretty">Search by name, city, district, court or practice area. Results appear alphabetically. A blue tick means Legal Staff checked the submitted documents.</p>
         </div>
-        <div data-reveal="" data-delay="180" style="background:#FFFFFF;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;box-shadow:0 30px 80px rgba(0,0,0,.35)">
+        <div style="background:#FFFFFF;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;box-shadow:0 30px 80px rgba(0,0,0,.35)">
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
             <label for="dq" style="font-size:11px;color:#5E5E5E;font-weight:600">Looking for</label>
             <input id="dq" value="{{ q }}" onChange="{{ setQ }}" onKeyDown="{{ qKey }}" placeholder="Advocate name or type of matter" style="border:0;background:transparent;outline:none;font-size:15px;color:#0A0A0A;padding:2px 0;min-width:0">
           </div>
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
-            <label style="font-size:11px;color:#5E5E5E;font-weight:600">State / City</label>
+            <label for="dloc" style="font-size:11px;color:#5E5E5E;font-weight:600">State / City</label>
             {{ locSelect }}
           </div>
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
-            <label style="font-size:11px;color:#5E5E5E;font-weight:600">District</label>
+            <label for="ddist" style="font-size:11px;color:#5E5E5E;font-weight:600">District</label>
             {{ distSelect }}
           </div>
           <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
-            <label style="font-size:11px;color:#5E5E5E;font-weight:600">Practice area</label>
+            <label for="darea" style="font-size:11px;color:#5E5E5E;font-weight:600">Practice area</label>
             {{ areaSelect }}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:10px;background:#F5F5F4">
+            <label for="dcourt" style="font-size:11px;color:#5E5E5E;font-weight:600">Court</label>
+            {{ courtSelect }}
           </div>
           <button onClick="{{ doSearch }}" class="lsd-cta ls-press" style="min-height:58px;border:0;border-radius:10px;background:#0A0A0A;color:#fff;font-size:16px;font-weight:600" style-hover="background:#2B2B2B">Search</button>
         </div>
@@ -180,7 +226,7 @@ table tbody tr:hover{background:#FAFAF9}
       <div class="lsd-hero-art" aria-hidden="true" style="position:relative;height:470px;min-width:0">
         <div class="lsd-float1" style="position:absolute;top:10px;left:6%;right:0;background:#fff;color:#0A0A0A;border-radius:18px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:flex;gap:14px;align-items:center">
           <div style="position:relative;flex-shrink:0;width:62px;height:62px">
-            <img src="assets/abhijeet-kumar.jpg" alt="" width="62" height="62" style="width:62px;height:62px;border-radius:50%;object-fit:cover;display:block">
+            <img loading="lazy" decoding="async" src="assets/abhijeet-kumar.jpg" alt="" width="62" height="62" style="width:62px;height:62px;border-radius:50%;object-fit:cover;display:block">
             <svg width="22" height="22" viewBox="0 0 24 24" style="position:absolute;right:-4px;bottom:-4px"><circle cx="12" cy="12" r="11" fill="#1D9BF0" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div style="min-width:0">
@@ -198,7 +244,7 @@ table tbody tr:hover{background:#FAFAF9}
         </div>
         <div class="lsd-float1" style="position:absolute;top:340px;left:14%;right:0;background:#fff;color:#0A0A0A;border-radius:18px;padding:16px 20px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:flex;align-items:center;gap:14px;animation-delay:-3s">
           <div style="font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1">₹49</div>
-          <div style="font-size:13px;color:#363636;line-height:1.35"><b>One time. For life.</b><br>No renewal, no per-lead fee.</div>
+          <div style="font-size:13px;color:#363636;line-height:1.35"><b>One time. For life.</b><br>No annual renewal fee.</div>
         </div>
       </div>
     </div>
@@ -207,7 +253,7 @@ table tbody tr:hover{background:#FAFAF9}
   <section style="background:#FAFAF9;border-bottom:1px solid #E5E5E5">
     <div style="max-width:1240px;margin:0 auto;padding:30px clamp(20px,4vw,24px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px">
       <div data-reveal="" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1">₹<span data-count="49">49</span></div><div style="font-size:13.5px;color:#5E5E5E">one-time fee for a lifetime profile</div></div>
-      <div data-reveal="" data-delay="80" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1"><span data-count="0">0</span></div><div style="font-size:13.5px;color:#5E5E5E">per-lead fees or commissions</div></div>
+      <div data-reveal="" data-delay="80" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1"><span data-count="0">0</span></div><div style="font-size:13.5px;color:#5E5E5E">annual renewal charges</div></div>
       <div data-reveal="" data-delay="160" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1"><span data-count="25">25</span></div><div style="font-size:13.5px;color:#5E5E5E">State Bar Councils covered</div></div>
       <div data-reveal="" data-delay="240" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1"><span data-count="12">12</span></div><div style="font-size:13.5px;color:#5E5E5E">practice areas to be found in</div></div>
     </div>
@@ -258,6 +304,8 @@ table tbody tr:hover{background:#FAFAF9}
     <div style="max-width:820px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px">
       <h3 data-reveal="" style="margin:0;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,3vw,30px);letter-spacing:-.02em">Questions clients ask</h3>
       <div data-reveal="" data-delay="80" style="display:flex;flex-direction:column;border-top:1px solid #E5E5E5">
+        <details class="lsd-faq"><summary>How can I confirm an advocate’s enrolment?<span class="plus">+</span></summary><p>Ask for the enrolment number, year and State Bar Council. Compare the name and number with the council’s roll or contact the council directly. A photo ID helps check identity. It cannot establish current enrolment or the right to practise.</p></details>
+        <details class="lsd-faq"><summary>How do I correct a profile?<span class="plus">+</span></summary><p>Use the <a href="/data-rights">data rights page</a> to request a correction or removal. Avoid sending case records or identity documents in a public message.</p></details>
         <details class="lsd-faq"><summary>Is it free for me?<span class="plus">+</span></summary><p>Yes. Searching, comparing and sending a contact request cost nothing and need no account. You agree fees directly with the advocate.</p></details>
         <details class="lsd-faq"><summary>Do you tell me who the “best” advocate is?<span class="plus">+</span></summary><p>No. Bar Council rules do not allow advocates to be ranked or advertised, and the right advocate depends on your matter. We show verified facts and let you compare, and results are always listed alphabetically.</p></details>
         <details class="lsd-faq"><summary>How do I know an advocate is real?<span class="plus">+</span></summary><p>Look for the blue tick. It means the advocate uploaded their enrolment certificate and photo ID and our system read them and matched the name, enrolment number, State Bar Council and year to the profile. It is not a check against the Bar Council roll, so you can still ask to see the certificate and confirm the number with the State Bar Council. Only profiles whose documents passed the check are listed.</p></details>
@@ -316,9 +364,11 @@ table tbody tr:hover{background:#FAFAF9}
 
   <section style="max-width:1240px;margin:0 auto;padding:48px 24px;display:flex;flex-direction:column;gap:20px">
     <h2 data-reveal="" style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:30px;margin:0;letter-spacing:-.02em">Browse by location or court</h2>
+    <p style="margin:0;line-height:1.6">Start with a State Bar Council region, then narrow the search by city or district. A council can cover several states. The enrolment region may differ from where an advocate practises. Coverage varies.</p>
     <div data-reveal="" data-delay="120" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
       <div>
-        <div style="font-size:12px;color:#5E5E5E;font-weight:600;margin-bottom:12px">States &amp; UTs</div>
+        <div style="font-size:12px;color:#5E5E5E;font-weight:600;margin-bottom:12px">Council regions with listings</div>
+        {{ regionNote }}
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <sc-for list="{{ states }}" as="st" hint-placeholder-count="12">
             <button onClick="{{ st.go }}" style="white-space:nowrap;height:36px;padding:0 14px;border:1px solid #E5E5E5;background:#FFFFFF;border-radius:18px;font-size:14px;color:#363636" style-hover="border-color:#0A0A0A;color:#0A0A0A">{{ st.name }}</button>
@@ -327,6 +377,7 @@ table tbody tr:hover{background:#FAFAF9}
       </div>
       <div>
         <div style="font-size:12px;color:#5E5E5E;font-weight:600;margin-bottom:12px">Courts</div>
+        {{ courtPicker }}
         <div style="display:flex;flex-direction:column">
           <sc-for list="{{ courts }}" as="c" hint-placeholder-count="5">
             <button onClick="{{ c.go }}" style="text-align:left;border:0;border-top:1px solid #E5E5E5;background:none;padding:12px 0;font-size:15px;color:#0A0A0A;transition:padding .25s;display:flex;justify-content:space-between" style-hover="padding-left:6px"><span>{{ c.name }}</span><span style="color:#0A0A0A">→</span></button>
@@ -340,7 +391,7 @@ table tbody tr:hover{background:#FAFAF9}
     <div data-reveal="" style="max-width:1240px;margin:0 auto;padding:64px clamp(20px,4vw,24px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px">
       <div style="display:flex;flex-direction:column;gap:12px">
         <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:28px;margin:0">How profiles are verified</h2>
-        <p style="margin:0;color:#5E5E5E">Anyone can list a profile. The blue tick appears only after the advocate's enrolment documents are verified.</p>
+        <p style="margin:0;color:#5E5E5E">Profiles appear after payment and successful document checks. <a href="/guide/find-an-advocate-in-india" style="text-decoration:underline">How to check an advocate’s enrolment</a></p>
       </div>
       <sc-for list="{{ howSteps }}" as="h" hint-placeholder-count="3">
         <div data-reveal="" data-delay="{{ h.delay }}" class="lsd-card" style="display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #E5E5E5;border-radius:16px;padding:22px">
@@ -359,7 +410,7 @@ table tbody tr:hover{background:#FAFAF9}
     <div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(20px,4vw,24px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center">
       <div data-reveal="" style="display:flex;flex-direction:column;gap:20px;min-width:0">
         <div style="font-size:12px;color:#C9C9C9;font-weight:600;letter-spacing:.04em;text-transform:uppercase">For advocates · Lifetime directory profile</div>
-        <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,52px);line-height:1.06;margin:0;letter-spacing:-.03em;text-wrap:balance">Get found by clients who are looking for an advocate right now.</h2>
+        <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,52px);line-height:1.06;margin:0;letter-spacing:-.03em;text-wrap:balance">Create an advocate directory profile.</h2>
         <p style="margin:0;font-size:17px;color:#C9C9C9;max-width:560px;text-wrap:pretty">Create your verified profile with your photo, courts and practice areas. Clients search by city, court and matter type, and send a contact request straight to you.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
           <button onClick="{{ goRegister }}" class="lsd-cta ls-press" style="height:54px;padding:0 28px;background:#fff;color:#0A0A0A;border:0;border-radius:12px;font-size:16px;font-weight:700" style-hover="background:#E5E5E5">Create my profile · ₹49</button>
@@ -378,7 +429,7 @@ table tbody tr:hover{background:#FAFAF9}
             <li style="display:flex;gap:10px"><span style="color:#4ADE80">✓</span>Account and profile creation included</li>
             <li style="display:flex;gap:10px"><span style="color:#4ADE80">✓</span>Your photo, courts, languages and practice areas</li>
             <li style="display:flex;gap:10px"><span style="color:#4ADE80">✓</span>Contact requests delivered to your dashboard</li>
-            <li style="display:flex;gap:10px"><span style="color:#4ADE80">✓</span>No renewal. No monthly fee. No pay-per-lead</li>
+            <li style="display:flex;gap:10px"><span style="color:#4ADE80">✓</span>No renewal or monthly fee</li>
             <li style="display:flex;gap:10px"><span style="color:#4ADE80">✓</span>Edit your profile and photo any time</li>
           </ul>
           <button onClick="{{ goRegister }}" class="lsd-cta ls-press" style="height:52px;background:#fff;color:#0A0A0A;border:0;border-radius:12px;font-size:16px;font-weight:700" style-hover="background:#E5E5E5">Start now</button>
@@ -395,23 +446,23 @@ table tbody tr:hover{background:#FAFAF9}
   <section style="max-width:1240px;margin:0 auto;padding:84px clamp(20px,4vw,24px) 24px;display:flex;flex-direction:column;gap:36px">
     <div data-reveal="" style="max-width:700px;display:flex;flex-direction:column;gap:12px">
       <div style="font-size:12px;color:#5E5E5E;font-weight:600;letter-spacing:.04em;text-transform:uppercase">What you get</div>
-      <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0;letter-spacing:-.025em;text-wrap:balance">Everything an advocate needs to be discovered online, for ₹49.</h2>
+      <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0;letter-spacing:-.025em;text-wrap:balance">What appears on a profile?</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
       <div data-reveal="" data-delay="0" class="lsd-card" style="border:1px solid #E5E5E5;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <div style="width:46px;height:46px;border-radius:12px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-        <div style="font-weight:600;font-size:18px">More leads, straight to you</div>
-        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Clients searching your city, court or practice area find your profile and send a contact request. Each request lands in your own lead inbox with their name, number and matter.</div>
+        <div style="font-weight:600;font-size:18px">Contact request inbox</div>
+        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Review incoming requests in your dashboard. Treat personal details and information about a matter as confidential.</div>
       </div>
       <div data-reveal="" data-delay="80" class="lsd-card" style="border:1px solid #E5E5E5;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <div style="width:46px;height:46px;border-radius:12px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
-        <div style="font-weight:600;font-size:18px">Reach more clients</div>
-        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Your profile is visible all day, every day, to people who have not met you yet. Add every court you appear in and every language you speak so the right clients can find you.</div>
+        <div style="font-weight:600;font-size:18px">Practice information</div>
+        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">List the courts where you practise and the languages you use. Choose practice areas that accurately describe your work.</div>
       </div>
       <div data-reveal="" data-delay="160" class="lsd-card" style="border:1px solid #E5E5E5;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <div style="width:46px;height:46px;border-radius:12px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div style="font-weight:600;font-size:18px">A verified badge clients trust</div>
-        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Upload your enrolment certificate and photo ID. Our system reads them and, when the name, enrolment number, council and year match your profile, adds the blue tick. Your profile is visible even before that.</div>
+        <div style="font-weight:600;font-size:18px">Document checks</div>
+        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Upload your enrolment certificate and photo ID. Our system reads them and, when the name, enrolment number, council and year match your profile, adds the blue tick. Publication requires payment and successful verification.</div>
       </div>
       <div data-reveal="" data-delay="0" class="lsd-card" style="border:1px solid #E5E5E5;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <div style="width:46px;height:46px;border-radius:12px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="10" r="2.5"/><path d="m21 16-4.5-4.5L8 20"/></svg></div>
@@ -425,11 +476,11 @@ table tbody tr:hover{background:#FAFAF9}
       </div>
       <div data-reveal="" data-delay="160" class="lsd-card" style="border:1px solid #E5E5E5;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <div style="width:46px;height:46px;border-radius:12px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></div>
-        <div style="font-weight:600;font-size:18px">Grow your practice</div>
-        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Every new client is income you did not have before. You keep 100% of your fees: Legal Staff never takes a share, a commission or a referral cut.</div>
+        <div style="font-weight:600;font-size:18px">Keep information current</div>
+        <div style="font-size:14.5px;color:#5E5E5E;text-wrap:pretty">Review your profile when your practice changes. Update your city, courts and languages so visitors see current information.</div>
       </div>
     </div>
-    <div data-reveal="" style="font-size:13px;color:#5E5E5E;text-wrap:pretty;max-width:760px">We cannot promise a number of enquiries: they depend on your city, courts and practice area. We only promise a verified, well-presented profile and a direct line from the client to you.</div>
+    <div data-reveal="" style="font-size:13px;color:#5E5E5E;text-wrap:pretty;max-width:760px">A listing does not guarantee enquiries, clients or income.</div>
   </section>
 
   <section style="background:#F5F5F4;margin-top:48px">
@@ -450,20 +501,15 @@ table tbody tr:hover{background:#FAFAF9}
   <section style="max-width:1100px;margin:0 auto;padding:84px clamp(20px,4vw,24px) 24px;display:flex;flex-direction:column;gap:32px">
     <div data-reveal="" style="max-width:700px;display:flex;flex-direction:column;gap:10px">
       <div style="font-size:12px;color:#5E5E5E;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Why Legal Staff Directory</div>
-      <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0;letter-spacing:-.025em;text-wrap:balance">Built only for lawyers, and priced so every advocate can be listed.</h2>
+      <h2 style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0;letter-spacing:-.025em;text-wrap:balance">What does registration include?</h2>
     </div>
     <div data-reveal="" data-delay="100" style="border:1px solid #E5E5E5;border-radius:16px;overflow:hidden;overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px">
-        <thead><tr style="background:#0A0A0A;color:#fff;text-align:left"><th style="padding:16px 20px;font-weight:600"> </th><th style="padding:16px 20px;font-weight:700">Legal Staff Directory</th><th style="padding:16px 20px;font-weight:500;color:#C9C9C9">Typical listing sites</th></tr></thead>
+      <table style="width:100%;border-collapse:collapse;text-align:left;font-size:15px">
+        <thead><tr style="background:#0A0A0A;color:white"><th scope="col" style="padding:16px">Registration</th><th scope="col" style="padding:16px">Legal Staff Directory</th></tr></thead>
         <tbody>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Cost to list</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">₹49, once</td><td style="padding:15px 20px;color:#5E5E5E">Packages, often yearly</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Validity</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">Lifetime</td><td style="padding:15px 20px;color:#5E5E5E">Renew to stay listed</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Built for</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">Advocates only</td><td style="padding:15px 20px;color:#5E5E5E">Every kind of business mixed together</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">\1Yes: documents read and matched</td><td style="padding:15px 20px;color:#5E5E5E">Varies</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Fee per lead or commission</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">None</td><td style="padding:15px 20px;color:#5E5E5E">Often charged</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Who ranks first</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">Nobody: listed A to Z</td><td style="padding:15px 20px;color:#5E5E5E">Sponsored placement is common</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Search by court and practice area</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">Yes</td><td style="padding:15px 20px;color:#5E5E5E">Usually by category only</td></tr>
-          <tr style="border-top:1px solid #E5E5E5"><td style="padding:15px 20px;color:#5E5E5E">Your photo on the profile</td><td style="padding:15px 20px;font-weight:700;background:#FAFAF9">Yes</td><td style="padding:15px 20px;color:#5E5E5E">Yes</td></tr>
+          <tr><th scope="row" style="padding:16px">Fee</th><td style="padding:16px">₹49 once for a lifetime listing, subject to the <a href="/terms">terms</a>. No annual renewal fee.</td></tr>
+          <tr><th scope="row" style="padding:16px">Publication</th><td style="padding:16px">Payment and successful document checks are required. See the <a href="/refund-policy">refund policy</a> if a check fails.</td></tr>
+          <tr><th scope="row" style="padding:16px">Visibility</th><td style="padding:16px">Alphabetical results. Registration does not guarantee enquiries or cases.</td></tr>
         </tbody>
       </table>
     </div>
@@ -473,9 +519,9 @@ table tbody tr:hover{background:#FAFAF9}
   <section style="max-width:820px;margin:0 auto;padding:72px clamp(20px,4vw,24px) 24px;display:flex;flex-direction:column;gap:24px">
     <h2 data-reveal="" style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(26px,3.2vw,34px);margin:0;letter-spacing:-.02em">Questions advocates ask</h2>
     <div data-reveal="" data-delay="80" style="display:flex;flex-direction:column;border-top:1px solid #E5E5E5">
-      <details class="lsd-faq"><summary>Is ₹49 really the only payment?<span class="plus">+</span></summary><p>Yes. ₹49 is charged once when you create your profile. There is no renewal, no monthly fee and no charge per lead.</p></details>
+      <details class="lsd-faq"><summary>Is ₹49 really the only payment?<span class="plus">+</span></summary><p>Yes. ₹49 is charged once when you create your profile. There is no annual renewal or monthly subscription. Your listing lasts while your enrolment is valid and the directory operates.</p></details>
       <details class="lsd-faq"><summary>What does “lifetime” mean?<span class="plus">+</span></summary><p>Your profile stays listed for as long as your enrolment is valid and the Legal Staff Directory is in operation. If a profile is found to be inaccurate or the enrolment lapses, it can be suspended.</p></details>
-      <details class="lsd-faq"><summary>How do I get leads?<span class="plus">+</span></summary><p>Clients search by city, court and practice area, open your profile and send a contact request with their matter. You see every request in your dashboard and decide whether to reply. Legal Staff does not assign matters or take any part of your fees.</p></details>
+      <details class="lsd-faq"><summary>Where can I review contact requests?<span class="plus">+</span></summary><p>Clients search by city, court and practice area, open your profile and send a contact request with their matter. You see every request in your dashboard and decide whether to reply. Legal Staff does not assign matters or take any part of your fees.</p></details>
       <details class="lsd-faq"><summary>Does paying ₹49 rank me higher?<span class="plus">+</span></summary><p>No. Every advocate pays the same ₹49 and results are listed alphabetically. The fee covers your listing, not a better position.</p></details>
       <details class="lsd-faq"><summary>What do I need to apply?<span class="plus">+</span></summary><p>A Google account, your enrolment number and State Bar Council, your enrolment certificate, a government photo ID and, if you like, a profile photo. It takes about five minutes.</p></details>
       <details class="lsd-faq"><summary>What if my documents cannot be verified?<span class="plus">+</span></summary><p>Your profile stays unlisted until your documents match. We tell you exactly what did not match or was unclear, and you can upload clearer documents and we check again automatically. See our <a href="/refund-policy">refund policy</a> for the fee.</p></details>
@@ -709,11 +755,11 @@ table tbody tr:hover{background:#FAFAF9}
 
 <footer style="background:#0A0A0A;color:#fff">
   <div style="max-width:1240px;margin:0 auto;padding:32px 24px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;font-size:13px;color:#A3A3A3">
-    <div style="max-width:640px;display:flex;flex-direction:column;gap:14px"><img src="assets/ls-logo-white.png" alt="Legal Staff" style="height:84px;width:auto;align-self:flex-start"><div style="text-wrap:pretty">Legal Staff Directory shows verified, factual professional information so the public can find advocates themselves. It does not rank, rate or promote advocates: every listing is shown alphabetically, and the one-time listing fee never buys a better position.</div></div>
+    <div style="max-width:640px;display:flex;flex-direction:column;gap:14px"><img loading="lazy" decoding="async" src="assets/ls-logo-white.png" alt="Legal Staff" style="height:84px;width:auto;align-self:flex-start"><div style="text-wrap:pretty">Legal Staff Directory shows verified, factual professional information so the public can find advocates themselves. It does not rank, rate or promote advocates: every listing is shown alphabetically, and the one-time listing fee never buys a better position.</div></div>
     <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/privacy" style="color:#A3A3A3">Privacy</a><a href="/cookies" style="color:#A3A3A3">Cookies</a><a href="/terms" style="color:#A3A3A3">Terms</a><a href="/data-rights" style="color:#A3A3A3">Your data rights</a><a href="#report" onClick="{{ openReport }}" style="color:#A3A3A3">Report a profile</a><a href="index.html" style="color:#A3A3A3">Practice software</a><a href="app.html" style="color:#A3A3A3">Software sign in</a></div>
   </div>
   <div style="max-width:1240px;margin:0 auto;padding:0 24px 32px">
-    <a href="https://udyamregistration.gov.in/Udyam_Verify.aspx" target="_blank" rel="noopener noreferrer" aria-label="Verified MSME: Udyam registration UDYAM-BR-26-0259961, verify on the Government of India Udyam portal" style="display:inline-flex;align-items:center;gap:14px;border:1px solid #4A4A4A;border-radius:12px;padding:12px 18px;color:#fff;text-decoration:none">
+    <a href="https://udyamregistration.gov.in/Udyam_Verify.aspx" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:14px;border:1px solid #4A4A4A;border-radius:12px;padding:12px 18px;color:#fff;text-decoration:none">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>
       <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;color:#A3A3A3"><b style="font-size:14px;color:#fff">Verified MSME · Government of India</b><span>Udyam Registration No. UDYAM-BR-26-0259961 · Micro Enterprise · Verify on udyamregistration.gov.in</span></span>
     </a>
@@ -922,6 +968,7 @@ class Component extends DCLogic {
   loadRazorpay() { return window.Razorpay ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://checkout.razorpay.com/v1/checkout.js'; sc.onload = res; sc.onerror = () => rej(new Error('Could not load Razorpay checkout. Check your connection and try again.')); document.head.appendChild(sc); }); }
   async payRazorpay(id) {
     if (!this.sb()) return;
+    this.metric('payment_initiated');
     this.stopPay(); this._rzDone = false;
     this.setState({ pay: { phase: 'creating', id } });
     const fail = msg => { if (this.state.screen === 'pay') this.setState({ pay: { phase: 'error', id, msg } }); };
@@ -1167,12 +1214,12 @@ class Component extends DCLogic {
   splitList(v) { return (Array.isArray(v) ? v.join(',') : String(v || '')).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean); }
   /* only paid profiles whose documents have been verified are listed */
   people() {
-    const S = this.state, councilState = {}; this.COUNCILS.forEach(([st, c]) => councilState[c] = st);
-    const src = this.sb() ? S.profiles : S.apps.filter(a => a.status === 'verified' && a.id != null);
+    const S = this.state, remote = !!this.sb(), year = new Date().getFullYear(), councilState = {}; this.COUNCILS.forEach(([st, c]) => councilState[c] = st);
+    const src = remote ? S.profiles : S.apps.filter(a => a.status === 'verified' && a.id != null);
     const own = src.map(a => {
-      const d = (this.sb() ? a.details : S.mine[a.id]) || {}, nm = String(a.name || 'Advocate');
+      const d = (remote ? a.details : S.mine[a.id]) || {}, nm = String(a.name || 'Advocate');
       const parts = nm.split(/\s+/).filter(Boolean);
-      return { id: String(a.id), own: !!S.mine[a.id], sortKey: (parts[parts.length - 1] || nm) + ' ' + nm, ini: ((parts[0] || 'A')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name: nm, photo: a.photo || (S.photos && S.photos[String(a.id)]) || '', verified: this.sb() ? !!a.verified : true, years: Math.max(0, new Date().getFullYear() - (+a.year || new Date().getFullYear())), stat: S.stats[String(a.id)] || null, rev: S.revSum[String(a.id)] || null,
+      return { id: String(a.id), own: !!S.mine[a.id], sortKey: (parts[parts.length - 1] || nm) + ' ' + nm, ini: ((parts[0] || 'A')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name: nm, photo: a.photo || (S.photos && S.photos[String(a.id)]) || '', verified: remote ? !!a.verified : true, years: Math.max(0, year - (+a.year || year)), stat: S.stats[String(a.id)] || null, rev: S.revSum[String(a.id)] || null,
         state: councilState[a.council] || 'Other', city: a.city || d.city || '', district: d.district || '', enr: String(a.enr || ''), council: String(a.council || ''), year: String(a.year || ''),
         areas: Array.isArray(d.areas) ? d.areas : this.splitList(d.areas), courts: this.splitList(d.courts), langs: this.splitList(d.langs), quals: d.quals || '—', chamber: d.chamber || '—', verifiedOn: '' };
     });
@@ -1186,11 +1233,11 @@ class Component extends DCLogic {
   }
   yearBand(p) { const n = new Date().getFullYear() - (+p.year || 0); return n < 5 ? '0–5' : (n < 10 ? '5–10' : '10+'); }
   /* everything matching the search criteria, before the sidebar filters */
-  baseSet() {
+  baseSet(people = this.people()) {
     const S = this.state, eg = {}; this.AREAS.forEach(([n, e]) => eg[n] = e);
     const [st, city] = S.loc.split('|');
     const toks = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-    return this.people().filter(p => {
+    return people.filter(p => {
       if (st && p.state !== st) return false;
       if (city && p.city !== city) return false;
       if (S.area && p.areas.indexOf(S.area) < 0) return false;
@@ -1219,7 +1266,18 @@ class Component extends DCLogic {
     if (!(opts && opts.keepScroll)) window.scrollTo(0, 0);
   }
   go(screen) { this.nav({ screen }); }
-  search(patch) { this.nav({ screen: 'results', page: 1, fDistrict: [], fCourt: [], fLang: [], fYears: [], fVer: [], ...patch }); }
+  // No identifiers, filter values, URL, matter text or storage. Disabled until explicit analytics opt-in.
+  metric(event) {
+    if (window.lsDirectoryAnalyticsConsent !== true || navigator.globalPrivacyControl) return;
+    try { window.dispatchEvent(new CustomEvent('ls-directory-event', { detail: event })); } catch {}
+  }
+  search(patch) {
+    const criteria = { ...this.state, ...patch };
+    this.metric('search');
+    if (criteria.loc || criteria.district) this.metric('location_search');
+    if (criteria.area) this.metric('practice_search');
+    if (criteria.court) this.metric('court_search');
+    this.nav({ screen: 'results', page: 1, fDistrict: [], fCourt: [], fLang: [], fYears: [], fVer: [], ...patch }); }
   searchAll() { this.search({ q: '', loc: '', district: '', area: '', court: '' }); }
   /* The shareable page /advocate/:id (server-rendered, with the right link preview); unchecked profiles are marked noindex there. */
   async copyLink(id) {
@@ -1228,12 +1286,13 @@ class Component extends DCLogic {
     this.setState({ linkMsg: done ? 'Link copied' : url });
     setTimeout(() => this.setState({ linkMsg: '' }), done ? 2200 : 9000);
   }
-  openProfile(id) { this.nav({ screen: 'profile', profileId: id, cf: this.blankContact(), cfErr: {}, reviews: [] }); this.loadReviews(id); }
+  openProfile(id) { this.metric('profile_view'); this.nav({ screen: 'profile', profileId: id, cf: this.blankContact(), cfErr: {}, reviews: [] }); this.loadReviews(id); }
   startApply() {
     try { window.LSEmailAttribution && window.LSEmailAttribution.registrationStarted(); } catch (e) {}
     const S = this.state, ex = this.sb() && S.user ? S.apps.find(a => a.status !== 'rejected') || null : null;
     if (ex) { this.nav({ screen: 'status', viewId: ex.id }); return; }
     const app = this.blankApp(); if (S.user) { app.name = S.user.name || ''; app.email = S.user.email || ''; }
+    this.metric('registration_started');
     this.nav({ screen: 'register', step: 0, app, appErr: {}, editingId: null });
   }
   toLanding(id) {
@@ -1258,7 +1317,53 @@ class Component extends DCLogic {
     window.scrollTo(0, 0);
   }
 
+  // Stable React ref so typing in search never restarts the background video.
+  attachHero = video => {
+    this.releaseHero?.();
+    this.releaseHero = null;
+    if (!video || !window.IntersectionObserver) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = navigator.connection;
+    let visible = false, active = true;
+    const sync = () => {
+      if (!active) return;
+      if (motion.matches || connection?.saveData) {
+        video.pause();
+        if (video.hasAttribute('src')) {
+          video.removeAttribute('src');
+          video.load();
+        }
+        return;
+      }
+      if (!visible || document.hidden || document.readyState !== 'complete') {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = 'assets/directory-hero.mp4';
+      video.muted = true;
+      video.play()?.catch(() => {}); // Retain the poster when autoplay is blocked.
+    };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    window.addEventListener('load', sync);
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener?.('change', sync);
+    connection?.addEventListener?.('change', sync);
+    this.releaseHero = () => {
+      active = false;
+      observer.disconnect();
+      window.removeEventListener('load', sync);
+      document.removeEventListener('visibilitychange', sync);
+      motion.removeEventListener?.('change', sync);
+      connection?.removeEventListener?.('change', sync);
+      video.pause();
+    };
+  };
   componentDidMount() {
+    this.metric('directory_view');
     this.onPop = () => this.fromHash();
     this.onStore = () => this.loadStore();
     this.onKey = e => { if (e.key === 'Escape' && this.state.modal) this.setState({ modal: null }); };
@@ -1279,7 +1384,11 @@ class Component extends DCLogic {
     setTimeout(() => { if (window.location.hash) this.fromHash(); this.reveal(); }, 30);
   }
   componentDidUpdate() {
-    clearTimeout(this._rt); this._rt = setTimeout(() => this.reveal(), 0);
+    // The landing sections are static while a visitor types in the search controls.
+    if (this.state.screen !== this._revealScreen) {
+      this._revealScreen = this.state.screen;
+      clearTimeout(this._rt); this._rt = setTimeout(() => this.reveal(), 0);
+    }
     try { document.documentElement.style.overflow = this.state.modal ? 'hidden' : ''; } catch (e) {}
   }
   componentWillUnmount() {
@@ -1409,6 +1518,7 @@ class Component extends DCLogic {
         if (r.error && String(r.error.code) === '23505') return /pkey/i.test(String(r.error.message) + String(r.error.details || '')) ? fail('Something went wrong while saving. Please press submit again.') : this.setState({ busy: '', step: 1, appErr: { enr: 'An application with this enrolment number already exists.' } });
         if (r.error) return fail('Your application could not be submitted (' + this.errText(r.error) + ').' + keep);
       }
+      if (!S.editingId) this.metric('application_submitted');
       this._files = {};
       this.setState({ busy: 'verify' });
       if (up.docs.cert && up.docs.id && up.docs.cert.path && up.docs.id.path) await this.fnCall('directory-verify', { application_id: id }, 60000);   // reads the documents; the result shows on the status page
@@ -1578,7 +1688,7 @@ class Component extends DCLogic {
         sect('Factual listings only', 'Profiles show information declared by the advocate. A blue tick means the advocate\'s enrolment certificate and photo ID were read automatically and matched the profile; it is not a check against the Bar Council roll. In keeping with Bar Council of India rules, there are no rankings, ratings, testimonials or claims of results, and results are always listed alphabetically.', 1),
         sect('No recommendation', 'A listing is not an advertisement, solicitation or recommendation. Legal Staff does not assign matters, give legal advice or take any share of fees.', 2),
         sect('For advocates', 'You must hold a valid enrolment with a State Bar Council and keep your details accurate. Documents you upload must be genuine: a profile with false or altered documents is removed. Profiles can be suspended if details are inaccurate or enrolment lapses.', 3),
-        sect('Listing fee', 'A one-time fee of ₹49 pays for your directory listing for as long as your enrolment is valid and the directory operates (a lifetime listing). It is not a subscription and there is no per-lead fee or commission. It buys a listing, never a better position: every advocate is listed alphabetically. Refunds follow the refund policy.', 31),
+        sect('Listing fee', 'A one-time fee of ₹49 pays for your directory listing for as long as your enrolment is valid and the directory operates (a lifetime listing). There is no recurring subscription. It buys a listing, never a better position: every advocate is listed alphabetically. Refunds follow the refund policy.', 31),
         sect('For the public', 'Any engagement is directly between you and the advocate. Do not share confidential documents in a contact request.', 4),
         sect('Separate from the software', 'A directory profile does not include the Legal Staff practice software, which needs its own paid subscription.', 5)];
     }
@@ -1615,17 +1725,30 @@ class Component extends DCLogic {
     const areaIcon = name => h('span', { className: 'lsd-ico', 'aria-hidden': true }, iconSvg(ICONS[name] || ICONS['Civil']));
     const stepIcon = ds => h('span', { className: 'lsd-ico', style: { background: '#0A0A0A', color: '#fff' }, 'aria-hidden': true }, iconSvg(ds));
     const all = this.people();
-    const uniq = arr => arr.filter((v, i) => v && arr.indexOf(v) === i);
+    const uniq = arr => [...new Set(arr.filter(Boolean))];
     const fmtDate = iso => { try { const d = new Date(iso); if (isNaN(d)) return ''; return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }); } catch (e) { return ''; } };
 
     /* ----- search controls ----- */
     const bare = { border: 0, background: 'transparent', outline: 'none', fontSize: 15, color: '#0A0A0A', padding: '2px 0', width: '100%', minWidth: 0 };
-    const states = uniq(all.map(p => p.state));
-    const locOpts = [['', 'Any state or city']];
-    uniq(this.COUNCILS.map(c => c[0]).concat(states)).forEach(st => { const cities = uniq(all.filter(p => p.state === st).map(p => p.city)); locOpts.push([st, cities.length ? st + ' · All cities' : st]); cities.forEach(c => locOpts.push([st + '|' + c, st + ' · ' + c])); });
+    // Group cities once instead of scanning every listing once per council.
     const [locState, locCity] = S.loc.split('|');
-    const inLoc = all.filter(p => (!locState || p.state === locState) && (!locCity || p.city === locCity));
-    const distOpts = locState ? uniq(inLoc.map(p => p.district)).sort() : [];
+    const cities = new Map(), courts = new Set(), districts = new Set();
+    for (const p of all) {
+      if (!cities.has(p.state)) cities.set(p.state, new Set());
+      if (p.city) cities.get(p.state).add(p.city);
+      for (const court of p.courts) if (court) courts.add(court);
+      if (locState && locState === p.state && (!locCity || locCity === p.city) && p.district)
+        districts.add(p.district);
+    }
+    const states = [...cities.keys()].sort();
+    const courtNames = [...courts].sort();
+    const distOpts = [...districts].sort();
+    const locOpts = [['', 'Any state or city']];
+    for (const st of uniq(this.COUNCILS.map(c => c[0]).concat(states))) {
+      const names = cities.get(st);
+      locOpts.push([st, names?.size ? st + ' · All cities' : st]);
+      if (names) for (const c of [...names].sort()) locOpts.push([st + '|' + c, st + ' · ' + c]);
+    }
     const sel = (id, label, value, opts, onChange, style, disabled) => h('select', { id, 'aria-label': label, value, disabled: !!disabled, onChange: e => onChange(e.target.value), style }, opts.map(o => h('option', { key: o[0], value: o[0] }, o[1])));
     const areaOpts = [['', 'Any practice area']].concat(this.AREAS.map(([n]) => [n, n]));
     const live = S.screen === 'results';
@@ -1635,10 +1758,15 @@ class Component extends DCLogic {
     const doSearch = () => this.search({ fDistrict: S.district ? [S.district] : [] });
 
     /* ----- results ----- */
-    const base = this.baseSet(), list = this.filtered(base);
+    // Resolve a missing profile before deciding whether results will be visible.
+    const P = (s.profile && all.find(p => p.id === S.profileId)) || { id: '', photo: '', ini: '', name: '', state: '', city: '', district: '', enr: '', council: '', year: '', areas: [], courts: [], langs: [], quals: '', chamber: '', verifiedOn: '' };
+    if (!P.id && s.profile) { s.profile = false; s.results = true; }
+    if (s.profile) this.wantPhotos([P.id]);
+    const base = s.results ? this.baseSet(all) : [];
+    const list = s.results ? this.filtered(base) : [];
     const pages = Math.max(1, Math.ceil(list.length / this.PAGE)), page = Math.min(S.page, pages);
     const pageRows = list.slice((page - 1) * this.PAGE, page * this.PAGE);
-    this.wantPhotos(pageRows.map(p => p.id));
+    if (pageRows.length) this.wantPhotos(pageRows.map(p => p.id));
     const toggle = (key, v) => () => { const cur = this.state[key]; this.setState({ [key]: cur.indexOf(v) >= 0 ? cur.filter(x => x !== v) : cur.concat(v), page: 1 }); };
     const facet = (title, key, valuesOf, order) => {
       const counts = {}; base.forEach(p => uniq(valuesOf(p)).forEach(v => counts[v] = (counts[v] || 0) + 1));
@@ -1649,7 +1777,7 @@ class Component extends DCLogic {
       return { title, opts: opts.map(o => ({ label: o, n: counts[o] || 0, on: S[key].indexOf(o) >= 0, toggle: toggle(key, o) })),
         more: total > 7 ? h('button', { type: 'button', 'aria-expanded': open, onClick: () => this.setState({ more: { ...this.state.more, [key]: !open } }), style: { border: 0, background: 'none', padding: 0, fontSize: 13, color: '#5E5E5E', textDecoration: 'underline', textUnderlineOffset: 2, alignSelf: 'flex-start' } }, open ? 'Show fewer' : 'Show all ' + total) : null };
     };
-    const filters = [facet('District', 'fDistrict', p => [p.district]), facet('Court', 'fCourt', p => p.courts), facet('Language', 'fLang', p => p.langs), facet('Verification', 'fVer', p => [p.verified ? 'Documents verified' : 'Not verified yet']), facet('Years since enrolment', 'fYears', p => [this.yearBand(p)], ['0–5', '5–10', '10+'])].filter(f => f.opts.length);
+    const filters = !s.results ? [] : [facet('District', 'fDistrict', p => [p.district]), facet('Court', 'fCourt', p => p.courts), facet('Language', 'fLang', p => p.langs), facet('Verification', 'fVer', p => [p.verified ? 'Documents verified' : 'Not verified yet']), facet('Years since enrolment', 'fYears', p => [this.yearBand(p)], ['0–5', '5–10', '10+'])].filter(f => f.opts.length);
     const nFilters = S.fDistrict.length + S.fCourt.length + S.fLang.length + S.fYears.length + S.fVer.length;
     const anyCriteria = !!(S.q || S.loc || S.area || S.court || nFilters);
     const summary = [locState ? (locCity ? locState + ' · ' + locCity : locState) : 'All India', S.area || 'All practice areas', S.court, S.q ? '“' + S.q + '”' : ''].filter(Boolean).join(' · ');
@@ -1688,9 +1816,6 @@ class Component extends DCLogic {
       h('button', { type: 'button', onClick: clearAll, style: { marginTop: 6, height: 40, padding: '0 16px', border: '1px solid #0A0A0A', background: '#FFFFFF', borderRadius: 8, fontSize: 14, color: '#0A0A0A' } }, 'Clear search and filters'));
 
     /* ----- profile ----- */
-    if (S.screen === 'profile' && S.profileId) this.wantPhotos([S.profileId]);
-    const P = all.find(p => p.id === S.profileId) || { id: '', photo: '', ini: '', name: '', state: '', city: '', district: '', enr: '', council: '', year: '', areas: [], courts: [], langs: [], quals: '', chamber: '', verifiedOn: '' };
-    if (!P.id && s.profile) { s.profile = false; s.results = true; }
     const enq = S.enquiries.find(e => e.advocateId === P.id) || null;
     const fieldStyle = (bad, hgt) => ({ height: hgt || 42, width: '100%', border: '1px solid ' + (bad ? '#B42318' : '#E5E5E5'), background: '#FFFFFF', borderRadius: 8, padding: '0 12px', fontSize: 14, color: '#0A0A0A' });
     const setCf = (k, v) => this.setState({ cf: { ...this.state.cf, [k]: v }, cfErr: { ...this.state.cfErr, [k]: undefined } });
@@ -1803,7 +1928,7 @@ class Component extends DCLogic {
         orb({ width: 280, height: 280, background: '#4B4B4B', top: -100, right: -90 }),
         h('div', { style: { position: 'relative', fontSize: 12, color: '#C9C9C9', fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase' } }, 'Lifetime directory profile'),
         h('div', { style: { position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 10 } }, h('span', { style: { fontSize: 68, fontWeight: 700, letterSpacing: '-.05em', lineHeight: .9 } }, '₹49'), h('span', { style: { fontSize: 14, color: '#A3A3A3', paddingBottom: 6 } }, 'one time · for life')),
-        h('ul', { style: { position: 'relative', listStyle: 'none', margin: '6px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 10 } }, ['Verified profile with your photo', 'Clients find you by city, court and practice area', 'Contact requests arrive in your dashboard', 'No renewal, no monthly fee, no per-lead fee'].map(tick))),
+        h('ul', { style: { position: 'relative', listStyle: 'none', margin: '6px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 10 } }, ['Verified profile with your photo', 'Clients find you by city, court and practice area', 'Contact requests arrive in your dashboard', 'No renewal or monthly fee'].map(tick))),
       h('div', { style: { padding: 'clamp(24px,4vw,40px)', display: 'flex', flexDirection: 'column', gap: 16, justifyContent: 'center', background: '#fff' } },
         h('h2', { style: { fontWeight: 600, fontSize: 24, margin: 0, letterSpacing: '-.02em' } }, 'Sign in to get started'),
         h('p', { style: { margin: 0, fontSize: 14.5, color: '#5E5E5E' } }, 'Your Google account becomes your directory account, so there is no password to remember. You will use it to pay, edit your profile and read your contact requests.'),
@@ -1885,7 +2010,7 @@ class Component extends DCLogic {
           h('button', { type: 'button', onClick: () => this.sendReview(P), style: { alignSelf: 'flex-start', height: 40, padding: '0 16px', border: 0, borderRadius: 8, background: '#0A0A0A', color: '#fff', fontSize: 14 } }, 'Submit review'))
           : reviewed ? h('div', { style: { fontSize: 13, color: '#137333' } }, 'Thank you. Your review will appear after moderation.') : null) : null);
 
-    const areaMarquee = [0, 1].map(k => h('div', { key: k, style: { display: 'flex' } }, this.AREAS.map(([n]) => h('span', { key: n, style: { display: 'inline-flex', alignItems: 'center', gap: 20, padding: '0 20px', fontSize: 'clamp(20px,2.4vw,28px)', fontWeight: 600, color: '#6B6B6B', whiteSpace: 'nowrap', letterSpacing: '-.02em' } }, n, h('span', { style: { color: '#3A3A3A', fontSize: 16 } }, '✦')))));
+    const areaMarquee = [0, 1].map(k => h('div', { key: k, style: { display: 'flex' } }, this.AREAS.map(([n]) => h('span', { key: n, style: { display: 'inline-flex', alignItems: 'center', gap: 20, padding: '0 20px', fontSize: 'clamp(20px,2.4vw,28px)', fontWeight: 600, color: '#A3A3A3', whiteSpace: 'nowrap', letterSpacing: '-.02em' } }, n, h('span', { style: { color: '#3A3A3A', fontSize: 16 } }, '✦')))));
 
     let payView = null;
     if (s.pay) {
@@ -1925,7 +2050,7 @@ class Component extends DCLogic {
         h('h1', { style: { position: 'relative', fontWeight: 600, fontSize: 'clamp(26px,3.4vw,36px)', lineHeight: 1.1, margin: 0, letterSpacing: '-.025em' } }, 'Activate your lifetime profile'),
         pa ? h('div', { style: { position: 'relative', display: 'flex', gap: 14, alignItems: 'center', background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.14)', borderRadius: 14, padding: 14 } }, avatar(pa.photo, (pa.name || 'A').trim()[0].toUpperCase(), 54, 20, pa.name), h('div', { style: { minWidth: 0 } }, h('div', { style: { fontWeight: 600, overflowWrap: 'anywhere' } }, pa.name), h('div', { style: { fontSize: 12.5, color: '#C9C9C9' } }, pa.enr + ' · ' + pa.council))) : null,
         h('div', { style: { position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 10 } }, h('span', { style: { fontSize: 60, fontWeight: 700, letterSpacing: '-.05em', lineHeight: .9 } }, '₹49'), h('span', { style: { fontSize: 14, color: '#A3A3A3', paddingBottom: 4 } }, 'one time · valid for life')),
-        h('ul', { style: { position: 'relative', listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 } }, ['Listed in the directory for life', 'No renewal and no per-lead fee', 'Contact requests in your own inbox', 'Change your details and photo any time'].map(tick)));
+        h('ul', { style: { position: 'relative', listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 } }, ['Listed in the directory for life', 'No annual renewal fee', 'Contact requests in your own inbox', 'Change your details and photo any time'].map(tick)));
       payView = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', gap: 20, alignItems: 'stretch' } }, left, right);
     }
 
@@ -2031,16 +2156,15 @@ class Component extends DCLogic {
     const g = 'rgba(255,255,255,.07)';
     const navBtn = on => ({ border: 0, background: 'none', padding: '8px 12px', fontSize: 14, color: on ? '#fff' : '#C9C9C9' });
     const openM = kind => e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ modal: kind, lookup: '', lookupMsg: '', rfDone: null, rfErr: {}, ...(kind === 'report' && S.screen === 'profile' ? { rf: { ...S.rf, profile: P.id } } : {}) }); };
-    const calmV = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
       heroVideo: h('div', { className: 'lh-vid', 'aria-hidden': true },
-        h('video', { muted: true, loop: true, playsInline: true, autoPlay: !calmV, preload: 'metadata', poster: 'assets/directory-hero-poster.jpg', tabIndex: -1, disablePictureInPicture: true,
-          ref: el => { if (el && !el._ls) { el._ls = 1; el.muted = true; if (!calmV) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } } } },
-          h('source', { src: 'assets/directory-hero.mp4', type: 'video/mp4' })),
+        h('video', { ref: this.attachHero, muted: true, loop: true, playsInline: true,
+          preload: 'none', poster: 'assets/directory-hero-poster.jpg', tabIndex: -1, disablePictureInPicture: true }),
         h('div', { className: 'lh-vid-scrim' })),
       heroGrid: h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: `linear-gradient(${g} 1px,transparent 1px),linear-gradient(90deg,${g} 1px,transparent 1px)`, backgroundSize: '64px 64px', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', maskImage: 'radial-gradient(ellipse 70% 80% at 30% 20%,#000,transparent)', animation: 'lsDrift 12s linear infinite' } }),
       s, modal: this.renderModal(), compareBar,
       navStyle: { results: navBtn(s.results || s.profile), home: navBtn(false), register: navBtn(s.register || s.status || s.pay) },
+      skipSearch: () => document.getElementById('dq')?.focus(),
       goHome: () => this.go('home'), goHomeBrowse: () => this.browse(), goAll: () => this.searchAll(), goResults: () => this.nav({ screen: 'results' }),
       goRegister: () => this.startApply(), goStatus: () => this.nav({ screen: 'status', viewId: null }),
       goAdvocates: () => this.toLanding(), goClients: () => this.toLanding('clients'), goLanding: () => this.toLanding(),
@@ -2049,11 +2173,14 @@ class Component extends DCLogic {
       q: S.q, setQ: e => this.setState({ q: e.target.value }), qKey: e => { if (e.key === 'Enter') doSearch(); }, doSearch,
       locSelect: sel('dloc', 'State or city', S.loc, locOpts, setLoc, bare),
       distSelect: sel('ddist', 'District', S.district, [['', !locState ? 'Choose a state first' : (distOpts.length ? 'Any district' : 'No districts listed yet')]].concat(distOpts.map(d => [d, d])), v => this.setState({ district: v }), { ...bare, color: distOpts.length ? '#0A0A0A' : '#8A8A8A' }, !distOpts.length),
+      courtSelect: sel('dcourt', 'Court', S.court, [['', 'Any court'], ...courtNames.map(c => [c, c])], court => this.setState({ court }), bare, !courtNames.length),
       areaSelect: sel('darea', 'Practice area', S.area, areaOpts, setArea, bare),
       areas: this.AREAS.map(([name, eg], i) => ({ icon: areaIcon(name), name, eg, delay: (i % 4) * 60 + Math.floor(i / 4) * 80, go: () => this.search({ q: '', loc: '', district: '', court: '', area: name }) })),
-      states: ['Delhi', 'Maharashtra', 'Karnataka', 'Tamil Nadu', 'Uttar Pradesh', 'West Bengal', 'Telangana', 'Gujarat', 'Rajasthan', 'Kerala', 'Punjab', 'Madhya Pradesh'].map(name => ({ name, go: () => this.search({ q: '', loc: name, district: '', court: '', area: '' }) })),
-      courts: ['Supreme Court of India', 'High Court of Delhi', 'Bombay High Court', 'Madras High Court', 'District Courts', 'Consumer Commissions', 'Debts Recovery Tribunals'].map(name => ({ name, go: () => this.search({ q: '', loc: '', district: '', area: '', court: name }) })),
-      howSteps: [{ n: '1', icon: stepIcon(['M6 3h9l4 4v14H6z', 'M15 3v4h4', 'M9 12h6', 'M9 16h6']), delay: 0, t: 'Advocate applies', d: 'They submit their enrolment number, State Bar Council and supporting documents.' }, { n: '2', icon: stepIcon([ci(11, 11, 7), 'M21 21l-4.3-4.3', 'M8 11l2 2 4-4']), delay: 100, t: 'Documents read', d: 'Our system reads the enrolment certificate and photo ID and matches the name, enrolment number, State Bar Council and year to the profile, usually within a minute.'  }, { n: '3', icon: stepIcon(['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5']), delay: 200, t: 'Blue tick added', d: 'Once everything matches, the profile shows the verified blue tick. Until then it is listed without it.' }],
+      regionNote: states.some(st => st !== 'Other') ? null : h('p', null, S.pState === 'error' ? 'Listings could not load. Please try again later.' : on && S.pState !== 'ready' ? 'Loading listings…' : 'No council regions available yet.'),
+      states: states.filter(name => name !== 'Other').sort().map(name => ({ name, go: () => this.search({ q: '', loc: name, district: '', court: '', area: '' }) })),
+      courtPicker: courtNames.length > 12 ? sel('court-browse', 'Browse all listed courts', '', [['', 'Browse all listed courts'], ...courtNames.map(c => [c, c])], court => { if (court) this.search({ q: '', loc: '', district: '', area: '', court }); }, { ...bare, padding: 12 }) : null,
+      courts: courtNames.slice(0, 12).map(name => ({ name, go: () => this.search({ q: '', loc: '', district: '', area: '', court: name }) })),
+      howSteps: [{ n: '1', icon: stepIcon(['M6 3h9l4 4v14H6z', 'M15 3v4h4', 'M9 12h6', 'M9 16h6']), delay: 0, t: 'Advocate applies', d: 'They submit their enrolment number, State Bar Council and supporting documents.' }, { n: '2', icon: stepIcon([ci(11, 11, 7), 'M21 21l-4.3-4.3', 'M8 11l2 2 4-4']), delay: 100, t: 'Documents read', d: 'Our system reads the enrolment certificate and photo ID and matches the name, enrolment number, State Bar Council and year to the profile, usually within a minute.'  }, { n: '3', icon: stepIcon(['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5']), delay: 200, t: 'Blue tick added', d: 'Once everything matches, the profile shows the verified blue tick. Profiles appear only after payment and successful verification.' }],
       resSummary: summary, resCount: on && S.pState !== 'ready' ? (S.pState === 'error' ? 'Not loaded' : 'Loading') : list.length === 1 ? '1 advocate' : (list.length || 'No') + ' advocates', resToolbar, hasAside: filters.length > 0 || anyCriteria,
       sortSelect: !all.length ? null : sel('rsort', 'Sort order', S.sort, [['az', 'Name A–Z'], ['za', 'Name Z–A'], ['old', 'Most years in practice'], ['new', 'Enrolment year, latest first'], ['resp', 'Replies to requests, most first']].concat(this.reviewsOn() ? [['rated', 'Highest rated']] : []), v => this.setState({ sort: v, page: 1 }), { height: 34, border: '1px solid #E5E5E5', background: '#FFFFFF', borderRadius: 8, padding: '0 8px', fontSize: 13, color: '#0A0A0A' }),
       filters, clearBtn: anyCriteria ? h('button', { type: 'button', onClick: clearAll, style: linkBtn }, 'Clear search and filters') : null,

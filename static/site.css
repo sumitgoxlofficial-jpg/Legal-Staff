@@ -274,6 +274,14 @@ body.modal-open { overflow: hidden; }
 .f-col ul, .f-cities ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .site-footer a { color: #BDBDBD; text-decoration: none; }
 .site-footer a:hover { color: var(--white); }
+.site-footer a.btn-light { color: var(--ink); }
+.site-footer a:focus-visible, .site-header :focus-visible, .hero .crumbs a:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 .f-cities { margin-top: 44px; padding-top: 28px; border-top: 1px solid #1F1F1F; }
 .f-cities ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 24px; }
 .f-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 36px; padding-top: 22px; border-top: 1px solid #1F1F1F; font-size: 13px; }

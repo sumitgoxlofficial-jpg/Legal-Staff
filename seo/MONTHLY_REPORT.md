@@ -1,0 +1,2 @@
+# Monthly review
+Compare consecutive complete 28-day periods. Review search clicks, impressions, position buckets, CTR, indexed shares, actual referring domains, content decay, AI referrals and consented registration conversion. Use only confirmed payments for revenue. Keep unavailable observations blank. Repeat crawl, field vitals, revocation checks and legal review. Update NEXT_ACTIONS with owner and evidence. No current connected data.

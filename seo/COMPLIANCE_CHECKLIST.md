@@ -1,0 +1,9 @@
+# Release gate — awaiting qualified Indian counsel
+The Advocates Act 1961 (sections 35 and 49), Bar Council of India Rules Part VI Chapter II Section IV Rule 36 and its limited website-information proviso require specific review. Solicitation and indirect advertising are material risks. A flat listing charge does not establish an exemption. Have counsel verify the current text, BCI circulars and current status of the Madras High Court order of 3 July 2024 in W.P. 31281/2019 concerning online intermediaries, including any appeals or stays. No legal sign-off is recorded.
+
+- Obtain a written assessment of listing fees, contact routing, reviews, photographs, AI document checking, badges, permitted fields and any required intimation or approval. Review existing claims throughout the site, including government status. Hold lead campaigns and new promotional pages.
+- Confirm applicable commencement dates, rules and obligations under the Digital Personal Data Protection Act 2023 and relevant IT rules. Document purpose, retention, security, processors, rights, grievance contact, withdrawal and deletion. Separate identity, enrolment evidence and current entitlement to practise.
+- Check actual document access policies and the existing interactive directory independently. Search permission controls the SSR route only. Review free-text fields for private information before approval. Never infer permission from payment.
+- Record evidence of consent and field review in a restricted system. Only a trusted operator records dates in directory_search_permissions. Revoke on withdrawal and recheck edited profiles. Purge legacy edge caches and use webmaster removal tools where urgent.
+
+Verify primary texts via [India Code](https://www.indiacode.nic.in/), [BCI](https://www.barcouncilofindia.org/), [High Court](https://www.mhc.tn.gov.in/) and [MeitY](https://www.meity.gov.in/). Current texts and proceedings were not independently retrieved in this environment.

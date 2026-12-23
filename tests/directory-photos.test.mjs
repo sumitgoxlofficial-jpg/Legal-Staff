@@ -23,7 +23,7 @@ const stubSupabase = `window.supabase = { createClient() { const w = window.__ca
     return { data: [], error: null }; } }; } };`;
 
 async function open(mode) {
-  const browser = await chromium.launch(); const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage();
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH }); const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage();
   await ctx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.LS_CONFIG = { supabaseUrl: "https://stub.supabase.test", supabaseKey: "anon-key", googleClientId: "" };' }));
   await ctx.route('**/vendor/supabase.js', r => r.fulfill({ contentType: 'text/javascript', body: stubSupabase }));
   await page.addInitScript(([rows, pic, m]) => { window.__ROWS = rows; window.__PIC = pic; window.__mode = m; }, [ROWS, PIC, mode]);
@@ -32,6 +32,36 @@ async function open(mode) {
 }
 const calls = (page, name) => page.evaluate(n => (window.__calls || []).filter(c => c.name === n), name);
 const imgs = page => page.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.src.startsWith('data:image/png')).length);
+
+await t('listed courts and cities are deduplicated and can be searched together', async () => {
+  const { browser, page } = await open('new');
+  try {
+    await page.goto(base + '/directory');
+    await page.locator('#dcourt option[value="Delhi High Court"]').waitFor({state:'attached'});
+    ok(await page.locator('#dcourt option').count() === 2, 'duplicate courts');
+    ok(await page.locator('#dloc option[value="Delhi|Delhi"]').count() === 1, 'duplicate city');
+    await page.selectOption('#dloc', 'Delhi|Delhi');
+    await page.selectOption('#dcourt', 'Delhi High Court');
+    await page.selectOption('#darea', 'Criminal');
+    await page.locator('#dq').fill('Adv');
+    ok((await calls(page, 'directory_photos')).length === 0, 'requested results photos before search');
+    await page.locator('#dq').press('Enter');
+    await page.getByText('Adv Accc', {exact:true}).first().waitFor();
+    ok((await page.locator('body').innerText()).includes('Delhi High Court'), 'missing court');
+  } finally { await browser.close(); }
+});
+
+await t('opening a profile from the landing page requests just its photo', async () => {
+  const { browser, page } = await open('new');
+  try {
+    await page.goto(base + '/directory');
+    await page.locator('#dcourt option[value="Delhi High Court"]').waitFor({state:'attached'});
+    await page.evaluate(() => { location.hash = 'profile/APP-P6'; });
+    await page.waitForFunction(() => window.__calls.some(c => c.name === 'directory_photos'));
+    const photos = await calls(page, 'directory_photos');
+    ok(photos.length === 1 && photos[0].args.p_ids.join() === 'APP-P6', 'unexpected photo batch');
+  } finally { await browser.close(); }
+});
 
 await t('the list is loaded without photos (the lite function), and the full one is not called', async () => {
   const { browser, page } = await open('new'); try {

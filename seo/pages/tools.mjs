@@ -22,7 +22,7 @@ const T = (() => {
 
 const tool = slug => tools.find(t => t.slug === slug);
 const json = (id, data) => `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-const TODAY = SITE.updated;
+const TODAY = '2026-11-22'; // Fixed reference for static examples. The interactive calculator uses the current date.
 
 /* ---------- shared bits ---------- */
 const convertBar = name => `<div class="convert-bar no-print"><div class="wrap"><p>Want Legal Staff to read your court orders automatically and remind you on WhatsApp before every date? <b>Start Free.</b></p><div class="cb-btns"><a class="btn btn-light btn-sm" href="/#pricing">Start free ${icon('arrow', 16)}</a><button class="btn btn-ghost-light btn-sm" type="button" data-book="Tool: ${esc(name)}">Book a demo</button></div></div></div>`;

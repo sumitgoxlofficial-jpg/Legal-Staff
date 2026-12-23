@@ -2,7 +2,7 @@
 // vercel.json redirects, and 404.html for unknown paths. Used by the browser tests; `node tests/serve.mjs 8000` for local work.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', xml: 'application/xml', txt: 'text/plain; charset=utf-8', pdf: 'application/pdf', ico: 'image/x-icon', webp: 'image/webp', woff2: 'font/woff2' };
+const TYPES = { mp4: 'video/mp4', html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', xml: 'application/xml', txt: 'text/plain; charset=utf-8', pdf: 'application/pdf', ico: 'image/x-icon', webp: 'image/webp', woff2: 'font/woff2' };
 const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
 const redirects = (vercel.redirects || []).map(r => ({ re: new RegExp('^' + r.source.replace(/:[a-zA-Z]+\*?/g, '[^/]+') + '$'), to: r.destination }));
 const isFile = f => { try { return fs.statSync(f).isFile(); } catch { return false; } };
