@@ -20,6 +20,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/seo" playwright@1.56.1 lighthouse@12.8.2
           export NODE_PATH="$RUNNER_TEMP/seo/node_modules"
           "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
+          node tests/deployment-storage.mjs
           node tests/seo/directory.mjs
           node tests/directory-photos.test.mjs
           ONLY='^/(directory|guide/find-an-advocate-in-india)?$' node tests/site-smoke.mjs

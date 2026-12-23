@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 import { start, ROOT } from './serve.mjs';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
-const SKIP = new Set(['node_modules', 'supabase', 'tests', 'seo', 'emails', 'docs', 'vendor', 'local', 'server']);
+const SKIP = new Set(['dist', 'node_modules', 'supabase', 'tests', 'seo', 'emails', 'docs', 'vendor', 'local', 'server']);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || SKIP.has(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
 const pages = walk(ROOT).map(f => '/' + path.relative(ROOT, f).replace(/\.html$/, '').replace(/^index$/, '')).sort();
 const PRIVATE = /^\/(app|admin|sign|unsubscribe|404|partners\/(dashboard|referrals|earnings|payouts|profile|resources|support|login))$/;

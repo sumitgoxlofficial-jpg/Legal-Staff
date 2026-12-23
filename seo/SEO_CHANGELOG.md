@@ -1,6 +1,8 @@
 # Directory discovery branch
 
 [Phase 11 onward change records and rollback notes](changes/)
+[Vercel preview storage, test procedure and rollback](DEPLOYMENT_STORAGE.md)
+
 Phase 19 — [Defer results work and profile photos](changes/19.md)
 
 Phase 18 — [Directory font delivery, test evidence and rollback](changes/18.md)

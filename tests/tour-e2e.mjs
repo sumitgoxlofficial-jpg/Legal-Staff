@@ -28,7 +28,7 @@ let pass = 0, fail = 0; const t = async (n, f) => { try { await f(); pass++; con
 const ok = (v, m) => { if (!v) throw new Error(m || 'expected true'); };
 const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || '') + ' ' + JSON.stringify(a) + ' !== ' + JSON.stringify(b)); };
 
-const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--autoplay-policy=no-user-gesture-required'] });
 async function open(path, { manifest = MANIFEST, base = 'https://cdn.test/tour', rows = [], vp = { width: 1360, height: 900 } } = {}) {
   const ctx = await b.newContext({ viewport: vp }), pg = await ctx.newPage(), media = [];
   await ctx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.LS_CONFIG={googleClientId:"",supabaseUrl:"https://db.test",supabaseKey:"k",tourVideoBase:${JSON.stringify(base)}};` }));
