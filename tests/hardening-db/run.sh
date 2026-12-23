@@ -17,3 +17,6 @@ done
 echo "migrations apply"
 for m in 0044_security_hardening 0045_core_app_hardening 0046_remaining_fixes 0047_list_verified_only 0048_member_roles 0049_account_erase 0050_partner_doc_review 0051_site_banner 0052_directory_lite 0056_directory_search; do $P -f "$ROOT/supabase/migrations/$m.sql" >/dev/null && echo "$m re-applies"; done
 psql -h "$D" -p "$PORT" -U postgres -qAt -f "$HERE/hardening-db.test.sql" 2>&1 | grep -v '^$'
+$P -f "$ROOT/supabase/migrations/0059_digilocker_identity.sql"
+$P -f "$ROOT/supabase/migrations/0059_digilocker_identity.sql"
+$P -f "$HERE/digilocker.test.sql"

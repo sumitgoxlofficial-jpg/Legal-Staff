@@ -20,22 +20,17 @@ const TOKEN = env("DIGILOCKER_TOKEN_URL", "https://digilocker.meripehchaan.gov.i
 const REDIRECT = env("DIGILOCKER_REDIRECT_URI", SITE + "/api/digilocker/callback");
 const back = (r: string) => Response.redirect(`${SITE}/directory?dl=${r}#status`, 302);
 
-// logic:start — same name rule as directory-verify: every word of the shorter name is in the longer one (initials allowed).
-const TITLES = new Set(["adv", "advocate", "mr", "mrs", "ms", "miss", "dr", "shri", "sri", "smt", "kumari", "sh", "shree", "prof"]);
-const nameTokens = (s: unknown) => String(s ?? "").toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter((t) => t && !TITLES.has(t));
-export function nameMatch(a: unknown, b: unknown) {
-  const x = nameTokens(a), y = nameTokens(b);
-  if (!x.length || !y.length) return false;
-  const [s, l] = x.length <= y.length ? [x, y] : [y, x];
-  const used = new Set<number>();
-  return s.every((t) => { const i = l.findIndex((u, k) => !used.has(k) && (u === t || (t.length === 1 && u[0] === t) || (u.length === 1 && t[0] === u))); if (i < 0) return false; used.add(i); return true; });
+// Require a full name match. Variations require human review.
+export function nameMatch(a: string, b: string) {
+  const normalize = (s: string) => s.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase();
+  return !!a && !!b && !!normalize(a) && normalize(a) === normalize(b);
 }
-/** Name and DigiLocker id from the token response: plain fields first, then the id_token claims. */
-export function identityFrom(tok: any) {
-  let claims: any = {};
-  if (typeof tok?.id_token === "string") { try { const p = tok.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); claims = JSON.parse(atob(p + "=".repeat((4 - p.length % 4) % 4))); } catch { claims = {}; } }
-  const name = String(tok?.name ?? claims.name ?? claims.given_name ?? "").trim();
-  const sub = String(tok?.digilockerid ?? claims.digilockerid ?? claims.sub ?? "").trim();
+
+// Accept only direct fields from the configured HTTPS token endpoint.
+// Do not trust claims from an unverified ID token.
+export function identityFrom(tok: { name?: unknown; digilockerid?: unknown }) {
+  const name = typeof tok?.name === 'string' ? tok.name.trim() : '';
+  const sub = typeof tok?.digilockerid === 'string' ? tok.digilockerid.trim() : '';
   return { name, sub };
 }
 // logic:end
@@ -48,6 +43,10 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const url = env("SUPABASE_URL"), admin = createClient(url, env("SUPABASE_SERVICE_ROLE_KEY"));
   const clientId = env("DIGILOCKER_CLIENT_ID"), secret = env("DIGILOCKER_CLIENT_SECRET");
+  if (env("DIGILOCKER_ENABLED") !== "1" || !clientId || !secret || env("DIGILOCKER_SALT").trim().length < 32 ||
+      ![SITE, TOKEN, AUTHORIZE, REDIRECT].every(v => v.startsWith("https://"))) {
+    return json({ error: "Identity verification unavailable." }, 503);
+  }
   const u = new URL(req.url);
 
   if (req.method === "GET" && u.pathname.endsWith("/callback")) {
@@ -57,20 +56,21 @@ Deno.serve(async (req: Request) => {
     if (!s || Date.parse(s.created_at) < Date.now() - 15 * 60e3) return back("expired");
     if (!code) return back("cancelled");
     try {
-      const r = await fetch(TOKEN, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      const r = await fetch(TOKEN, { redirect: "error", method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
         body: new URLSearchParams({ grant_type: "authorization_code", code, client_id: clientId, client_secret: secret, redirect_uri: REDIRECT, code_verifier: s.verifier }) });
       const tok = await r.json().catch(() => ({}));
-      if (!r.ok) { console.error("token", r.status, tok?.error, tok?.error_description); return back("error"); }
+      if (!r.ok) { return back("error"); }
       const { name, sub } = identityFrom(tok);
-      if (!name || !sub) { console.error("no identity in token response", Object.keys(tok)); return back("error"); }
+      if (!name || !sub) { return back("error"); }
       const { data: app } = await admin.from("directory_applications").select("id,user_id,name,status").eq("id", s.application_id).maybeSingle();
       if (!app || app.user_id !== s.user_id) return back("error");
       if (!nameMatch(name, app.name)) return back("mismatch");
       const hash = await sha(env("DIGILOCKER_SALT") + ":" + sub);
-      const { error } = await admin.from("directory_applications").update({ dl_verified_at: new Date().toISOString(), dl_name: name.slice(0, 120), dl_sub_hash: hash }).eq("id", app.id);
+      const { data: saved, error } = await admin.from("directory_applications").update({ dl_verified_at: new Date().toISOString(), dl_name: name.slice(0, 120), dl_sub_hash: hash }).eq("id", app.id)
+        .eq("user_id", s.user_id).eq("name", app.name).neq("status", "rejected").is("dl_verified_at", null).select("id").maybeSingle();
       if (error) return back(error.code === "23505" ? "used" : "error");
-      return back("ok");
-    } catch (e) { console.error(e); return back("error"); }
+      return back(saved ? "ok" : "error");
+    } catch { return back("error"); }
   }
 
   if (req.method !== "POST") return json({ error: "Not found." }, 404);
@@ -92,5 +92,5 @@ Deno.serve(async (req: Request) => {
     const q = new URLSearchParams({ response_type: "code", client_id: clientId, redirect_uri: REDIRECT, state, code_challenge: await sha(verifier), code_challenge_method: "S256" });
     const scope = env("DIGILOCKER_SCOPE", "openid"); if (scope) q.set("scope", scope);
     return json({ url: `${AUTHORIZE}?${q}` });
-  } catch (e) { console.error(e); return json({ error: "Could not start DigiLocker sign-in." }, 500); }
+  } catch { return json({ error: "Could not start DigiLocker sign-in." }, 500); }
 });

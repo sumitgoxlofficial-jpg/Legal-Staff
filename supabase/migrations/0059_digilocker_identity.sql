@@ -1,4 +1,4 @@
--- 0056: identity check through DigiLocker / MeriPehchaan (API Setu, client id in.legalstaff).
+-- 0059: identity check through DigiLocker / MeriPehchaan (API Setu, client id in.legalstaff).
 -- The advocate signs in to DigiLocker from their application; functions/digilocker reads the Aadhaar-backed name DigiLocker
 -- returns and stores only: when it was checked, that name, and a salted hash of the DigiLocker account id (so one DigiLocker
 -- account can confirm only one live profile). Date of birth, gender, Aadhaar number and documents are never stored.
@@ -14,7 +14,12 @@ create unique index if not exists directory_dl_sub_live_idx on public.directory_
 create or replace function public.directory_dl_guard() returns trigger
 language plpgsql set search_path = '' as $$
 begin
-  if coalesce(auth.role(), '') = 'service_role' or current_user in ('postgres', 'supabase_admin') then return new; end if;
+  if tg_op = 'UPDATE' and (new.user_id is distinct from old.user_id or new.name is distinct from old.name
+      or new.enr is distinct from old.enr or new.status = 'rejected') then
+    new.dl_verified_at := null; new.dl_name := null; new.dl_sub_hash := null;
+    return new;
+  end if;
+  if current_user in ('service_role', 'postgres', 'supabase_admin') then return new; end if;
   if tg_op = 'INSERT' then new.dl_verified_at := null; new.dl_name := null; new.dl_sub_hash := null;
   else new.dl_verified_at := old.dl_verified_at; new.dl_name := old.dl_name; new.dl_sub_hash := old.dl_sub_hash; end if;
   return new;
@@ -31,6 +36,7 @@ create table if not exists public.digilocker_sessions (
   created_at timestamptz not null default now()
 );
 alter table public.digilocker_sessions enable row level security;
+revoke all on public.digilocker_sessions from anon, authenticated, public;
 
 -- The advocate's own applications, now with the DigiLocker result.
 drop function if exists public.directory_my_applications();
@@ -41,13 +47,3 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.directory_my_applications() from public, anon;
 grant execute on function public.directory_my_applications() to authenticated;
-
--- Public list: adds a yes/no "identity checked with DigiLocker" flag (no name or id).
-drop function if exists public.directory_profiles_lite();
-create function public.directory_profiles_lite() returns table (id text, name text, enr text, council text, year text, city text, details jsonb, has_photo boolean, verified boolean, dl_verified boolean)
-language sql stable security definer set search_path = '' as $$
-  select a.id, a.name, a.enr, a.council, a.year, a.city, a.details - 'documents', coalesce(a.photo, '') <> '', true, a.dl_verified_at is not null
-  from public.directory_applications a where a.paid_at is not null and a.status = 'verified' order by a.name;
-$$;
-revoke execute on function public.directory_profiles_lite() from public;
-grant execute on function public.directory_profiles_lite() to anon, authenticated;
