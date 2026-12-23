@@ -364,6 +364,7 @@ table tbody tr:hover{background:#FAFAF9}
 
   <section style="max-width:1240px;margin:0 auto;padding:48px 24px;display:flex;flex-direction:column;gap:20px">
     <h2 data-reveal="" style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:30px;margin:0;letter-spacing:-.02em">Browse by location or court</h2>
+    {{ categoryLink }}
     <p style="margin:0;line-height:1.6">Start with a State Bar Council region, then narrow the search by city or district. A council can cover several states. The enrolment region may differ from where an advocate practises. Coverage varies.</p>
     <div data-reveal="" data-delay="120" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
       <div>
@@ -2155,6 +2156,7 @@ class Component extends DCLogic {
       areas: this.AREAS.map(([name, eg], i) => ({ icon: areaIcon(name), name, eg, delay: (i % 4) * 60 + Math.floor(i / 4) * 80, go: () => this.search({ q: '', loc: '', district: '', court: '', area: name }) })),
       regionNote: states.some(st => st !== 'Other') ? null : h('p', null, S.pState === 'error' ? 'Listings could not load. Please try again later.' : on && S.pState !== 'ready' ? 'Loading listings…' : 'No council regions available yet.'),
       states: states.filter(name => name !== 'Other').sort().map(name => ({ name, go: () => this.search({ q: '', loc: name, district: '', court: '', area: '' }) })),
+      categoryLink: window.LS_CONFIG?.directoryCategories === true ? h('a', { href: '/directory/browse', style: { textDecoration: 'underline' } }, 'Browse reviewed locations, courts and practice areas') : null,
       courtPicker: courtNames.length > 12 ? sel('court-browse', 'Browse all listed courts', '', [['', 'Browse all listed courts'], ...courtNames.map(c => [c, c])], court => { if (court) this.search({ q: '', loc: '', district: '', area: '', court }); }, { ...bare, padding: 12 }) : null,
       courts: courtNames.slice(0, 12).map(name => ({ name, go: () => this.search({ q: '', loc: '', district: '', area: '', court: name }) })),
       howSteps: [{ n: '1', icon: stepIcon(['M6 3h9l4 4v14H6z', 'M15 3v4h4', 'M9 12h6', 'M9 16h6']), delay: 0, t: 'Advocate applies', d: 'They submit their enrolment number, State Bar Council and supporting documents.' }, { n: '2', icon: stepIcon([ci(11, 11, 7), 'M21 21l-4.3-4.3', 'M8 11l2 2 4-4']), delay: 100, t: 'Documents read', d: 'Our system reads the enrolment certificate and photo ID and matches the name, enrolment number, State Bar Council and year to the profile, usually within a minute.'  }, { n: '3', icon: stepIcon(['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5']), delay: 200, t: 'Blue tick added', d: 'Once everything matches, the profile shows the verified blue tick. Profiles appear only after payment and successful verification.' }],
