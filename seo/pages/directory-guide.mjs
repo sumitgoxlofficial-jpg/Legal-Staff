@@ -5,7 +5,7 @@ export function pages() {
   const title = 'How to find an advocate in India and check enrolment';
   const description = 'Use city, court and practice filters, distinguish namesakes, and confirm an enrolment number with the relevant State Bar Council before sharing case details.';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Advocate directory', path: '/directory' }, { name: 'Search guide', path }];
-  const modified = '2026-12-22';
+  const modified = '2026-12-23';
   const questions = [
     { q: 'Which court name should I search for?', a: 'Read the court heading on your latest hearing notice. Start with the court name and district. Leave out the case number, party names and hearing date. If the notice lists a bench, check its city before narrowing the results.' },
     { q: 'What if two advocates have the same name?', a: 'Compare the court and city first. Ask each office for the issuing council and enrolment number, including the year. Confirm the entry with that council before sharing any papers.' },
@@ -25,7 +25,7 @@ export function pages() {
     </div></div>
   </section>
   <article class="wrap prose post-body" style="max-width:760px;padding-block:42px">
-    <p>By Legal Staff · Updated <time datetime="${modified}">22 December 2026</time></p>
+    <p>By Legal Staff · Updated <time datetime="${modified}">23 December 2026</time></p>
     <h2>Which search filter should I use first?</h2>
     <ul>
       <li><strong>You have a hearing notice.</strong> Read the court name and district at the top. Open the <a href="/directory">advocate directory</a> and choose the court if it appears. Keep the case number and the names of the parties out of the search box.</li>
@@ -42,6 +42,7 @@ export function pages() {
     <h2>What does the blue tick confirm?</h2>
     <p>A photo ID helps establish identity. An enrolment certificate records an entry on a council roll. The Legal Staff tick indicates a check of submitted documents. Only the relevant authority can confirm the current official record. The tick says nothing about case outcomes.</p>
     <h2>Before sharing documents</h2>
+    <p>Use the <a href="/guide/first-advocate-consultation">first consultation checklist</a> to organize a timeline, fees and document handover.</p>
     <p>Ask who will handle the matter, what a consultation costs, and which secure channel to use. Keep identity numbers, private addresses and unredacted documents out of public messages. For a directory error, use the <a href="/data-rights">correction or removal process</a>.</p>
     <p><a class="btn btn-dark" href="/directory">Search the advocate directory</a></p>
   </article>

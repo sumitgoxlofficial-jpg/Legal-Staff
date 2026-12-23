@@ -124,6 +124,46 @@ Deno.serve(async (req: Request) => {
     const must = (error: any, msg: string) => { if (error) { console.error(msg, error.message); throw new Fail(msg + " Nothing was changed.", 500); } };
     const action = body.action ?? "", now = Date.now(), thisMonth = istMonth(new Date(now).toISOString());
 
+    // Scope is fixed server-side. No raw query strings or provider responses leave this action.
+    if (action === "search_metrics") {
+      const days = body.days;
+      if (![7, 28, 90].includes(days)) throw new Fail("Invalid period.", 400);
+      const client_id = Deno.env.get("GSC_CLIENT_ID");
+      const client_secret = Deno.env.get("GSC_CLIENT_SECRET");
+      const refresh_token = Deno.env.get("GSC_REFRESH_TOKEN");
+      if (!client_id || !client_secret || !refresh_token) return json({ state: "disconnected" });
+      const post = async (url: string, headers: Record<string, string>, payload: string) => {
+        const res = await fetch(url, { method: "POST", body: payload, headers, redirect: "error", signal: AbortSignal.timeout(8000) });
+        if (!res.ok) throw new Error("Search provider unavailable");
+        return res.json();
+      };
+      try {
+        const auth = await post("https://oauth2.googleapis.com/token", { "Content-Type": "application/x-www-form-urlencoded" },
+          new URLSearchParams({ client_id, client_secret, refresh_token, grant_type: "refresh_token" }).toString());
+        if (!auth.access_token) throw new Error();
+        const date = (ago: number) => new Date(now - ago * 86400000).toISOString().slice(0, 10);
+        const readWindow = async (offset: number) => {
+          const endDate = date(4 + offset), startDate = date(3 + days + offset);
+          const result = await post("https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Alegalstaff.in/searchAnalytics/query",
+            { Authorization: "Bearer " + auth.access_token, "Content-Type": "application/json" },
+            JSON.stringify({ startDate, endDate, type: "web", dataState: "final",
+              dimensionFilterGroups: [{ filters: [
+                { dimension: "page", operator: "equals", expression: "https://legalstaff.in/directory" },
+                { dimension: "country", operator: "equals", expression: "ind" }
+              ] }] }));
+          const row = result.rows?.[0];
+          if (!row) return { startDate, endDate, metrics: null };
+          const { clicks, impressions, ctr, position } = row;
+          if (![clicks, impressions, ctr, position].every(Number.isFinite)) throw new Error();
+          return { startDate, endDate, metrics: { clicks, impressions, ctr: (100 * ctr).toFixed(2) + "%", position: position.toFixed(2) } };
+        };
+        const periods = await Promise.all([readWindow(0), readWindow(days)]);
+        return json({ state: "connected", periods });
+      } catch {
+        return json({ state: "unavailable" });
+      }
+    }
+
     if (action === "directory_metrics") {
       const days = body.days;
       if (![7, 28, 90].includes(days)) throw new Fail("Invalid period.", 400);

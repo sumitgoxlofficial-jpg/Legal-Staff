@@ -5,6 +5,18 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/directory/browse",
+      "destination": "/api/directory-category?view=browse"
+    },
+    {
+      "source": "/directory/:kind(state|district|city|court|practice)/:slug",
+      "destination": "/api/directory-category?view=category&kind=:kind&slug=:slug"
+    },
+    {
+      "source": "/directory-sitemap.xml",
+      "destination": "/api/directory-category?view=sitemap"
+    },
+    {
       "source": "/advocate/:id",
       "destination": "/api/advocate?id=:id"
     },
@@ -15,6 +27,10 @@
     {
       "source": "/advocates-sitemap.xml",
       "destination": "/api/advocates-sitemap"
+    },
+    {
+      "source": "/api/digilocker/:path*",
+      "destination": "https://ihbbfgzzbpxznbpspyam.supabase.co/functions/v1/digilocker/:path*"
     },
     {
       "source": "/api/whatsapp/:path*",

@@ -20,3 +20,19 @@ jobs:
         run: |
           if [ "$(date -u +%u)" = 1 ]; then cat seo/WEEKLY_REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi
           if [ "$(date -u +%d)" = 01 ]; then cat seo/MONTHLY_REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi
+  mobile-entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check anonymous registration entry without submitting
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mobile" playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/mobile/node_modules"
+          "$RUNNER_TEMP/mobile/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/seo/check-entry.mjs
